@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NestJS Starter — Tamson Starter Kits</title>
+  <meta name="description" content="The Tamson NestJS starter: a modular-monolith REST API on NestJS 12, PostgreSQL 18 and Prisma 7 with DTO validation, OpenAPI 3.1 and Swagger, Problem Details, Pino logs, health checks, JWT sessions with refresh-token rotation, Argon2id, RBAC, Redis, BullMQ, OpenTelemetry and Docker.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/nestjs.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="NestJS Starter — Tamson Starter Kits">
+  <meta property="og:description" content="The Tamson NestJS starter: a modular-monolith REST API on NestJS 12, PostgreSQL 18 and Prisma 7 with DTO validation, OpenAPI 3.1 and Swagger, Problem Details, Pino logs, health checks, JWT sessions with refresh-token rotation, Argon2id, RBAC, Redis, BullMQ, OpenTelemetry and Docker.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/nestjs.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>NestJS Starter</h1>
+<p class="lead">A self-hosted REST API: NestJS 12 on Express, strict TypeScript 6.0, Node.js 26, PostgreSQL 18 with Prisma 7, typed configuration, RFC 9457 Problem Details, structured logs, OpenAPI 3.1 and a Docker image.</p>
+<div class="meta"><span class="badge">nestjs-starter</span><span class="badge ok">Integration and e2e tests against real PostgreSQL</span><span class="badge warn">Hosted CI pending</span></div>
+
+<h2 id="overview">What you get</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Area</th><th>What you get</th></tr></thead>
+<tbody>
+<tr><td>Core</td><td>Validated configuration, Problem Details for every error, Pino JSON logs with redaction and request IDs, Helmet, CORS allowlist, rate limiting, <code>/v1</code> versioning, OpenAPI, liveness and readiness</td></tr>
+<tr><td>Database</td><td>PostgreSQL 18, Prisma 7.10 with the <code>pg</code> driver adapter, committed migrations, idempotent development seeds</td></tr>
+<tr><td><code>notes</code></td><td>Example domain: DTO validation, cursor pagination, cache-aside reads. Replace it with your own</td></tr>
+<tr><td><code>users</code></td><td>Registration (can be disabled), current user, Argon2id passwords</td></tr>
+<tr><td><code>auth</code></td><td>Sessions, refresh-token rotation with token families, reuse detection, deny-by-default access-token guard</td></tr>
+<tr><td><code>rbac</code></td><td>Roles and permissions, admin endpoints</td></tr>
+<tr><td><code>redis</code></td><td>Shared Redis client; cache and rate-limit stores shared by every API instance</td></tr>
+<tr><td><code>queue</code></td><td>BullMQ worker with an example report job</td></tr>
+<tr><td><code>telemetry</code></td><td>OpenTelemetry traces over OTLP/HTTP, off without an endpoint</td></tr>
+</tbody></table></div>
+
+<h2 id="quick-start">Quick start</h2>
+<pre><code class="language-sh">nvm install &amp;&amp; nvm use
+npm ci
+npm run setup                  # creates .env: generated local secrets, free ports
+docker compose up -d postgres  # add "redis" with the redis module
+npm run db:migrate
+npm run start:dev              # http://127.0.0.1:4000/docs</code></pre>
+<p><code>npm run setup</code> never overwrites <code>.env</code>. It generates a random database password and <code>JWT_ACCESS_SECRET</code>, and moves the API to port 4000 so it runs beside a Next.js app on 3000. When a port is taken, it picks the next free one and says so. Seed development data with <code>npm run build &amp;&amp; npm run db:seed</code> (refused when <code>NODE_ENV=production</code>).</p>
+
+<h2 id="architecture">Modular architecture</h2>
+<p>A <strong>modular monolith</strong>: one deployable application whose features are modules with explicit boundaries.</p>
+<pre><code class="language-text">src/main.ts, src/instrument.ts, src/app.module.ts, src/openapi.ts   composition root
+        │
+        ├── src/modules/*        features that own their tables (notes, users, auth, rbac)
+        ├── src/integrations/*   infrastructure adapters (redis, queue, telemetry)
+        ▼
+src/core/                        config, database, logging, http, security, health, openapi, cache</code></pre>
+<ul>
+<li>Core never imports a module or integration. Modules never import integrations. Others import a module only through its <code>index.ts</code>. The ESLint rule <code>project/module-boundaries</code> enforces this.</li>
+<li>The composition root is the only place that knows which optional modules exist.</li>
+<li>Core defines <strong>extension points</strong> that modules fill: the request principal and <code>@Public()</code>, <code>RolesResolver</code>, <code>CacheStore</code>, the rate-limit store, <code>ReadinessRegistry</code> and OpenAPI document transforms.</li>
+</ul>
+
+<h3 id="di">Controllers, services and dependency injection</h3>
+<p>NestJS creates each class once and passes its dependencies to the constructor. A controller declares HTTP routes and delegates to a service; the service holds the logic and the database access.</p>
+<pre><code class="language-ts" data-file="src/modules/notes/notes.controller.ts" data-kind="excerpt">@ApiTags('notes')
+@Controller('notes')
+export class NotesController {
+  constructor(private readonly notes: NotesService) {}
+
+  @Get()
+  @ApiOperation({ summary: 'List notes, newest first (cursor pagination)' })
+  @ApiOkResponse({ type: NotePageDto })
+  @ApiProblem(422, 'Invalid query parameters', ['VALIDATION_ERROR'])
+  listNotes(@Query() query: CursorPageQuery): Promise&lt;NotePageDto&gt; {
+    return this.notes.list(query.limit, query.cursor);
+  }
+
+  @Post()
+  @ApiOperation({ summary: 'Create a note' })
+  @ApiCreatedResponse({ type: NoteDto, description: 'Created; `Location` names the new note' })
+  @ApiProblem(422, 'Invalid request body', ['VALIDATION_ERROR'])
+  async createNote(
+    @Body() body: CreateNoteDto,
+    @Res({ passthrough: true }) response: Response,
+  ): Promise&lt;NoteDto&gt; {
+    const note = await this.notes.create(body);
+    response.location(`/v1/notes/${note.id}`);
+    return note;
+  }
+}</code></pre>
+
+<h3 id="dtos">DTOs and validation</h3>
+<p>Data transfer objects (DTOs) describe request and response shapes. class-validator decorators validate input; <code>@nestjs/swagger</code> decorators document it. The global validation pipe strips unknown properties, rejects them, and transforms types. Failures become <code>422 VALIDATION_ERROR</code> with <code>errors: [{ field, code, message }]</code>.</p>
+<pre><code class="language-ts" data-file="src/modules/notes/dto/note.dto.ts" data-kind="excerpt">export class CreateNoteDto {
+  @ApiProperty({ minLength: 1, maxLength: 200 })
+  @Transform(trim)
+  @IsString()
+  @MinLength(1)
+  @MaxLength(200)
+  title!: string;
+
+  @ApiPropertyOptional({ maxLength: 10_000, default: '' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(10_000)
+  body?: string;
+}
+
+export class UpdateNoteDto extends PartialType(CreateNoteDto) {}</code></pre>
+
+<h2 id="data">Prisma, PostgreSQL and migrations</h2>
+<p>The schema is split by owner in <code>prisma/schema/</code>: <code>core.prisma</code> plus one file per module. A module's tables are queried only by that module's services. Identifiers are UUIDv7, so ordering by ID is ordering by creation time, which makes cursor pagination simple.</p>
+<pre><code class="language-prisma" data-file="prisma/schema/notes.prisma" data-kind="repo">// Core example domain owned by src/modules/notes. Replace it with your own domain.
+model Note {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  title     String   @db.VarChar(200)
+  body      String   @default("") @db.VarChar(10000)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@map("notes")
+}</code></pre>
+<pre><code class="language-sh">npm run db:migrate:dev -- --name add_tags   # create a migration from a schema change
+npm run db:migrate                         # apply committed migrations (prisma migrate deploy)</code></pre>
+<p>Migrations are committed in <code>prisma/migrations/</code>. Docker Compose runs a <code>migrate</code> service before the API starts. Seeds are idempotent upserts and are refused in production.</p>
+
+<h2 id="api">REST API, OpenAPI and Swagger</h2>
+<ul>
+<li>Routes are versioned in the URI: <code>/v1/...</code>; health endpoints are version neutral.</li>
+<li>Every endpoint has an <code>operationId</code> (the handler name), a summary and documented responses, including Problem Details codes through <code>@ApiProblem</code>.</li>
+<li><code>openapi.json</code> is committed. <code>npm run openapi:generate</code> regenerates it, and <code>npm run validate</code> fails if it drifts from the code.</li>
+<li>Swagger UI is served at <code>/docs</code> in development and is disabled in production unless <code>SWAGGER_ENABLED=true</code>.</li>
+</ul>
+
+<h2 id="errors">Error handling</h2>
+<p>A global filter turns every error into <code>application/problem+json</code> with <code>type</code>, <code>title</code>, <code>status</code>, <code>code</code>, <code>instance</code> and <code>requestId</code>. Production 5xx bodies are reduced to <code>INTERNAL_ERROR</code>; the cause is logged. Code throws <code>AppException</code> with a stable <code>code</code> that clients can map to messages.</p>
+<pre><code class="language-json" data-kind="illustrative">{
+  "type": "about:blank",
+  "title": "Validation failed",
+  "status": 422,
+  "code": "VALIDATION_ERROR",
+  "instance": "/v1/notes",
+  "requestId": "0b6f…",
+  "errors": [{ "field": "title", "code": "minLength", "message": "title must be longer than or equal to 1 characters" }]
+}</code></pre>
+
+<h2 id="operations">Logging, health and shutdown</h2>
+<ul>
+<li><strong>Pino</strong> writes JSON lines with request ID, method, URL, status, duration and <code>userId</code> when known. Bodies are never logged; credentials, cookies and token fields are redacted centrally.</li>
+<li><strong>Health:</strong> <code>GET /health/live</code> (process alive) and <code>GET /health/ready</code> (every registered dependency answers within 3 seconds, otherwise <code>503 NOT_READY</code>).</li>
+<li><strong>Rate limiting:</strong> a global limit, stricter limits on sign-in, refresh and registration, and <code>429 RATE_LIMITED</code> with <code>Retry-After</code>.</li>
+<li><strong>Shutdown:</strong> <code>SIGTERM</code> closes the server, workers and connections, bounded to 10 seconds.</li>
+</ul>
+
+<h2 id="modules">Optional modules</h2>
+<h3 id="mod-users">users: accounts with Argon2id</h3>
+<p><code>POST /v1/users</code> registers (5 per minute per client; <code>404</code> when <code>REGISTRATION_ENABLED=false</code>), <code>GET /v1/users/me</code> returns the current user. Emails are trimmed, lowercased and unique. Passwords are 12–128 characters with no composition rules, checked against a common-password list and hashed with Argon2id (19 MiB, 2 iterations, parallelism 1). Unknown emails take as long as wrong passwords.</p>
+<h3 id="mod-auth">auth: JWT access tokens and rotating refresh tokens</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Endpoint</th><th>Success</th><th>Main errors</th></tr></thead>
+<tbody>
+<tr><td><code>POST /v1/auth/sessions</code></td><td><code>201</code> token pair</td><td><code>401 INVALID_CREDENTIALS</code>, <code>429</code></td></tr>
+<tr><td><code>POST /v1/auth/sessions/refresh</code></td><td><code>200</code> token pair</td><td><code>401 REFRESH_TOKEN_INVALID</code>, <code>_SUPERSEDED</code>, <code>_REUSED</code></td></tr>
+<tr><td><code>POST /v1/auth/sessions/revoke</code></td><td><code>204</code> (idempotent)</td><td><code>422</code>, <code>429</code></td></tr>
+<tr><td><code>POST /v1/auth/password</code></td><td><code>204</code>; revokes every session</td><td><code>401</code>, <code>422</code>, <code>429</code></td></tr>
+</tbody></table></div>
+<p>Access tokens are HS256 JWTs of at most 15 minutes. Refresh tokens are 32 random bytes stored only as SHA-256 hashes, grouped in a family per sign-in (30-day absolute, 7-day idle lifetime). Rotation is atomic; a token presented again within 10 seconds answers <code>SUPERSEDED</code> without harm, later it answers <code>REUSED</code> and revokes the family. Every route requires a token unless marked <code>@Public()</code>. Details in <a href="security.html#refresh-rotation">Security</a>.</p>
+<h3 id="mod-rbac">rbac: roles and permissions</h3>
+<p>Roles are stored per user and mapped to permissions in code: <code>admin</code> → <code>users:read</code>, <code>users:manage</code>; <code>support</code> → <code>users:read</code>. <code>@RequirePermissions(...)</code> answers <code>403 FORBIDDEN</code> when one is missing. Admin endpoints list users, replace roles and deactivate accounts (which revokes their sessions).</p>
+<h3 id="mod-redis">redis: shared cache and rate limits</h3>
+<p>Replaces the in-memory cache and rate-limit stores, so several API instances share them. Rate limiting runs atomically in one Lua script. While Redis is down, readiness fails, the cache falls back to the database and rate-limited routes fail closed with <code>503</code>.</p>
+<h3 id="mod-queue">queue: BullMQ background jobs</h3>
+<p><code>POST /v1/note-reports</code> answers <code>202</code> with a job ID; a worker computes note statistics; <code>GET /v1/note-reports/{id}</code> reports <code>queued</code>, <code>running</code>, <code>failed</code> or <code>completed</code>. Jobs retry three times with exponential backoff. The worker runs in the API process. Requires <code>redis</code>.</p>
+<h3 id="mod-telemetry">telemetry: OpenTelemetry</h3>
+<p><code>src/instrument.ts</code> is preloaded with <code>node --import</code> and instruments HTTP, Express, <code>pg</code>, Prisma and, with Redis, ioredis. Spans are exported over OTLP/HTTP to <code>OTEL_EXPORTER_OTLP_ENDPOINT</code>. Without it nothing is loaded.</p>
+
+<h2 id="workflow">Workflow: add a domain module</h2>
+<p>Use <code>notes</code> as the model. This outline is illustrative; follow the existing files for exact patterns.</p>
+<ol class="steps">
+<li><strong>Schema.</strong> Add <code>prisma/schema/&lt;name&gt;.prisma</code> and run <code>npm run db:migrate:dev -- --name add_&lt;name&gt;</code>.</li>
+<li><strong>Module.</strong> Create <code>src/modules/&lt;name&gt;/</code> with a module, controller, service, DTOs and an <code>index.ts</code>. Only this module queries its tables.</li>
+<li><strong>Register</strong> it in <code>src/app.module.ts</code>.</li>
+<li><strong>Document</strong> every endpoint with an operation, responses and <code>@ApiProblem</code> codes; run <code>npm run openapi:generate</code> and commit <code>openapi.json</code>.</li>
+<li><strong>Test</strong> logic in <code>*.spec.ts</code> and database behavior in <code>*.int-spec.ts</code> against real PostgreSQL, then run <code>npm run validate</code>, <code>npm run test:coverage</code> and <code>npm run test:e2e</code>.</li>
+</ol>
+
+<h2 id="testing">Testing</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>Files</th><th>Runs against</th></tr></thead>
+<tbody>
+<tr><td>Unit</td><td><code>src/**/*.spec.ts</code></td><td>Pure logic, configuration, guards, the contract check</td></tr>
+<tr><td>Integration</td><td><code>src/**/*.int-spec.ts</code></td><td>The real application module with PostgreSQL (and Redis)</td></tr>
+<tr><td>End-to-end</td><td><code>test/e2e/*.e2e-spec.ts</code></td><td>Supertest journeys and the built server process</td></tr>
+</tbody></table></div>
+<p>Vitest with SWC runs the tests. Integration and e2e tests use a separate <code>&lt;database&gt;_test</code> database that is migrated automatically and never dropped. Coverage must reach 80% of lines and branches.</p>
+
+<h2 id="docker">Docker</h2>
+<pre><code class="language-sh">docker compose up --build     # migrations, then the production image on http://127.0.0.1:3000</code></pre>
+<p>The image runs as a non-root user with a read-only filesystem and a <code>HEALTHCHECK</code>. See <a href="deployment.html#api">Deployment</a>.</p>
+
+<h2 id="limits">Limitations and trade-offs</h2>
+<ul>
+<li>Access tokens stay valid until they expire (at most 15 minutes) after sign-out or a role change.</li>
+<li>HS256 suits a single issuer and verifier; asymmetric keys are the documented path when other services must verify tokens.</li>
+<li>The session module is custom rather than a third-party auth framework, by owner decision, so its tests carry the evidence.</li>
+<li>A scoped <code>effect</code> dependency override stays until Prisma ships a fixed release.</li>
+</ul>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

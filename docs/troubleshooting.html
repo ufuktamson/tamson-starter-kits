@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting — Tamson Starter Kits</title>
+  <meta name="description" content="Fix common Tamson Starter Kits problems: Node.js versions, the CLI, ports, Docker, PostgreSQL, migrations, Xcode and CocoaPods, the Android SDK and emulator networking, sign-in, module dependencies and AI-agent issues, with diagnostic commands.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/troubleshooting.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Troubleshooting — Tamson Starter Kits">
+  <meta property="og:description" content="Fix common Tamson Starter Kits problems: Node.js versions, the CLI, ports, Docker, PostgreSQL, migrations, Xcode and CocoaPods, the Android SDK and emulator networking, sign-in, module dependencies and AI-agent issues, with diagnostic commands.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/troubleshooting.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Troubleshooting</h1>
+<p class="lead">Most commands check their own prerequisites and print the fix. When they do not, start here. Each entry gives the symptom, the diagnostic command and the fix.</p>
+
+<h2 id="first">First steps for any problem</h2>
+<pre><code class="language-sh">node --version && npm --version     # v26.15+ and 11.x
+git status                          # uncommitted changes can block initialization
+npm run setup                       # recreates missing env files, re-checks the setup
+npm run validate                    # the first failing gate names the problem</code></pre>
+<p>Rerun the failing command with <code>--verbose</code> where supported (the CLI, <code>npm run init</code>, the full stack's <code>npm run dev -- --verbose</code>).</p>
+
+<h2 id="node">Installation and Node.js</h2>
+<h3 id="node-version">“Node.js 26.15 … is required”</h3>
+<p>Run <code>nvm install &amp;&amp; nvm use</code> in the project folder (or <code>fnm use</code>, or Volta), then rerun. Your shell's default Node.js may differ from the project's <code>.nvmrc</code>; <code>nvm alias default 26</code> changes the default.</p>
+<h3 id="npm-ci">“npm ci” fails with a lockfile or peer-dependency error</h3>
+<p>Do not use <code>--force</code> or <code>--legacy-peer-deps</code>. Check that you are on npm 11 and that <code>package-lock.json</code> is committed and unchanged (<code>git diff package-lock.json</code>). If you added a package, install it with the right tool (<code>npx expo install</code> on mobile) so its version is compatible.</p>
+
+<h2 id="cli">CLI and project generation</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Message or symptom</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Git identity missing</td><td><code>git config --global user.name "…"</code> and <code>user.email</code></td></tr>
+<tr><td>The destination is not empty</td><td>Choose a new folder name or empty the folder</td></tr>
+<tr><td>Cannot read the source / authentication failed</td><td>Check <code>git ls-remote https://github.com/ufuktamson/&lt;repository&gt;.git</code> works with your credentials; the repositories are private during the preview</td></tr>
+<tr><td>No release tag found</td><td>Pass <code>--ref main</code>; no stable tags exist yet</td></tr>
+<tr><td>Full stack cannot find a pinned commit</td><td>Set <code>TAMSON_STARTERS_SOURCE</code> to a folder with up-to-date clones of the three app starters (<code>git -C &lt;clone&gt; pull</code>)</td></tr>
+<tr><td><code>[init] Failed at step N</code></td><td>Read the cause printed under it. The folder was removed; fix the cause and run again. Use <code>--keep-on-failure</code> to inspect</td></tr>
+<tr><td>Generation is slow</td><td>Expected: dependencies are installed and all gates run in staging; mobile and full stack take several minutes</td></tr>
+</tbody></table></div>
+
+<h2 id="ports">Ports</h2>
+<pre><code class="language-sh">lsof -nP -iTCP:3000 -sTCP:LISTEN     # who is using port 3000?
+lsof -nP -iTCP:4000 -sTCP:LISTEN     # the API's default port</code></pre>
+<ul>
+<li><strong>Next.js standalone:</strong> <code>npm run dev</code> stops when 3000 is taken and prints <code>PORT=3001 SITE_URL=http://localhost:3001 npm run dev</code>. Use that, or stop the other process.</li>
+<li><strong>Full stack:</strong> setup and <code>npm run dev</code> pick the next free port and say which.</li>
+<li><strong>The API moved to another port:</strong> run <code>npm run setup</code> again in the full stack; it updates both clients. In standalone projects, update <code>AUTH_API_URL</code> (web) and <code>EXPO_PUBLIC_API_URL</code> (mobile), then restart Next.js and Metro.</li>
+</ul>
+
+<h2 id="docker">Docker</h2>
+<pre><code class="language-sh">docker info                 # is the engine running?
+docker compose ps           # which services are up (run in the API folder)
+docker compose logs postgres --tail 50</code></pre>
+<ul>
+<li><strong>“Docker is not running”:</strong> start Docker Desktop or your engine; <code>npm run dev</code> starts PostgreSQL itself.</li>
+<li><strong>Compose v1 (<code>docker-compose</code>):</strong> install Compose v2; commands use <code>docker compose</code>.</li>
+<li><strong>Redis not starting with the redis module:</strong> check <code>COMPOSE_PROFILES=redis</code> is in <code>.env</code>, or run <code>docker compose up -d postgres redis</code>.</li>
+</ul>
+
+<h2 id="database">Database and migrations</h2>
+<ul>
+<li><strong>Password authentication failed:</strong> the database volume was created with an older generated password, for example after deleting <code>.env</code> and running setup again. If you do not need the local data: <code>docker compose down --volumes</code> in the API folder, then start again. This deletes local data.</li>
+<li><strong>Relation does not exist:</strong> run <code>npm run db:migrate</code>.</li>
+<li><strong>Schema changed but no migration:</strong> <code>npm run db:migrate:dev -- --name &lt;change&gt;</code>, then commit the migration folder.</li>
+<li><strong>Seeding refused:</strong> seeds do not run when <code>NODE_ENV=production</code>; the users seed also needs <code>SEED_USER_PASSWORD</code> of 12–128 characters.</li>
+<li><strong>Readiness answers 503:</strong> <code>curl -s http://127.0.0.1:4000/health/ready</code> names the failing dependency outside production.</li>
+</ul>
+
+<h2 id="ios">iOS: Xcode and CocoaPods</h2>
+<ul>
+<li><code>npm run ios</code> checks Xcode and CocoaPods first and names the fix, then runs <code>pod install</code> when needed.</li>
+<li><strong>No simulator:</strong> install an iOS runtime in Xcode → Settings → Platforms.</li>
+<li><strong><code>xcode-select</code> points at Command Line Tools:</strong> <code>sudo xcode-select -s /Applications/Xcode.app</code>.</li>
+<li><strong>Initialization refuses because of native drift:</strong> run <code>npm run init</code> before the first <code>pod install</code>, or restore <code>ios/</code> with <code>git checkout -- ios</code>.</li>
+</ul>
+
+<h2 id="android">Android: JDK, SDK and emulator</h2>
+<pre><code class="language-sh">java -version                       # 17
+echo "$ANDROID_HOME"                 # must be set
+"$ANDROID_HOME/platform-tools/adb" devices</code></pre>
+<ul>
+<li><code>npm run android</code> checks JDK 17 and the SDK components (Platform 37, Build-Tools 37.0.0) and names what is missing.</li>
+<li><strong>The emulator cannot reach the API:</strong> keep <code>localhost</code> in <code>.env</code>; the app uses <code>10.0.2.2</code> on the emulator. Confirm the API is running.</li>
+<li><strong>A physical phone cannot reach the API:</strong> use your computer's LAN address in <code>EXPO_PUBLIC_API_URL</code>, allow it through the firewall, and restart Metro. For the auth stub, start it with <code>AUTH_STUB_HOST=0.0.0.0</code>.</li>
+</ul>
+<div class="callout note"><div><p>Android has not been verified end to end yet. If you hit a problem not listed here, please report it with the full output.</p></div></div>
+
+<h2 id="auth">Authentication</h2>
+<ul>
+<li><strong>Sign-in fails with a network error:</strong> check the client's API address (<code>AUTH_API_URL</code> or <code>EXPO_PUBLIC_API_URL</code>) matches the port the API reported.</li>
+<li><strong><code>401 INVALID_CREDENTIALS</code>:</strong> wrong email or password. The demo user (<code>demo@example.com</code> / <code>demo-password</code>) exists only on the local stub; on the real API, register first or seed with <code>SEED_USER_PASSWORD</code>.</li>
+<li><strong>Registration rejects a password:</strong> 12–128 characters, not a common password.</li>
+<li><strong><code>429 RATE_LIMITED</code>:</strong> wait for <code>Retry-After</code>; sign-in allows 10 attempts per minute per client.</li>
+<li><strong>Signed out after changing <code>SESSION_SECRET</code> or <code>JWT_ACCESS_SECRET</code>:</strong> expected; sign in again.</li>
+<li><strong>The API refuses to start because <code>JWT_ACCESS_SECRET</code> is missing:</strong> run <code>npm run setup</code>, which generates it.</li>
+</ul>
+
+<h2 id="modules">Module dependencies</h2>
+<ul>
+<li><strong>Selection rejected at step 1:</strong> a module requires another one (NestJS <code>auth</code> needs <code>users</code>, <code>rbac</code> needs <code>auth</code>, <code>queue</code> needs <code>redis</code>). Add the required module or remove the dependent one; the message names the fix.</li>
+<li><strong>Adding a module after initialization:</strong> modules are removed at setup and there is no command to add one back. Generate a second project with the module and copy its folder, registrations and docs, or start again with the right profile.</li>
+</ul>
+
+<h2 id="agents">AI agents</h2>
+<ul>
+<li><strong>The agent ignores the project rules:</strong> start the prompt with “Read AGENTS.md and follow it”. Claude Code reads it through <code>CLAUDE.md</code>.</li>
+<li><strong>The agent claims tests pass:</strong> ask for the commands with their real output, and run <code>npm run validate</code> yourself.</li>
+<li><strong>The agent wants to lower a threshold, skip a test or use <code>--force</code>:</strong> decline; the contract forbids it. Ask for the underlying cause.</li>
+<li><strong>The agent edits code in the wrong place:</strong> ESLint boundary errors will flag imports across layers; point it at the owning feature and an example.</li>
+<li><strong>The agent changed a contract copy:</strong> revert it; contract changes start in the API.</li>
+</ul>
+
+<h2 id="reset">Start over locally</h2>
+<pre><code class="language-sh">npm run services:stop            # full stack (or: docker compose stop in the API)
+rm apps/api/.env                 # or the env file of the app you are resetting
+npm run setup                    # generates new secrets
+cd apps/api &amp;&amp; docker compose down --volumes   # deletes local data; needed after new secrets</code></pre>
+
+<h2 id="report">Still stuck?</h2>
+<p>Search these docs with <kbd>/</kbd>, check the <a href="faq.html">FAQ</a>, or open an issue as described in <a href="community.html#bugs">Community</a>, with the command, the full output (without secrets) and your OS and Node.js version.</p>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

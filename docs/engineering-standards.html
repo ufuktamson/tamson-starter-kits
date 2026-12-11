@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Standards — Tamson Starter Kits</title>
+  <meta name="description" content="The engineering practices Tamson Starter Kits actually provide: maintainable feature-based architecture, separation of concerns, type safety, configuration, error handling, API contracts, security boundaries, testing, code quality tools, dependency management, accessibility, performance and Git workflow.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/engineering-standards.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Engineering Standards — Tamson Starter Kits">
+  <meta property="og:description" content="The engineering practices Tamson Starter Kits actually provide: maintainable feature-based architecture, separation of concerns, type safety, configuration, error handling, API contracts, security boundaries, testing, code quality tools, dependency management, accessibility, performance and Git workflow.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/engineering-standards.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Engineering Standards</h1>
+<p class="lead">The <code>engineering-standards</code> repository writes down the rules every starter follows and why. Generated projects carry the concrete rules in their own <code>AGENTS.md</code> and tooling, so you never need the standards repository to build or run anything.</p>
+
+<div class="callout note"><div><p><strong>Evidence over assertion.</strong> The standards require versions and compatibility claims to cite the command or official source and the date. Unverified statements are labeled as assumptions, and no production-readiness, security-guarantee, performance or productivity claim is made without verifiable evidence.</p></div></div>
+
+<h2 id="maintainability">Clean code and maintainable architecture</h2>
+<ul>
+<li>One feature-oriented layout across mobile, web and API, with the dependency direction enforced by ESLint. See <a href="architecture.html#layers">Architecture</a>.</li>
+<li>Co-locate tests, schemas, translations and styles with the code they belong to.</li>
+<li>A file exports one main thing; split files beyond roughly 300 lines or with mixed responsibilities.</li>
+<li>Comments explain <em>why</em>, not <em>what</em>. Every <code>TODO</code> references an issue.</li>
+<li>No dead code, commented-out code or unused exports; Knip checks this.</li>
+</ul>
+
+<h2 id="separation">Feature-based organization and separation of concerns</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Concern</th><th>Owner</th></tr></thead>
+<tbody>
+<tr><td>Wiring features together</td><td>The composition root only</td></tr>
+<tr><td>Domain behavior and its data</td><td>One feature or module; in the API, the only code that queries its tables</td></tr>
+<tr><td>Shared building blocks</td><td><code>core</code>, promoted only when a second feature needs it</td></tr>
+<tr><td>Environment variables</td><td>The owner's <code>config.ts</code></td></tr>
+<tr><td>Server data in clients</td><td>TanStack Query</td></tr>
+<tr><td>Client-only UI state</td><td>Zustand stores inside the feature</td></tr>
+</tbody></table></div>
+
+<h2 id="types">Type safety</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Rule</th><th>Enforced by</th></tr></thead>
+<tbody>
+<tr><td><code>strict: true</code> and stricter flags where the framework allows</td><td><code>tsc --noEmit</code></td></tr>
+<tr><td>No <code>any</code>; use <code>unknown</code> and narrow</td><td><code>@typescript-eslint/no-explicit-any</code></td></tr>
+<tr><td>No non-null assertions outside tests</td><td><code>@typescript-eslint/no-non-null-assertion</code></td></tr>
+<tr><td>No floating promises</td><td><code>@typescript-eslint/no-floating-promises</code></td></tr>
+<tr><td>Type-only imports use <code>import type</code></td><td><code>consistent-type-imports</code></td></tr>
+<tr><td>Validate external input at the boundary and derive types from the schema</td><td>Review, Yup and class-validator</td></tr>
+<tr><td>No enums; <code>as const</code> objects and unions (except DTOs that need enums for Swagger)</td><td>Review</td></tr>
+</tbody></table></div>
+<p>ESLint uses the <code>typescript-eslint</code> <code>strictTypeChecked</code> and <code>stylisticTypeChecked</code> presets.</p>
+
+<h2 id="configuration">Configuration management</h2>
+<ul>
+<li>Every variable is listed in <code>.env.example</code> with a safe placeholder; that file never contains a working value.</li>
+<li>Each owner validates its variables at startup and reports every problem at once.</li>
+<li>Production refuses development conveniences such as generated secrets or pretty logs.</li>
+<li>Client-bundled values (<code>EXPO_PUBLIC_*</code>, <code>NEXT_PUBLIC_*</code>) are public by definition.</li>
+<li><code>npm run setup</code> creates local env files and never overwrites them.</li>
+</ul>
+
+<h2 id="errors">Error handling and logging</h2>
+<ul>
+<li>Throw <code>Error</code> subclasses, never strings. Catch only where you can handle, translate or add context.</li>
+<li>One error type per platform with a stable <code>code</code>: <code>AppError</code> in clients, <code>AppException</code> in the API.</li>
+<li>HTTP errors are Problem Details (RFC 9457) with a request ID; production 5xx bodies hide internals.</li>
+<li>Structured JSON logs with central redaction; never log bodies, passwords, tokens or secrets.</li>
+</ul>
+
+<h2 id="contracts">API contracts</h2>
+<ul>
+<li>Every endpoint has an <code>operationId</code>, a summary and documented responses, including error codes.</li>
+<li><code>openapi.json</code> is generated, committed and checked for drift.</li>
+<li>The shared reference auth contract is vendored unchanged by every client, with a contract test.</li>
+<li>Contract changes start at the API.</li>
+</ul>
+
+<h2 id="security">Security boundaries</h2>
+<p>No committed secrets; tokens out of browser JavaScript; refresh tokens in secure storage on mobile; deny-by-default authorization; explicit CORS, rate limits, body limits and security headers. Details and limits on the <a href="security.html">Security</a> page.</p>
+
+<h2 id="testing">Testing strategy</h2>
+<ul>
+<li>Cover the success path and the main failure paths. Bug fixes start with a failing test.</li>
+<li>Mock only at boundaries: the network, native modules and time. Database behavior is tested against real PostgreSQL.</li>
+<li>No snapshot-only tests, no assertions on mocks you configured yourself, no committed <code>.only</code>, no <code>.skip</code> without an issue.</li>
+<li>Coverage thresholds of 80% lines and branches are never lowered.</li>
+</ul>
+<p>Commands and layers: <a href="testing.html">Testing and CI/CD</a>.</p>
+
+<h2 id="quality-tools">Code quality tools</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Gate</th><th>Command</th></tr></thead>
+<tbody>
+<tr><td>Formatting (Prettier, single quotes)</td><td><code>npm run format:check</code></td></tr>
+<tr><td>Lint, zero warnings</td><td><code>npm run lint</code></td></tr>
+<tr><td>Type check</td><td><code>npm run typecheck</code></td></tr>
+<tr><td>Unused files, exports and dependencies</td><td><code>npm run knip</code></td></tr>
+<tr><td>Tests with coverage</td><td><code>npm run test:coverage</code></td></tr>
+<tr><td>All of the above that need no device or service</td><td><code>npm run validate</code></td></tr>
+</tbody></table></div>
+
+<h2 id="dependencies">Dependency management</h2>
+<p>A new dependency is accepted only when it solves a current problem the platform or an existing package does not, has a permissive license (MIT, Apache-2.0, BSD, ISC, 0BSD or BlueOak-1.0.0), is actively maintained, supports the runtime and TypeScript baseline, and does not tie core to a paid service. Prefer built-ins, then framework packages, then established community packages, then new code.</p>
+<ul>
+<li>Lockfiles are committed; installs use <code>npm ci</code>; <code>engine-strict=true</code>.</li>
+<li>Never <code>--force</code> or <code>--legacy-peer-deps</code>; a peer conflict is a finding to report.</li>
+<li>Stable releases only, even when a <code>latest</code> tag points to a prerelease.</li>
+<li>Each direct dependency has a row in <code>docs/dependencies.md</code>.</li>
+<li>Advisories without a reachable fix are recorded with their residual risk rather than forced with overrides.</li>
+</ul>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>Web: Playwright journeys run axe checks on every page; a skip link and visible keyboard focus are included; shadcn/ui builds on accessible Radix primitives.</li>
+<li>Mobile: a legibility-focused font, an accessible offline banner, labeled images and keyboard-aware forms.</li>
+<li>Setup: <code>--plain</code> mode for numbered menus without colors or cursor movement.</li>
+</ul>
+
+<h2 id="performance">Performance considerations</h2>
+<ul>
+<li>Web pages are Server Components by default and send JavaScript only for interaction.</li>
+<li>Hermes and the New Architecture are enabled on mobile; queries deduplicate and cache requests.</li>
+<li>The API uses cursor pagination on UUIDv7 IDs, cache-aside reads and, optionally, a shared Redis cache.</li>
+<li>Telemetry costs nothing until an endpoint is configured.</li>
+<li>No performance benchmarks are published; measure your own workload.</li>
+</ul>
+
+<h2 id="git">Git and contribution workflow</h2>
+<ul>
+<li>Default branch <code>main</code>; Conventional Commits: <code>feat</code>, <code>fix</code>, <code>perf</code>, <code>refactor</code>, <code>docs</code>, <code>test</code>, <code>build</code>, <code>ci</code>, <code>chore</code>, <code>revert</code>.</li>
+<li>Run <code>npm run validate</code> before every commit.</li>
+<li>Decisions are ADRs, append-only once accepted; change one by superseding it.</li>
+<li>Docs are updated in the same change as the code.</li>
+</ul>
+<p>Read the standards themselves in <a href="https://github.com/ufuktamson/engineering-standards">engineering-standards</a>: start with <code>docs/README.md</code>.</p>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

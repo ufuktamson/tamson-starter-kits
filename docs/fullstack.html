@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full-Stack Starter — Tamson Starter Kits</title>
+  <meta name="description" content="How the Tamson full-stack starter composes a NestJS API, Next.js web app and React Native mobile app from exact starter pins, with shared sign-in, one auth contract, coordinated ports and API addresses, local PostgreSQL and Redis, integration tests and module compatibility.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/fullstack.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Full-Stack Starter — Tamson Starter Kits">
+  <meta property="og:description" content="How the Tamson full-stack starter composes a NestJS API, Next.js web app and React Native mobile app from exact starter pins, with shared sign-in, one auth contract, coordinated ports and API addresses, local PostgreSQL and Redis, integration tests and module compatibility.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/fullstack.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Full-Stack Starter</h1>
+<p class="lead">A NestJS API, a Next.js web app and a React Native mobile app in one repository. They share one sign-in contract, and their ports, secrets and API addresses are set up for you.</p>
+<div class="meta"><span class="badge">fullstack-starter</span><span class="badge ok">Web and iOS accepted manually</span><span class="badge warn">Android and hosted CI pending</span></div>
+
+<h2 id="how">How the three apps work together</h2>
+<figure class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="fs-t fs-d">
+  <title id="fs-t">Full-stack request flow</title>
+  <desc id="fs-d">The browser talks only to the Next.js server, which calls the API from the server and keeps tokens in an encrypted cookie. The mobile app calls the API directly and keeps its refresh token in secure storage. The API stores data in PostgreSQL and optionally Redis.</desc>
+  <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dg-arrow-acc"/></marker></defs>
+  <rect x="10" y="20" width="130" height="64" rx="10" class="dg-box"/><text x="26" y="48" class="dg-text">Browser</text><text x="26" y="68" class="dg-sub">HttpOnly cookies</text>
+  <rect x="200" y="20" width="160" height="64" rx="10" class="dg-box"/><text x="216" y="48" class="dg-text">apps/web</text><text x="216" y="68" class="dg-sub">Next.js server :3000</text>
+  <rect x="10" y="200" width="130" height="64" rx="10" class="dg-box"/><text x="26" y="228" class="dg-text">apps/mobile</text><text x="26" y="248" class="dg-sub">SecureStore token</text>
+  <rect x="420" y="110" width="160" height="70" rx="10" class="dg-box-acc"/><text x="436" y="140" class="dg-text">apps/api</text><text x="436" y="160" class="dg-sub">NestJS :4000 /v1</text>
+  <rect x="620" y="60" width="90" height="50" rx="10" class="dg-box"/><text x="632" y="90" class="dg-text">PostgreSQL</text>
+  <rect x="620" y="180" width="90" height="50" rx="10" class="dg-box" stroke-dasharray="4 4"/><text x="640" y="210" class="dg-text">Redis</text>
+  <path d="M140 52 H198" class="dg-line-acc" marker-end="url(#fa)"/>
+  <path d="M360 52 C400 52 420 100 450 108" class="dg-line-acc" marker-end="url(#fa)"/>
+  <path d="M140 232 C300 232 380 180 440 182" class="dg-line-acc" marker-end="url(#fa)"/>
+  <path d="M580 130 L620 92" class="dg-line"/><path d="M580 160 L620 200" class="dg-line" stroke-dasharray="4 4"/>
+  <text x="150" y="40" class="dg-label">pages, actions</text>
+  <text x="372" y="40" class="dg-label">server-side fetch</text>
+  <text x="200" y="222" class="dg-label">HTTP + bearer token</text>
+</svg>
+<figcaption>Only the API talks to the database. The web app's tokens stay on its server; the browser only receives encrypted cookies.</figcaption>
+</figure>
+
+<h2 id="composition">Composition from exact pins</h2>
+<p>The template does not copy the three starters. <code>stack.json</code> pins one commit of each, and <code>npm run init</code> fetches those commits into <code>apps/</code> and runs each starter's own initializer with answers derived from one set of questions. The result is an ordinary repository: no submodules, no upstream link, no shared packages.</p>
+<pre><code class="language-json" data-file="stack.json" data-kind="repo">{
+  "$comment": "The starter commits this version composes. Change a pin only together with a verified generation (docs/verification.md).",
+  "apps": {
+    "api": { "starter": "nestjs-starter", "repository": "https://github.com/ufuktamson/nestjs-starter.git", "commit": "d27c92288f68897b195d19b60b2457cd36679309" },
+    "web": { "starter": "nextjs-starter", "repository": "https://github.com/ufuktamson/nextjs-starter.git", "commit": "5cf49b0ae6909cc0f26f1e34738230b257ee855c" },
+    "mobile": { "starter": "react-native-starter", "repository": "https://github.com/ufuktamson/react-native-starter.git", "commit": "37b6764636d114ca6a400a6db6f25636c342b6da" }
+  }
+}</code></pre>
+<p>Pinning means a full-stack project always starts from a combination that was generated and checked together. A starter fix reaches the full stack only when its pin moves, with a recorded generation. <code>.starter-kit.json</code> in your project records the exact commits.</p>
+
+<h3 id="independent">Independent dependencies and lockfiles</h3>
+<pre><code class="language-text">.
+├── apps/
+│   ├── api/       NestJS API: own package.json, lockfile, tests, Docker
+│   ├── web/       Next.js web app
+│   └── mobile/    React Native app with ios/ and android/
+├── scripts/
+│   ├── stack.mjs        setup, dev, services:stop, check:contract, validate
+│   └── integration.mjs  sign-in across the stack (auth module)
+├── .github/workflows/   ci.yml (root) and each app's workflows, scoped to its folder
+├── package.json         root commands and Prettier only; no app dependencies
+└── .starter-kit.json    the starter commits this project was created from</code></pre>
+<p>The apps are <strong>not</strong> npm workspaces. Each keeps its own lockfile, Node.js engine check, native toolchain (CocoaPods, Gradle) and the gates its starter verified. The root coordinates them with Node.js built-ins only. You can move an app into its own repository later without untangling shared packages.</p>
+
+<h2 id="quick-start">Quick start</h2>
+<pre><code class="language-sh">nvm install &amp;&amp; nvm use
+npm run setup        # done already if the CLI created the project
+npm run dev          # PostgreSQL in Docker, migrations, then the API and the web app
+npm run ios          # in a second terminal: the iOS simulator
+npm run android      # or the Android emulator</code></pre>
+
+<h2 id="environment">Environment configuration and ports</h2>
+<p><code>npm run setup</code> installs missing app dependencies and creates each app's local env file, never committed, with generated secrets and free ports:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>File</th><th>Written by setup</th></tr></thead>
+<tbody>
+<tr><td><code>apps/api/.env</code></td><td>Database password, <code>JWT_ACCESS_SECRET</code>, <code>PORT</code> (4000 or the next free port), PostgreSQL port</td></tr>
+<tr><td><code>apps/web/.env.local</code></td><td><code>SESSION_SECRET</code>, <code>AUTH_API_URL=http://127.0.0.1:&lt;api port&gt;</code></td></tr>
+<tr><td><code>apps/mobile/.env</code></td><td><code>EXPO_PUBLIC_API_URL=http://localhost:&lt;api port&gt;</code></td></tr>
+</tbody></table></div>
+<p>Setup never overwrites an env file. It only moves a client's local API address when the API's port changed. <code>npm run dev</code> starts the web app on 3000 or the next free port and tells you which.</p>
+
+<h3 id="networking">Simulator and emulator networking</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>From</th><th>API address</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Web server</td><td><code>http://127.0.0.1:4000</code></td><td>Same machine</td></tr>
+<tr><td>iOS simulator</td><td><code>http://localhost:4000</code></td><td>The simulator shares the computer's network</td></tr>
+<tr><td>Android emulator</td><td><code>http://10.0.2.2:4000</code></td><td>The emulator's alias for the host; the app translates <code>localhost</code> for you</td></tr>
+<tr><td>Physical phone</td><td><code>http://&lt;your computer's LAN address&gt;:4000</code></td><td>Set it in <code>apps/mobile/.env</code> and restart Metro</td></tr>
+</tbody></table></div>
+
+<h2 id="services">PostgreSQL, Redis and migrations</h2>
+<p><code>npm run dev</code> starts the API's Docker Compose services (PostgreSQL, and Redis when the <code>redis</code> module is kept), applies migrations with <code>prisma migrate deploy</code>, then runs <code>apps/api</code> <code>npm run start:dev</code> and <code>apps/web</code> <code>npm run dev</code> together with prefixed output. <kbd>Ctrl</kbd> <kbd>C</kbd> stops the app servers; <code>npm run services:stop</code> stops Docker and keeps the data.</p>
+
+<h2 id="sign-in">Shared authentication: register once, sign in everywhere</h2>
+<p>With the <code>auth</code> stack module (Recommended), the API owns accounts. The web app keeps the session in an encrypted cookie; the mobile app keeps its refresh token in SecureStore. An account registered on the web works on mobile and the other way round, because both talk to the same API.</p>
+<ul>
+<li>The API implements the reference auth API 2.0. The vendored contract lives in <code>apps/api/contracts/reference-auth-api.json</code>, <code>apps/web/contracts/openapi.json</code> and <code>apps/mobile/contracts/openapi.json</code>.</li>
+<li><code>npm run check:contract</code> checks that the three copies are identical; <code>npm run validate</code> runs it.</li>
+<li>A contract change starts in the API: change it, copy the contract to both clients, adapt them, then run <code>npm run validate</code>.</li>
+</ul>
+
+<h2 id="commands">Root commands</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>npm run setup</code></td><td>Dependencies, local env files, coordinated ports and API addresses</td></tr>
+<tr><td><code>npm run dev</code></td><td>Docker services, migrations, the API and the web app with prefixed output</td></tr>
+<tr><td><code>npm run services:stop</code></td><td>Stops the API's Docker services; data is kept</td></tr>
+<tr><td><code>npm run ios</code> / <code>android</code></td><td>Builds and runs the mobile app</td></tr>
+<tr><td><code>npm run check:contract</code></td><td>The clients' auth contract matches the API's</td></tr>
+<tr><td><code>npm run test:integration</code></td><td>Starts this API in Docker with throwaway secrets and runs the web journeys and the mobile auth client against it</td></tr>
+<tr><td><code>npm run validate</code></td><td>Root checks, then every app's <code>npm run validate</code>, with a PASS/FAIL summary</td></tr>
+</tbody></table></div>
+<p>Inside an app folder, that app's own commands work as described in its README.</p>
+
+<h2 id="integration">Integration tests</h2>
+<p><code>npm run test:integration</code> runs the web app's browser journeys and the mobile app's auth client against one real API, and they share accounts. Use <code>PLAYWRIGHT_CHANNEL=chrome</code> for your installed Chrome, or run <code>npx playwright install chromium</code> in <code>apps/web</code> first.</p>
+<p>Recorded evidence from a fresh Full generation and production build: web journeys 6/6, mobile auth client 8/8, and the web signing in with the mobile account 1/1, all against the same API.</p>
+
+<h2 id="modules">Optional module compatibility</h2>
+<p>Stack modules map to app modules: for example <code>auth</code> keeps API <code>users</code> and <code>auth</code> plus web and mobile <code>auth</code>; <code>query</code>, <code>state</code> and <code>uploads</code> affect only the web app; <code>redis</code>, <code>queue</code> and <code>rbac</code> only the API. All 144 valid stack selections map to valid selections in every app (<code>npm run check:modules</code>). See the <a href="cli.html#modules">module table</a>.</p>
+
+<h2 id="production">Production considerations</h2>
+<ul>
+<li>Set the web app's public HTTPS origin (<code>SITE_URL</code>) and a production <code>SESSION_SECRET</code>.</li>
+<li>Replace the development mobile identifiers with identifiers you control, and configure signing.</li>
+<li>The mobile app must use an HTTPS API address in production.</li>
+<li>Deploy each app on its own: the API and web as Docker images, the mobile app through the stores. Each app's <code>docs/</code> covers its deployment.</li>
+<li>Run migrations as a release step before the new API version starts.</li>
+</ul>
+
+<h2 id="limits">Limitations</h2>
+<ul>
+<li>Not verified: Android emulator builds of the composed mobile app, and mobile sign-in through the app UI in an automated run. Web and iOS were accepted manually by the maintainer.</li>
+<li>Generation with the default GitHub URLs is unverified; the preview reads pins from local clones with <code>TAMSON_STARTERS_SOURCE</code>.</li>
+<li>Root workflows exist but have not run on GitHub-hosted runners.</li>
+<li>Starting over locally: <code>npm run services:stop</code>, delete an app's env file and run <code>npm run setup</code>. New secrets mean the database keeps its old password, so also run <code>docker compose down --volumes</code> in <code>apps/api</code>, which deletes local data.</li>
+</ul>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

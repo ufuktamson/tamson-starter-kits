@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Assisted Development — Tamson Starter Kits</title>
+  <meta name="description" content="How Tamson Starter Kits guide coding agents through AGENTS.md and CLAUDE.md, how to give an agent context, reusable prompts for features, bug fixes, refactoring, tests and cross-app changes, how to review agent-generated changes, and how to stay provider-neutral.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/ai-assisted-development.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="AI-Assisted Development — Tamson Starter Kits">
+  <meta property="og:description" content="How Tamson Starter Kits guide coding agents through AGENTS.md and CLAUDE.md, how to give an agent context, reusable prompts for features, bug fixes, refactoring, tests and cross-app changes, how to review agent-generated changes, and how to stay provider-neutral.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/ai-assisted-development.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>AI-Assisted Development</h1>
+<p class="lead">“Engineered for AI agents” means the rules an agent needs are written in the repository, enforced by tools, and checkable with one command. It works with Claude Code, Codex or any other agent that reads files, and needs no special integration.</p>
+
+<h2 id="ai-ready">What “AI-ready” means here</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>An agent needs to know…</th><th>Where Tamson puts it</th><th>How it is enforced</th></tr></thead>
+<tbody>
+<tr><td>What to read first, and what to skip</td><td><code>AGENTS.md</code> → <em>Read first</em></td><td>Short discovery order; generated folders listed as never-scan</td></tr>
+<tr><td>How to prove a change works</td><td><code>AGENTS.md</code> → <em>Commands</em>, <em>Definition of Done</em></td><td><code>npm run validate</code> and the service-backed test commands</td></tr>
+<tr><td>Where code belongs</td><td><code>AGENTS.md</code> → <em>Architecture rules</em>, <code>docs/architecture.md</code></td><td>ESLint import-boundary rules, Knip</td></tr>
+<tr><td>Why things are the way they are</td><td><code>docs/adr/</code>, <code>docs/dependencies.md</code></td><td>ADRs are append-only; stop-and-ask before changing one</td></tr>
+<tr><td>What it must not do</td><td><code>AGENTS.md</code> → <em>Boundaries</em></td><td>Secrets ignored by Git; thresholds that fail the gate</td></tr>
+</tbody></table></div>
+<p>What it does <em>not</em> mean: Tamson does not run an agent for you, does not call an AI provider and does not guarantee that an agent's output is correct. You still review every change.</p>
+
+<h2 id="agents-md">How AGENTS.md and CLAUDE.md work</h2>
+<p><code>AGENTS.md</code> is a plain Markdown file at the repository root, read by many coding agents as project instructions (standards ADR-0010). Every Tamson repository and every generated project has one. <code>CLAUDE.md</code> contains a single import so Claude Code reads the same rules, with no second copy to drift:</p>
+<pre><code class="language-md" data-file="CLAUDE.md" data-kind="repo"># CLAUDE.md
+
+@AGENTS.md
+
+`AGENTS.md` (imported above) is the single source of truth for agent behavior in this repository. Add rules there, not here.</code></pre>
+<p>Each starter's <code>AGENTS.md</code> has the same sections:</p>
+<ol>
+<li><strong>Purpose</strong>: the stack in one sentence, and the standards baseline it follows.</li>
+<li><strong>Read first</strong>: <code>AGENTS.md</code> → <code>README.md</code> → <code>docs/architecture.md</code> → scripts → the feature you change and its tests.</li>
+<li><strong>Commands</strong>: what each verifies and what it requires (for example a running PostgreSQL).</li>
+<li><strong>Architecture rules</strong>: layers, ownership, configuration, errors and API documentation.</li>
+<li><strong>Tests</strong>: what to cover, what not to mock, failing-first tests for bugs, no lowered thresholds.</li>
+<li><strong>Dependencies</strong>: prefer what exists; record each new one; never <code>--force</code>.</li>
+<li><strong>Boundaries</strong>: never read secrets; never push or publish; when to stop and ask.</li>
+<li><strong>Definition of Done</strong>: the gates that must pass and the docs to update in the same change.</li>
+</ol>
+
+<h3 id="repo-specific">Repository-specific instructions</h3>
+<p>In a full-stack project there are four contracts: the root <code>AGENTS.md</code> for cross-app rules, and one inside each of <code>apps/api</code>, <code>apps/web</code> and <code>apps/mobile</code>. The root tells the agent to read the app's own file before working there, so each app's commands and boundaries apply inside its folder. Add your own project rules to the relevant <code>AGENTS.md</code> as your product grows, for example naming conventions for your domain.</p>
+
+<h2 id="context">Giving an agent the right context</h2>
+<ul>
+<li><strong>Name the app and the feature.</strong> “In <code>apps/api</code>, the <code>notes</code> module” is better than “the backend”.</li>
+<li><strong>Point at an example to follow.</strong> The starters' example features (<code>notes</code>, <code>feedback</code>, <code>status</code>, <code>settings</code>) are reference implementations.</li>
+<li><strong>Paste real output.</strong> The failing command and its full error, including the Problem Details <code>code</code> or the <code>requestId</code>.</li>
+<li><strong>State the acceptance criteria</strong> and the commands that prove them.</li>
+<li><strong>Say what must not change:</strong> a contract, an ADR, a security setting.</li>
+<li><strong>Keep secrets out.</strong> Never paste <code>.env</code> contents; the agent contract forbids reading them, and you should not supply them.</li>
+</ul>
+
+<h2 id="prompts">Reusable prompts</h2>
+<p>Copy a prompt, fill in the angle brackets, and paste it into your agent. They are deliberately provider-neutral.</p>
+
+<div class="prompt-card"><header><h4>Plan before code</h4><span data-copy-target="pr-plan" aria-label="Copy prompt"></span></header>
+<pre id="pr-plan">Read AGENTS.md, README.md and docs/architecture.md first.
+I want to &lt;goal&gt;. Before changing any file, give me a short plan:
+- which feature or module owns this change, and which files you will add or edit;
+- whether it changes a database schema, the API contract, configuration or a security setting;
+- which tests you will add and which commands will prove the change.
+Stop after the plan and wait for my answer.</pre></div>
+
+<div class="prompt-card"><header><h4>New feature</h4><span data-copy-target="pr-feature" aria-label="Copy prompt"></span></header>
+<pre id="pr-feature">Follow AGENTS.md. Add &lt;feature&gt; to &lt;app&gt;.
+Model it on the existing &lt;example feature&gt; feature: same folder layout, public index.ts,
+registration in the composition root, translations in every enabled language.
+Acceptance criteria:
+- &lt;criterion 1&gt;
+- &lt;criterion 2&gt;
+Add tests for the success path and the main failure paths. Update docs in the same change.
+Run the Definition of Done commands and report each command with its real result.
+Do not add a runtime dependency or change authentication, CORS or security headers without asking.</pre></div>
+
+<div class="prompt-card"><header><h4>Bug fix</h4><span data-copy-target="pr-bug" aria-label="Copy prompt"></span></header>
+<pre id="pr-bug">Follow AGENTS.md. Bug in &lt;app&gt;: &lt;what happens&gt; instead of &lt;what should happen&gt;.
+Steps to reproduce: &lt;steps&gt;. Output: &lt;paste the error, Problem Details code or requestId&gt;.
+First write a test that fails because of this bug and show me it failing.
+Then fix the cause, not the symptom, in the owning feature.
+Run npm run validate (and the service-backed tests if the database or API is involved)
+and report the real results. Do not weaken or skip any existing test.</pre></div>
+
+<div class="prompt-card"><header><h4>Refactoring</h4><span data-copy-target="pr-refactor" aria-label="Copy prompt"></span></header>
+<pre id="pr-refactor">Follow AGENTS.md. Refactor &lt;code area&gt; to &lt;goal, e.g. remove duplication between X and Y&gt;.
+Behavior must not change: no API, contract, schema or user-visible change.
+Keep the import boundaries (core never imports features; features only through index.ts).
+Move code into core only if two features use it.
+Show the existing tests passing before and after. Report npm run validate with real output.</pre></div>
+
+<div class="prompt-card"><header><h4>Test coverage</h4><span data-copy-target="pr-tests" aria-label="Copy prompt"></span></header>
+<pre id="pr-tests">Follow AGENTS.md. Improve tests for &lt;file or feature&gt;.
+Cover the success path and the main failure paths that are not yet tested.
+Mock only at boundaries as AGENTS.md describes (for the API: real PostgreSQL, no mocked repositories).
+No snapshot-only tests and no assertions on mocks you configured yourself.
+Do not lower coverage thresholds. Report the coverage command and its real result.</pre></div>
+
+<div class="prompt-card"><header><h4>Cross-app change (full stack)</h4><span data-copy-target="pr-cross" aria-label="Copy prompt"></span></header>
+<pre id="pr-cross">Read the root AGENTS.md, then apps/api/AGENTS.md, apps/web/AGENTS.md and apps/mobile/AGENTS.md.
+I want &lt;capability&gt; available on web and mobile.
+Work API first: add or change the endpoint in apps/api, document it, run npm run openapi:generate,
+and add API tests. Then update apps/web and apps/mobile to use it.
+Never edit the vendored sign-in contract in only one app.
+Finish with the root npm run validate and npm run check:contract, and report real results.</pre></div>
+
+<div class="prompt-card"><header><h4>Review my agent's change</h4><span data-copy-target="pr-review" aria-label="Copy prompt"></span></header>
+<pre id="pr-review">Review the uncommitted changes against AGENTS.md as a strict reviewer. List:
+- files placed in the wrong layer or feature, and import-boundary violations;
+- missing tests, weakened tests or lowered thresholds;
+- schema changes without a migration, API changes without openapi.json, config without .env.example;
+- new dependencies not recorded in docs/dependencies.md;
+- anything touching authentication, sessions, cryptography, CORS, CSP or headers.
+Do not change files; report findings with file and line.</pre></div>
+
+<h2 id="contracts-security">Preserving API contracts and security boundaries</h2>
+<ul>
+<li><strong>The API owns the contract.</strong> Endpoints change in <code>apps/api</code> first, then <code>openapi.json</code> is regenerated and committed, then the clients change. A drift test fails otherwise.</li>
+<li><strong>The sign-in contract is vendored byte for byte.</strong> Never edit one copy to make a check pass; change it in the API and copy it to both clients.</li>
+<li><strong>Stop-and-ask areas.</strong> Every <code>AGENTS.md</code> tells agents to stop before touching authentication, session handling, cryptography, CORS, CSP or security headers, signing, accepted ADRs, or before adding a runtime dependency. Treat a change in those areas as a design decision you make, not something to accept in passing.</li>
+<li><strong>Secrets.</strong> Agents are told never to read or print <code>.env</code> files, keys or tokens.</li>
+</ul>
+
+<h2 id="workflow">A realistic feature workflow</h2>
+<p>This walkthrough shows how a feature moves through the existing architecture of a full-stack project. It is an <strong>illustrative plan</strong>, not a recorded run: Tamson does not claim that this feature has been generated and validated in a fresh project.</p>
+<p><strong>Goal:</strong> let signed-in users tag their notes, and filter by tag.</p>
+<ol class="steps">
+<li><strong>Plan.</strong> Use the “Plan before code” prompt. A good plan names the <code>notes</code> module in <code>apps/api</code> as the owner, a schema change with a migration, new DTO fields, an OpenAPI update, and client changes in the web app.</li>
+<li><strong>Schema and migration.</strong> The agent edits <code>apps/api/prisma/schema/notes.prisma</code> and runs <code>npm run db:migrate:dev -- --name add_note_tags</code>. You check that the migration is committed and only touches the <code>notes</code> tables.</li>
+<li><strong>DTOs, service and controller.</strong> Tags are added to <code>CreateNoteDto</code> with class-validator limits; a <code>tag</code> query parameter filters the list; Problem Details codes are documented with <code>@ApiProblem</code>.</li>
+<li><strong>Contract.</strong> <code>npm run openapi:generate</code> updates <code>openapi.json</code>. The sign-in contract is untouched.</li>
+<li><strong>API tests.</strong> An integration test against real PostgreSQL covers creating, filtering and rejecting invalid tags; <code>npm run validate</code>, <code>npm run test:coverage</code> and <code>npm run test:e2e</code> pass.</li>
+<li><strong>Web.</strong> A feature folder renders the list on the server and a client form submits through a Server Action that validates with the same Yup schema. Messages are added to every enabled locale.</li>
+<li><strong>Review.</strong> Run the “Review my agent's change” prompt, then read the diff yourself with the checklist below.</li>
+<li><strong>Finish.</strong> Root <code>npm run validate</code> and <code>npm run check:contract</code> pass; commit with a Conventional Commit message such as <code>feat(notes): add tags</code>.</li>
+</ol>
+
+<h2 id="review">Reviewing agent-generated changes</h2>
+<ul>
+<li><strong>Evidence:</strong> did the agent report the commands it ran with real output, or only claim success? Run <code>npm run validate</code> yourself.</li>
+<li><strong>Placement:</strong> is new code in the owning feature, imported only through <code>index.ts</code>?</li>
+<li><strong>Tests:</strong> do new tests fail without the change? Were any tests deleted, skipped or loosened?</li>
+<li><strong>Contracts:</strong> schema change → migration; API change → <code>openapi.json</code>; new variable → config validation and <code>.env.example</code>.</li>
+<li><strong>Dependencies:</strong> any new package is justified and recorded in <code>docs/dependencies.md</code>.</li>
+<li><strong>Security:</strong> no secrets in code or logs; no changes to auth, sessions, CORS, CSP or headers you did not ask for.</li>
+<li><strong>Docs:</strong> architecture, module docs and ADRs updated in the same change.</li>
+</ul>
+
+<h2 id="tools">Claude Code, Codex and other agents</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Agent</th><th>How it picks up the rules</th></tr></thead>
+<tbody>
+<tr><td>Claude Code</td><td>Reads <code>CLAUDE.md</code>, which imports <code>AGENTS.md</code></td></tr>
+<tr><td>Codex and other agents that support <code>AGENTS.md</code></td><td>Read <code>AGENTS.md</code> directly</td></tr>
+<tr><td>Any other assistant</td><td>Start with: “Read AGENTS.md and follow it for this task.”</td></tr>
+</tbody></table></div>
+<p>No repository contains provider SDKs, IDE plugins or project-management integrations; that was a deliberate decision when an agent-platform integration was cancelled. You can switch agents, or use none, without changing the project.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>An agent can still misread or ignore instructions. The gates catch many mistakes, not all.</li>
+<li>Rules in prose that no tool enforces, such as “stop and ask”, depend on the agent honoring them.</li>
+<li>The starters were exercised with one small feature each in disposable clones, which found and fixed one documentation gap. That was not a cold-start agent evaluation.</li>
+</ul>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

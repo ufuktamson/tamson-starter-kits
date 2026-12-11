@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en" data-root=".">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tamson Starter Kits — Stop rebuilding foundations. Start building products.</title>
+  <meta name="description" content="Free, MIT-licensed starter kits for React Native, Next.js, NestJS and a full stack. Modular, tested foundations with AGENTS.md guidance for AI coding agents, created with one interactive CLI.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Tamson Starter Kits — Built for developers. Engineered for AI agents.">
+  <meta property="og:description" content="Stop rebuilding foundations. Start building products. Free, modular starters for mobile, web and API, with one interactive CLI.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tamson Starter Kits: Stop rebuilding foundations. Start building products.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="content">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="badge accent"><span class="dot"></span>Free and MIT licensed</span>
+            <a class="badge warn" href="docs/community.html#release-status">Private preview · not yet public</a>
+          </div>
+          <h1 id="hero-title">Stop rebuilding foundations. <span class="accent">Start building products.</span></h1>
+          <p class="tagline">Built for developers. Engineered for AI agents.</p>
+          <p class="lede">Tamson Starter Kits give you a tested starting point for a mobile app, a web app, an API, or all three together. Pick the features you need in one interactive command, and get a project that you and your coding agent can read, extend and verify.</p>
+
+          <div class="command tabs">
+            <div role="tablist" aria-label="Ways to create a project">
+              <button role="tab" id="tab-npm" aria-controls="panel-npm" aria-selected="true" type="button">npm (planned)</button>
+              <button role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="false" type="button">Private preview</button>
+            </div>
+            <div role="tabpanel" id="panel-npm" aria-labelledby="tab-npm">
+              <div class="cmd-line"><span class="prompt" aria-hidden="true">$</span><code id="cmd-npm">npm create tamson-app</code><span data-copy-target="cmd-npm" aria-label="Copy the npm command"></span></div>
+              <p class="cmd-note"><span class="badge warn">Not on npm yet</span><span>This is the command after the public release. <a href="docs/getting-started.html#private-preview">Use the preview today</a>.</span></p>
+            </div>
+            <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" hidden>
+              <div class="cmd-line"><span class="prompt" aria-hidden="true">$</span><code id="cmd-preview">npm ci &amp;&amp; npm run build &amp;&amp; node dist/cli.js --ref main</code><span data-copy-target="cmd-preview" aria-label="Copy the preview command"></span></div>
+              <p class="cmd-note"><span class="badge info">Needs repository access</span><span>Run inside a <code>create-tamson-app</code> checkout. <a href="docs/getting-started.html#private-preview">Full steps</a>.</span></p>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="docs/getting-started.html">Get started
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/ufuktamson/tamson-starter-kits">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              GitHub</a>
+            <a class="btn btn-ghost" href="https://github.com/sponsors/ufuktamson"><span class="heart" aria-hidden="true">♥</span> Sponsor</a>
+          </div>
+        </div>
+
+        <figure class="terminal" aria-labelledby="demo-caption" style="margin:0">
+          <div class="terminal-bar">
+            <i></i><i></i><i></i>
+            <span class="title">create-tamson-app — interactive</span>
+            <button type="button" id="demo-replay">Replay</button>
+          </div>
+          <pre id="demo-screen" aria-hidden="true"></pre>
+          <figcaption id="demo-caption" class="visually-hidden">A recorded walkthrough of the interactive CLI: choose the API (NestJS) starter, name the folder acme-api, answer the project name, description and code owner questions, choose the Recommended feature profile and development defaults, review the plan, and receive the startup commands.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Why start here</span>
+          <h2 id="why-title">A coding agent can write an app. It should not have to invent its foundation every time.</h2>
+          <p>Generating a whole architecture from a prompt gives you code that nobody has run, reviewed or kept consistent. Tamson gives the agent, and you, a foundation that has already been built, tested and documented, so the work starts with your product.</p>
+        </div>
+        <div class="versus reveal">
+          <div class="neg">
+            <h3><span class="badge">From a blank prompt</span></h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>A different structure, set of libraries and error format each time you ask.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Authentication, token storage and security headers written from scratch, with no tests to show they work.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Versions picked from memory, which may be outdated or incompatible with each other.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>No written rules, so every new session has to rediscover how the project works.</span></li>
+            </ul>
+          </div>
+          <div class="pos">
+            <h3><span class="badge accent">From a Tamson starter</span></h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>One feature-based architecture across mobile, web and API, with import boundaries enforced by ESLint.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Sign-in with refresh-token rotation that has unit, integration and cross-app tests behind it.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Pinned versions in committed lockfiles, with recorded compatibility evidence and a written purpose for every dependency.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><code>AGENTS.md</code>, architecture notes and one <code>npm run validate</code> command that any agent can follow and check its work against.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Starters -->
+    <section class="section" id="starters" aria-labelledby="starters-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Four starters</span>
+          <h2 id="starters-title">Choose a platform, or take the whole stack.</h2>
+          <p>Each starter is an independent repository with its own tests, docs and <code>AGENTS.md</code>. Optional features are removed cleanly at setup, so your project only contains what you chose.</p>
+        </div>
+        <div class="grid grid-4">
+          <a class="card starter-card reveal" href="docs/react-native.html">
+            <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+            <span class="id">react-native-starter</span>
+            <h3>Mobile app</h3>
+            <ul>
+              <li>Expo SDK 58 development builds with committed <code>ios/</code> and <code>android/</code></li>
+              <li>Settings, light and dark themes, English and Turkish</li>
+              <li>Optional sign-in with SecureStore refresh tokens</li>
+            </ul>
+            <div class="chips"><span class="chip">React Native 0.88</span><span class="chip">Expo</span><span class="chip">TanStack Query</span><span class="chip">Zustand</span></div>
+            <span class="more">Mobile starter</span>
+          </a>
+          <a class="card starter-card reveal" href="docs/nextjs.html">
+            <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg></span>
+            <span class="id">nextjs-starter</span>
+            <h3>Web app</h3>
+            <ul>
+              <li>Next.js 16 App Router, server-first pages</li>
+              <li>Per-request CSP nonce and security headers</li>
+              <li>Encrypted cookie sessions, locales, themes</li>
+            </ul>
+            <div class="chips"><span class="chip">React 19</span><span class="chip">Tailwind CSS</span><span class="chip">shadcn/ui</span><span class="chip">next-intl</span></div>
+            <span class="more">Web starter</span>
+          </a>
+          <a class="card starter-card reveal" href="docs/nestjs.html">
+            <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4c-2 0-3 1-3 3v2.5c0 1.2-.8 2.5-2 2.5 1.2 0 2 1.3 2 2.5V17c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2.5c0 1.2.8 2.5 2 2.5-1.2 0-2 1.3-2 2.5V17c0 2-1 3-3 3"/><path d="M10 12h4"/></svg></span>
+            <span class="id">nestjs-starter</span>
+            <h3>REST API</h3>
+            <ul>
+              <li>NestJS 12, PostgreSQL 18, Prisma 7, OpenAPI 3.1</li>
+              <li>Problem Details errors, structured logs, health checks</li>
+              <li>Optional accounts, RBAC, Redis, BullMQ, tracing</li>
+            </ul>
+            <div class="chips"><span class="chip">Argon2id</span><span class="chip">JWT</span><span class="chip">Docker</span><span class="chip">Vitest</span></div>
+            <span class="more">API starter</span>
+          </a>
+          <a class="card starter-card featured reveal" href="docs/fullstack.html">
+            <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span>
+            <span class="id">fullstack-starter</span>
+            <h3>Full stack</h3>
+            <ul>
+              <li>API, web and mobile in one repository</li>
+              <li>Register once, sign in on web and mobile</li>
+              <li>Ports, secrets and API addresses set up for you</li>
+            </ul>
+            <div class="chips"><span class="chip">Pinned starters</span><span class="chip">Shared contract</span><span class="chip">npm run dev</span></div>
+            <span class="more">Full-stack starter</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section" id="architecture" aria-labelledby="arch-title">
+      <div class="container split">
+        <div class="reveal">
+          <span class="kicker">How the stack fits together</span>
+          <h2 class="section-title" id="arch-title">Three independent apps. One sign-in contract.</h2>
+          <p class="lede" style="color:var(--muted);margin-top:14px">The full-stack starter does not copy code. It pins one tested commit of each starter, runs each starter's own setup, and coordinates them from the root with plain Node.js scripts.</p>
+          <ul class="checklist">
+            <li><span>The API owns accounts. The web app keeps the session in an encrypted, <code>HttpOnly</code> cookie, and the mobile app keeps its refresh token in secure device storage.</span></li>
+            <li><span>All three apps vendor the same reference auth contract. <code>npm run check:contract</code> fails if the copies differ.</span></li>
+            <li><span><code>npm run setup</code> picks free ports, generates local secrets and points both clients at the API.</span></li>
+            <li><span>Each app keeps its own lockfile, tests and native toolchain. There are no shared packages to untangle later.</span></li>
+          </ul>
+          <p style="margin-top:22px"><a class="btn btn-secondary" href="docs/architecture.html">Read the architecture guide</a></p>
+        </div>
+        <figure class="diagram reveal" style="margin:0">
+          <svg viewBox="0 0 640 420" role="img" aria-labelledby="dg1-title dg1-desc">
+            <title id="dg1-title">Full-stack architecture</title>
+            <desc id="dg1-desc">The Next.js web app on port 3000 calls the NestJS API on port 4000 from the server, keeping the session in an encrypted cookie. The React Native app on iOS and Android calls the same API and keeps its refresh token in secure storage. The API uses PostgreSQL and, optionally, Redis in Docker. All three apps vendor the same auth contract.</desc>
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dg-arrow-acc"/></marker>
+            </defs>
+            <rect x="20" y="30" width="180" height="96" rx="10" class="dg-box"/>
+            <text x="40" y="62" class="dg-text">Web app</text>
+            <text x="40" y="84" class="dg-sub">apps/web · Next.js</text>
+            <text x="40" y="104" class="dg-sub">:3000 or next free</text>
+
+            <rect x="440" y="30" width="180" height="96" rx="10" class="dg-box"/>
+            <text x="460" y="62" class="dg-text">Mobile app</text>
+            <text x="460" y="84" class="dg-sub">apps/mobile · Expo</text>
+            <text x="460" y="104" class="dg-sub">iOS · Android</text>
+
+            <rect x="230" y="190" width="180" height="96" rx="10" class="dg-box-acc"/>
+            <text x="250" y="222" class="dg-text">API</text>
+            <text x="250" y="244" class="dg-sub">apps/api · NestJS</text>
+            <text x="250" y="264" class="dg-sub">:4000 · /docs</text>
+
+            <path d="M110 126 C110 170 180 238 228 238" class="dg-line-acc" marker-end="url(#ah)"/>
+            <path d="M530 126 C530 170 460 238 412 238" class="dg-line-acc" marker-end="url(#ah)"/>
+            <text x="34" y="160" class="dg-label">server-side fetch</text>
+            <text x="34" y="176" class="dg-label">encrypted cookie session</text>
+            <text x="470" y="160" class="dg-label">HTTP + JSON</text>
+            <text x="440" y="176" class="dg-label">refresh token in SecureStore</text>
+
+            <rect x="150" y="340" width="150" height="56" rx="10" class="dg-box"/>
+            <text x="168" y="364" class="dg-text">PostgreSQL</text>
+            <text x="168" y="384" class="dg-sub">Docker · :5432</text>
+            <rect x="340" y="340" width="150" height="56" rx="10" class="dg-box" stroke-dasharray="4 4"/>
+            <text x="358" y="364" class="dg-text">Redis</text>
+            <text x="358" y="384" class="dg-sub">optional · Docker</text>
+            <path d="M290 286 L240 338" class="dg-line"/>
+            <path d="M350 286 L400 338" class="dg-line" stroke-dasharray="4 4"/>
+
+            <rect x="236" y="44" width="168" height="66" rx="8" fill="none" class="dg-line" stroke-dasharray="3 4"/>
+            <text x="252" y="70" class="dg-label">reference auth API 2.0</text>
+            <text x="252" y="90" class="dg-label">vendored in all three</text>
+          </svg>
+          <figcaption>Addresses are chosen by <code>npm run setup</code>. The Android emulator reaches the API through <code>10.0.2.2</code>; the app translates <code>localhost</code> for you.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">What you get</span>
+          <h2 id="features-title">The parts every product needs, already working together.</h2>
+        </div>
+        <div class="features reveal">
+          <div class="feature">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg>
+            <h3>Modular by design</h3>
+            <p>Recommended, Full, Minimal or Custom. Unselected modules are removed with their code, packages, variables, docs and tests.</p>
+          </div>
+          <div class="feature">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h3>Security in the defaults</h3>
+            <p>Argon2id passwords, rotating refresh tokens with reuse detection, encrypted web sessions, CSP nonces, rate limits and validated configuration.</p>
+          </div>
+          <div class="feature">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/><path d="M15 16l1.5 1.5L19 15"/></svg>
+            <h3>AI-ready, provider-neutral</h3>
+            <p>Plain <code>AGENTS.md</code> files describe commands, rules, boundaries and the definition of done. They work with any agent that reads files.</p>
+          </div>
+          <div class="feature">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+            <h3>Tests that mean something</h3>
+            <p>Vitest, Jest, Playwright with axe, Supertest and Maestro flows. Database tests run against real PostgreSQL, never mocked repositories.</p>
+          </div>
+          <div class="feature">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+            <h3>Beginner-friendly setup</h3>
+            <p>Arrow-key menus with plain explanations, generated local secrets, free-port detection and pre-run checks that name the exact fix.</p>
+          </div>
+          <div class="feature">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/></svg>
+            <h3>No lock-in</h3>
+            <p>No paid accounts, hosted services or private packages are required. The generated project is an ordinary repository that you own.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Modules at a glance</span>
+          <h2 id="compare-title">What each starter includes.</h2>
+          <p><strong>Core</strong> is always present. <strong>Optional</strong> modules are chosen at setup; ★ marks the Recommended profile.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="matrix">
+            <caption class="visually-hidden">Features and optional modules by starter</caption>
+            <thead>
+              <tr><th scope="col">Capability</th><th scope="col">React Native</th><th scope="col">Next.js</th><th scope="col">NestJS</th><th scope="col">Full stack</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Typed, validated configuration</th><td class="yes">Core</td><td class="yes">Core</td><td class="yes">Core</td><td class="yes">Core</td></tr>
+              <tr><th scope="row">Problem Details errors and redacted logs</th><td class="yes">Core</td><td class="yes">Core</td><td class="yes">Core</td><td class="yes">Core</td></tr>
+              <tr><th scope="row">Languages (English, Turkish example) and themes</th><td class="yes">Core</td><td class="yes">Core</td><td class="no">—</td><td class="yes">Core</td></tr>
+              <tr><th scope="row">Sign-in, registration and sessions</th><td>Optional ★</td><td>Optional ★</td><td>Optional ★ <small>(users, auth)</small></td><td>Optional ★ <small>shared</small></td></tr>
+              <tr><th scope="row">Roles and permissions (RBAC)</th><td class="no">—</td><td class="no">—</td><td>Optional ★</td><td>Optional ★</td></tr>
+              <tr><th scope="row">Server data caching (TanStack Query)</th><td class="yes">Core</td><td>Optional ★</td><td class="no">—</td><td>Optional ★</td></tr>
+              <tr><th scope="row">Shared client state (Zustand)</th><td class="yes">Core</td><td>Optional ★</td><td class="no">—</td><td>Optional ★</td></tr>
+              <tr><th scope="row">File uploads with progress</th><td class="no">—</td><td>Optional</td><td class="no">—</td><td>Optional</td></tr>
+              <tr><th scope="row">Redis cache and shared rate limits</th><td class="no">—</td><td class="no">—</td><td>Optional</td><td>Optional</td></tr>
+              <tr><th scope="row">Background jobs (BullMQ)</th><td class="no">—</td><td class="no">—</td><td>Optional</td><td>Optional</td></tr>
+              <tr><th scope="row">OpenTelemetry tracing</th><td class="no">—</td><td>Optional ★</td><td>Optional ★</td><td>Optional ★</td></tr>
+              <tr><th scope="row">Docker image</th><td class="no">—</td><td class="yes">Core</td><td class="yes">Core</td><td class="yes">Per app</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);font-size:.9rem" class="reveal">Full details per module: <a href="docs/technology-guides.html">Technology Guides</a>.</p>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section class="section" id="ai" aria-labelledby="ai-title">
+      <div class="container split">
+        <figure class="reveal" style="margin:0">
+          <pre><code class="language-md" data-file="nestjs-starter/AGENTS.md" data-kind="excerpt">## Architecture rules
+
+- Core never imports modules or integrations; modules never import
+  integrations; a module is imported by others only through its index.ts.
+- Each module owns its tables: its Prisma file in prisma/schema/,
+  its seed in prisma/seed/, and the only code that queries them.
+- Errors cross boundaries as AppException with a stable code;
+  every HTTP error is Problem Details.
+
+## Boundaries
+
+- Stop and ask before: changing an accepted ADR or the reference
+  auth API; adding a runtime dependency; touching authentication,
+  session handling, cryptography, CORS or security headers.
+
+## Definition of Done
+
+npm run validate passes; for database, API or security changes,
+npm run test:coverage and npm run test:e2e pass too.</code></pre>
+        </figure>
+        <div class="reveal">
+          <span class="kicker">AI-assisted development</span>
+          <h2 class="section-title" id="ai-title">Engineered for agents means written down, enforced and checkable.</h2>
+          <p class="lede" style="color:var(--muted);margin-top:14px">Every repository ships an <code>AGENTS.md</code> contract, with a one-line <code>CLAUDE.md</code> that imports it. It tells any coding agent what to read first, which commands prove a change, where code belongs and when to stop and ask.</p>
+          <ul class="checklist">
+            <li><span>Rules are backed by lint rules, type checks and tests, not only by prose.</span></li>
+            <li><span>No provider SDK, IDE plugin or project-management integration is required.</span></li>
+            <li><span>Reusable prompts for features, fixes, refactors and tests are in the guide.</span></li>
+          </ul>
+          <p style="margin-top:22px"><a class="btn btn-secondary" href="docs/ai-assisted-development.html">Open the AI-assisted development guide</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evidence -->
+    <section class="section tight" id="evidence" aria-labelledby="evidence-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Recorded evidence</span>
+          <h2 id="evidence-title">Claims backed by checks you can run yourself.</h2>
+          <p>These figures come from the repositories' verification records. They describe local runs on the maintainer's machines; hosted CI has not run them yet.</p>
+        </div>
+        <div class="evidence reveal">
+          <div><strong>24 · 64 · 2</strong><span>Valid module selections checked by <code>npm run check:modules</code> in NestJS, Next.js and React Native</span></div>
+          <div><strong>144</strong><span>Full-stack feature selections mapped to valid selections in each app</span></div>
+          <div><strong>2.0.0</strong><span>Reference auth contract version, byte-identical in the API, web and mobile starters</span></div>
+          <div><strong>0</strong><span>Runtime dependencies in the <code>create-tamson-app</code> CLI</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status -->
+    <section class="section" id="status" aria-labelledby="status-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Release status</span>
+          <h2 id="status-title">Honest about where things stand.</h2>
+          <p>All six repositories are private while the remaining release gates are worked through. This site describes the current state and will be updated as gates close.</p>
+        </div>
+        <div class="status-board reveal">
+          <div class="status-col">
+            <h3><span class="badge ok"><span class="dot"></span>Verified locally</span></h3>
+            <ul>
+              <li>Quality gates and test suites of every repository</li>
+              <li>Generation of all four starters on macOS, and the three app starters on Linux in a container</li>
+              <li>Web and mobile auth clients against the real NestJS API</li>
+              <li>iOS simulator builds of the mobile starter</li>
+            </ul>
+          </div>
+          <div class="status-col">
+            <h3><span class="badge info"><span class="dot"></span>Accepted manually</span></h3>
+            <ul>
+              <li>A full-stack project generated from the private repositories, with shared sign-in, sign-out, language and theme switching on web and iOS</li>
+              <li>Terminal setup improvements with targeted regression tests</li>
+            </ul>
+          </div>
+          <div class="status-col">
+            <h3><span class="badge warn"><span class="dot"></span>Open before release</span></h3>
+            <ul>
+              <li>Android builds, release signing and Maestro flows</li>
+              <li>Hosted GitHub Actions runs (Actions is currently off)</li>
+              <li>Pending dependency security alerts and the next Next.js security release</li>
+              <li>Public repositories, stable release tags and npm publication</li>
+            </ul>
+          </div>
+        </div>
+        <p class="reveal" style="margin-top:18px"><a href="docs/community.html#release-status">Full release status and roadmap →</a></p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">Stop rebuilding foundations. Start building products.</h2>
+        <p>Read the guides, follow the project, and support its development if it helps you.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="docs/getting-started.html">Get started</a>
+          <a class="btn btn-secondary" href="docs/index.html">Browse the documentation</a>
+          <a class="btn btn-ghost" href="https://github.com/sponsors/ufuktamson"><span class="heart" aria-hidden="true">♥</span> Sponsor on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

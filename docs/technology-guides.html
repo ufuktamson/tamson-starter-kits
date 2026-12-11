@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technology Guides — Tamson Starter Kits</title>
+  <meta name="description" content="Every significant technology and optional module in Tamson Starter Kits explained: what it is, why it was selected, the problem it solves, its benefits, when to use it, whether it is required, how it is configured and used, a code example and its trade-offs.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/technology-guides.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Technology Guides — Tamson Starter Kits">
+  <meta property="og:description" content="Every significant technology and optional module in Tamson Starter Kits explained: what it is, why it was selected, the problem it solves, its benefits, when to use it, whether it is required, how it is configured and used, a code example and its trade-offs.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/technology-guides.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Technology Guides</h1>
+<p class="lead">Each guide answers the same questions: what it is, why Tamson uses it, what problem it solves, when you need it, whether it is required, how it is configured, where it lives in the code, an example and its trade-offs.</p>
+<div class="callout note"><div><p><strong>Reading the examples.</strong> <span class="badge ok">From the repo</span> and <span class="badge ok">Repo excerpt</span> blocks are copied from a starter, sometimes shortened. <span class="badge info">Illustrative</span> blocks show how you would extend the code; the text names the file where such code belongs. Each starter's <code>docs/dependencies.md</code> lists every direct dependency and why it exists.</p></div></div>
+
+<h2 id="foundation">Foundation</h2>
+
+<section class="tech" aria-labelledby="g-typescript">
+<header><h3 id="g-typescript">TypeScript</h3><span class="badge accent">Required</span><span class="badge">All repositories</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>JavaScript with static types, checked by the compiler before the code runs.</dd>
+<dt>Why we chose it</dt><dd>The three frameworks are written for it, and types are the cheapest way to make code readable by people and agents alike.</dd>
+<dt>Problem solved</dt><dd>Mismatched shapes between modules, typos in property names and unchecked <code>undefined</code> values.</dd>
+<dt>Benefits</dt><dd>Refactors that the compiler checks; editor completion; translation keys and routes checked at compile time.</dd>
+<dt>Use it when</dt><dd>Always. Every file in the starters is TypeScript, apart from small Node.js scripts.</dd>
+<dt>Configuration</dt><dd><code>tsconfig.json</code> in strict mode, TypeScript 6.0 (<code>~6.0.3</code>). TypeScript 7 is deferred until the ecosystem supports it (standards ADR-0004).</dd>
+<dt>In Tamson</dt><dd><code>npm run typecheck</code> (part of <code>npm run validate</code>) runs <code>tsc --noEmit</code>; the API compiles with SWC.</dd>
+<dt>Trade-offs</dt><dd>Types are erased at run time, so input from outside (HTTP, environment, storage) is still validated with Yup or class-validator.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-node">
+<header><h3 id="g-node">Node.js 26 and npm 11</h3><span class="badge accent">Required</span><span class="badge">All repositories</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>The JavaScript runtime for the API, the web server, build tools and scripts, and npm, its package manager.</dd>
+<dt>Why we chose it</dt><dd>Node.js 26 is the LTS line the stack was verified on (standards ADR-0003). npm ships with Node.js, so no extra tool is needed.</dd>
+<dt>Problem solved</dt><dd>"Works on my machine" differences between Node.js versions.</dd>
+<dt>Benefits</dt><dd>Committed lockfiles plus <code>npm ci</code> reproduce the same dependency tree everywhere.</dd>
+<dt>Use it when</dt><dd>Always; pin it per folder with a version manager.</dd>
+<dt>Configuration</dt><dd><code>.nvmrc</code>, the <code>engines</code> field (<code>&gt;=26.15.0 &lt;27</code>) and pre-run checks that stop with the fix.</dd>
+<dt>In Tamson</dt><dd>Repository scripts use Node.js built-ins only, so they need no extra packages. Packages with install scripts must be reviewed and listed in <code>allowScripts</code>.</dd>
+<dt>Trade-offs</dt><dd>You may need to switch Node.js versions between projects; <code>nvm use</code> makes that one command.</dd>
+</dl>
+<pre><code class="language-sh">nvm install &amp;&amp; nvm use    # reads .nvmrc
+npm ci                    # exact install from package-lock.json; never --force</code></pre>
+</div></section>
+
+<h2 id="mobile">Mobile</h2>
+
+<section class="tech" aria-labelledby="g-expo">
+<header><h3 id="g-expo">Expo SDK 58 (development builds)</h3><span class="badge accent">Required</span><span class="badge">React Native</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A toolkit and set of native modules for React Native: configuration, prebuild of native projects, fonts, images, localization, secure storage and more.</dd>
+<dt>Why we chose it</dt><dd>It removes most native setup while keeping full control, because the starter commits its <code>ios/</code> and <code>android/</code> folders (standards ADR-0006).</dd>
+<dt>Problem solved</dt><dd>Hand-maintained native projects drifting from the JavaScript configuration.</dd>
+<dt>Benefits</dt><dd>One <code>app.config.ts</code>; SDK-compatible versions through <code>npx expo install</code>; config plugins for repeatable native changes.</dd>
+<dt>Use it when</dt><dd>Always in the mobile starter. Development builds (<code>expo-dev-client</code>) replace Expo Go so native modules can be added.</dd>
+<dt>Configuration</dt><dd><code>app.config.ts</code> reads identity from <code>app.identity.json</code>; local plugins in <code>plugins/</code> set the display name and Android release signing.</dd>
+<dt>In Tamson</dt><dd><code>npm run ios</code> / <code>android</code> build the development client. In the starter, <code>npm run check:native</code> proves the committed native folders equal prebuild output.</dd>
+<dt>Trade-offs</dt><dd>The first build needs Xcode or the Android SDK. Running <code>expo prebuild --clean</code> in your project would discard manual native edits, so review the diff first.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-rn">
+<header><h3 id="g-rn">React Native 0.88, Hermes and the New Architecture</h3><span class="badge accent">Required</span><span class="badge">React Native</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>React for native iOS and Android views. <strong>Hermes</strong> is the JavaScript engine built for React Native. The <strong>New Architecture</strong> (Fabric renderer and TurboModules) is its modern native bridge.</dd>
+<dt>Why we chose it</dt><dd>One TypeScript codebase for both platforms, sharing patterns with the web starter.</dd>
+<dt>Problem solved</dt><dd>Maintaining two separate native apps.</dd>
+<dt>Benefits</dt><dd>Hermes compiles to bytecode for faster startup and lower memory; the New Architecture enables synchronous native calls used by libraries such as Reanimated.</dd>
+<dt>Use it when</dt><dd>You need an installable app with native capabilities.</dd>
+<dt>Configuration</dt><dd><code>hermesEnabled=true</code> and <code>newArchEnabled=true</code> in <code>android/gradle.properties</code>; <code>"expo.jsEngine": "hermes"</code> in <code>ios/Podfile.properties.json</code>.</dd>
+<dt>In Tamson</dt><dd>Enabled by default; release builds ship Hermes bytecode without the development menu.</dd>
+<dt>Trade-offs</dt><dd>Some older libraries do not support the New Architecture; check before adding one.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-navigation">
+<header><h3 id="g-navigation">React Navigation 7 (static API)</h3><span class="badge accent">Required</span><span class="badge">React Native</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>The standard navigation library for React Native, with native stack screens.</dd>
+<dt>Why we chose it</dt><dd>Its static configuration API declares screens, their types and their linking in one place (starter ADR-0001).</dd>
+<dt>Problem solved</dt><dd>Screens and deep links defined in different places and drifting apart.</dd>
+<dt>Benefits</dt><dd>Type-checked navigation; native transitions through <code>react-native-screens</code>.</dd>
+<dt>Use it when</dt><dd>Adding any screen.</dd>
+<dt>Configuration</dt><dd><code>src/app/navigation/RootNavigator.tsx</code>; the URL scheme comes from the app identity.</dd>
+<dt>In Tamson</dt><dd>Home, Settings and, with auth, sign-in and registration screens, declared in one navigator.</dd>
+<dt>Trade-offs</dt><dd>The static API is less flexible for screens generated at run time; that is rarely needed.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-storage">
+<header><h3 id="g-storage">AsyncStorage and Expo SecureStore</h3><span class="badge accent">AsyncStorage: required</span><span class="badge">SecureStore: auth module</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>AsyncStorage is an unencrypted key-value store for preferences. SecureStore keeps small secrets in the iOS Keychain and Android Keystore-backed storage.</dd>
+<dt>Why we chose it</dt><dd>AsyncStorage is Expo-managed and sufficient for preferences (starter ADR-0002); a faster store is added only when a need is shown. SecureStore is the platform-standard place for a refresh token.</dd>
+<dt>Problem solved</dt><dd>Keeping settings across restarts, and keeping credentials out of plain storage.</dd>
+<dt>Benefits</dt><dd>The refresh token is readable only when the device is unlocked, never migrated to other devices or backups.</dd>
+<dt>Use it when</dt><dd>AsyncStorage for non-sensitive state; SecureStore only for secrets.</dd>
+<dt>Configuration</dt><dd><code>src/core/storage/</code> wraps AsyncStorage for Zustand persistence; the auth module owns its SecureStore usage.</dd>
+<dt>In Tamson</dt><dd>Language and theme persist through AsyncStorage; the access token stays in memory only.</dd>
+<dt>Trade-offs</dt><dd>Never store secrets in AsyncStorage. The iOS Keychain survives uninstall, so the auth module discards a token from a previous install.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-i18next">
+<header><h3 id="g-i18next">i18next and expo-localization</h3><span class="badge accent">Required</span><span class="badge">React Native</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A translation framework (with <code>react-i18next</code> bindings) and Expo's access to the device language.</dd>
+<dt>Why we chose it</dt><dd>Mature, typed keys, namespaces per feature.</dd>
+<dt>Problem solved</dt><dd>Hard-coded text and missing translations found only by users.</dd>
+<dt>Benefits</dt><dd>Typed translation keys; a test that fails when a key exists in one language but not the other.</dd>
+<dt>Use it when</dt><dd>For every user-visible string.</dd>
+<dt>Configuration</dt><dd>Core strings in <code>src/core/i18n/</code>; each feature has <code>i18n/en.json</code> and <code>tr.json</code>, registered in <code>src/app/features.ts</code> and typed in <code>src/app/i18next.d.ts</code>.</dd>
+<dt>In Tamson</dt><dd>English by default, Turkish as an example, <em>System</em> follows the device.</dd>
+<dt>Trade-offs</dt><dd>Adding a language means adding a catalog to the core and every feature; the parity test lists what is missing.</dd>
+</dl></div></section>
+
+<h2 id="web">Web</h2>
+
+<section class="tech" aria-labelledby="g-next">
+<header><h3 id="g-next">Next.js 16 App Router</h3><span class="badge accent">Required</span><span class="badge">Next.js</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A React framework with file-based routes, <strong>Server Components</strong> that render on the server, <strong>Client Components</strong> for interaction, <strong>Server Actions</strong> for form submissions and <strong>Route Handlers</strong> for HTTP endpoints.</dd>
+<dt>Why we chose it</dt><dd>Server-first rendering keeps secrets and tokens on the server and sends less JavaScript.</dd>
+<dt>Problem solved</dt><dd>Building a separate backend-for-frontend to hold sessions and call APIs securely.</dd>
+<dt>Benefits</dt><dd>Pages read data on the server; forms post to typed server functions; a standalone build for self-hosting.</dd>
+<dt>Use it when</dt><dd>Always in the web starter. Mark a component <code>'use client'</code> only when it needs browser interaction.</dd>
+<dt>Configuration</dt><dd><code>next.config.ts</code> (standalone output, static security headers), <code>src/proxy.ts</code> and <code>src/instrumentation.ts</code>.</dd>
+<dt>In Tamson</dt><dd>The version is pinned exactly and upgraded deliberately with the full validation, because security releases matter.</dd>
+<dt>Trade-offs</dt><dd>With a per-request CSP nonce, every page renders dynamically.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-tailwind">
+<header><h3 id="g-tailwind">Tailwind CSS and shadcn/ui</h3><span class="badge accent">Required</span><span class="badge">Next.js</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>Tailwind is a utility-first CSS framework. shadcn/ui is a collection of accessible components, built on Radix primitives, that you copy into your project and own.</dd>
+<dt>Why we chose it</dt><dd>No runtime CSS-in-JS (which conflicts with a strict CSP), and components you can change freely.</dd>
+<dt>Problem solved</dt><dd>Building accessible dialogs, menus and form controls from scratch.</dd>
+<dt>Benefits</dt><dd>Consistent styles; keyboard and screen-reader behavior from Radix.</dd>
+<dt>Use it when</dt><dd>Styling any web UI; add components to <code>src/core/ui/</code>.</dd>
+<dt>Configuration</dt><dd><code>components.json</code>, <code>postcss.config.mjs</code>; <code>cn()</code> merges class names with <code>clsx</code> and <code>tailwind-merge</code>.</dd>
+<dt>In Tamson</dt><dd>Generated shadcn/ui components are covered by Playwright rather than unit tests.</dd>
+<dt>Trade-offs</dt><dd>Utility classes make markup longer; extract components rather than long class strings.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-intl">
+<header><h3 id="g-intl">next-intl</h3><span class="badge accent">Required</span><span class="badge">Next.js</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>Internationalization for the App Router: locale routing, messages, localized navigation and formatting.</dd>
+<dt>Why we chose it</dt><dd>It supports Server Components and locale routing in the proxy.</dd>
+<dt>Problem solved</dt><dd>Language-aware URLs, redirects and formatting without custom routing code.</dd>
+<dt>Benefits</dt><dd>English at <code>/</code>, other locales at <code>/&lt;code&gt;</code>; locale-preserving <code>Link</code>.</dd>
+<dt>Use it when</dt><dd>For every visible string and link.</dd>
+<dt>Configuration</dt><dd><code>src/core/i18n/locales.ts</code> and catalogs in <code>messages/</code> and each feature's <code>messages/</code>.</dd>
+<dt>In Tamson</dt><dd>Initialization removes Turkish and its <code>@locale tr</code> lines when you keep only English.</dd>
+<dt>Trade-offs</dt><dd>Every new page needs messages in each enabled locale.</dd>
+</dl>
+<pre><code class="language-ts" data-file="src/core/i18n/locales.ts" data-kind="excerpt">/** Enabled locales. English is the default and has no URL prefix; others use /&lt;locale&gt;. */
+export const locales = [
+  'en',
+  'tr', // @locale tr
+] as const;
+
+export const defaultLocale: Locale = 'en';</code></pre>
+</div></section>
+
+<section class="tech" aria-labelledby="g-themes">
+<header><h3 id="g-themes">next-themes</h3><span class="badge accent">Required</span><span class="badge">Next.js</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>Light, dark and system themes for Next.js without a flash of the wrong theme.</dd>
+<dt>Why we chose it</dt><dd>Small, widely used, and works with a nonce-bearing bootstrap script under a strict CSP.</dd>
+<dt>Problem solved</dt><dd>Remembering the user's theme and applying it before the first paint.</dd>
+<dt>Benefits</dt><dd>Settings page theme picker; system preference by default.</dd>
+<dt>Use it when</dt><dd>Use the theme tokens in your components rather than fixed colors.</dd>
+<dt>Configuration</dt><dd>The provider in <code>src/app/_components/providers.tsx</code> reads the nonce from the document.</dd>
+<dt>In Tamson</dt><dd>The theme provider stays mounted across account changes.</dd>
+<dt>Trade-offs</dt><dd>React logs a warning about the inline script on client render; it is kept for the nonce.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-sessions">
+<header><h3 id="g-sessions">Encrypted cookie sessions</h3><span class="badge">Optional: auth</span><span class="badge">Next.js</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A small session module that stores the API's tokens in an AES-256-GCM encrypted <code>HttpOnly</code> cookie, selected by an HMAC-signed generation cookie.</dd>
+<dt>Why we chose it</dt><dd>No client auth framework is needed to call your own API; tokens never reach browser JavaScript (standards security rules).</dd>
+<dt>Problem solved</dt><dd>Token theft through cross-site scripting, and stale refresh responses restoring an old account.</dd>
+<dt>Benefits</dt><dd>Only sign-in, registration and sign-out can change the active session; refresh writes only its own generation.</dd>
+<dt>Use it when</dt><dd>Your web app signs users in to the NestJS API or another implementation of the reference contract.</dd>
+<dt>Configuration</dt><dd><code>SESSION_SECRET</code> (32+ random bytes) and <code>AUTH_API_URL</code>, both required in production.</dd>
+<dt>In Tamson</dt><dd><code>src/features/auth</code>, <code>/api/auth/refresh</code>, <code>/api/auth/session</code>, and <code>requireUser()</code> for protected pages.</dd>
+<dt>Trade-offs</dt><dd>Supported on one Node.js process; changing the secret signs everyone out.</dd>
+</dl></div></section>
+
+<h2 id="api">API</h2>
+
+<section class="tech" aria-labelledby="g-nest">
+<header><h3 id="g-nest">NestJS 12</h3><span class="badge accent">Required</span><span class="badge">NestJS</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A Node.js server framework with modules, dependency injection, controllers, guards and pipes, running on Express here.</dd>
+<dt>Why we chose it</dt><dd>Its module system maps directly to feature ownership, and decorators keep validation and documentation next to the code.</dd>
+<dt>Problem solved</dt><dd>Unstructured Express apps where every file can reach every other.</dd>
+<dt>Benefits</dt><dd>Testable services; swappable implementations through extension points; generated OpenAPI.</dd>
+<dt>Use it when</dt><dd>Always in the API starter. Put each domain in <code>src/modules/&lt;name&gt;</code>.</dd>
+<dt>Configuration</dt><dd>ESM with SWC, composition root in <code>src/app.module.ts</code> and <code>src/main.ts</code> (standards ADR-0009).</dd>
+<dt>In Tamson</dt><dd>A modular monolith with boundaries enforced by ESLint. See the <a href="nestjs.html#di">controller and service example</a>.</dd>
+<dt>Trade-offs</dt><dd>Decorators and dependency injection add concepts to learn; the <code>notes</code> module is the reference.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-prisma">
+<header><h3 id="g-prisma">Prisma 7 and PostgreSQL 18</h3><span class="badge accent">Required</span><span class="badge">NestJS</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>PostgreSQL is a relational database. Prisma is a type-safe ORM with a schema language and migrations.</dd>
+<dt>Why we chose it</dt><dd>Typed queries generated from the schema; stable releases only (standards ADR-0008). The <code>pg</code> driver adapter means no Rust query engine at run time.</dd>
+<dt>Problem solved</dt><dd>Hand-written SQL strings, schema drift and unrecorded database changes.</dd>
+<dt>Benefits</dt><dd>Committed migrations; a schema file per owning module; parameterized queries.</dd>
+<dt>Use it when</dt><dd>Storing anything relational. Raw SQL only through tagged-template APIs, never string concatenation.</dd>
+<dt>Configuration</dt><dd><code>prisma.config.ts</code>, <code>prisma/schema/*.prisma</code>, <code>DATABASE_URL</code> in <code>.env</code>; PostgreSQL in <code>compose.yaml</code>.</dd>
+<dt>In Tamson</dt><dd>UUIDv7 IDs; seeds per owner, refused in production; tests use a separate <code>_test</code> database.</dd>
+<dt>Trade-offs</dt><dd>Prisma 8 is not adopted until it is final and reviewed; a scoped dependency override waits on a Prisma fix.</dd>
+</dl>
+<pre><code class="language-sh">npm run db:migrate:dev -- --name add_tags   # after editing a .prisma file
+npm run db:migrate                         # apply committed migrations</code></pre>
+</div></section>
+
+<section class="tech" aria-labelledby="g-validation">
+<header><h3 id="g-validation">DTOs with class-validator, OpenAPI 3.1 and Swagger UI</h3><span class="badge accent">Required</span><span class="badge">NestJS</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>class-validator checks request data with decorators. <code>@nestjs/swagger</code> turns the same classes into an OpenAPI 3.1 document, shown by Swagger UI.</dd>
+<dt>Why we chose it</dt><dd>One class describes, validates and documents the input.</dd>
+<dt>Problem solved</dt><dd>API docs that drift from the code, and unchecked input.</dd>
+<dt>Benefits</dt><dd>A committed <code>openapi.json</code> with a drift check; clients can generate or check types against it.</dd>
+<dt>Use it when</dt><dd>For every request and response body, query and path parameter.</dd>
+<dt>Configuration</dt><dd>Global validation pipe with whitelist, rejection of unknown properties and transformation; Swagger at <code>/docs</code>, off in production unless <code>SWAGGER_ENABLED=true</code>.</dd>
+<dt>In Tamson</dt><dd><code>npm run openapi:generate</code> after an API change; <code>@ApiProblem</code> documents error codes. See the <a href="nestjs.html#dtos">DTO example</a>.</dd>
+<dt>Trade-offs</dt><dd>Client types are hand-written with a contract test, because openapi-typescript does not yet support TypeScript 6 (standards ADR-0013).</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-problem">
+<header><h3 id="g-problem">Problem Details (RFC 9457)</h3><span class="badge accent">Required</span><span class="badge">All apps</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A standard JSON format for HTTP errors: <code>application/problem+json</code> with <code>type</code>, <code>title</code>, <code>status</code> and extensions.</dd>
+<dt>Why we chose it</dt><dd>A published standard instead of an invented error format.</dd>
+<dt>Problem solved</dt><dd>Clients guessing the shape of each error.</dd>
+<dt>Benefits</dt><dd>A stable <code>code</code> per error that web and mobile translate into messages; a <code>requestId</code> to find the log line.</dd>
+<dt>Use it when</dt><dd>For every HTTP error; throw <code>AppException</code> with a code in the API.</dd>
+<dt>Configuration</dt><dd>Optional <code>PROBLEM_TYPE_BASE_URL</code>; otherwise <code>type</code> is <code>about:blank</code>.</dd>
+<dt>In Tamson</dt><dd>The API's global filter produces it; the clients normalize it into <code>AppError</code>.</dd>
+<dt>Trade-offs</dt><dd>Production 5xx bodies hide details on purpose; use the request ID to find the cause in logs.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-pino">
+<header><h3 id="g-pino">Pino structured logging</h3><span class="badge accent">Required</span><span class="badge">NestJS (web uses its own JSON logger)</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A fast JSON logger for Node.js, integrated with NestJS through <code>nestjs-pino</code>.</dd>
+<dt>Why we chose it</dt><dd>Machine-readable lines that any log platform can ingest; low overhead.</dd>
+<dt>Problem solved</dt><dd>Unsearchable text logs and secrets leaking into them.</dd>
+<dt>Benefits</dt><dd>Request IDs on every line; central redaction of credentials, cookies and tokens.</dd>
+<dt>Use it when</dt><dd>Log through Nest's <code>Logger</code>; never log request bodies, tokens or passwords.</dd>
+<dt>Configuration</dt><dd><code>LOG_LEVEL</code>; <code>LOG_FORMAT=pretty</code> for local reading (refused in production).</dd>
+<dt>In Tamson</dt><dd>The web app has a small JSON-line logger with the same redaction rules and, with telemetry, trace IDs.</dd>
+<dt>Trade-offs</dt><dd>JSON is harder to read in a terminal; use the pretty format locally.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-config">
+<header><h3 id="g-config">Validated configuration</h3><span class="badge accent">Required</span><span class="badge">All apps</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>Every environment variable is read in one place per owner and validated when the app starts.</dd>
+<dt>Why we chose it</dt><dd>A misconfigured deployment should refuse to start rather than fail on the first request.</dd>
+<dt>Problem solved</dt><dd>Typos in variable names, missing secrets and development defaults reaching production.</dd>
+<dt>Benefits</dt><dd>All problems reported at once; production refuses development conveniences.</dd>
+<dt>Use it when</dt><dd>Adding any variable: add it to the owner's <code>config.ts</code> and to <code>.env.example</code>.</dd>
+<dt>Configuration</dt><dd>class-validator in the API, Yup in web and mobile.</dd>
+<dt>In Tamson</dt><dd>ESLint forbids <code>process.env</code> outside config files.</dd>
+<dt>Trade-offs</dt><dd>Slightly more code per variable, in exchange for clear startup errors.</dd>
+</dl>
+<pre><code class="language-ts" data-file="src/core/config/core.config.ts (NestJS)" data-kind="excerpt">class CoreEnv {
+  @IsIn(NODE_ENVS) nodeEnv!: (typeof NODE_ENVS)[number];
+  @IsString()
+  @Matches(/^[A-Za-z0-9.:-]+$/, { message: 'HOST must be an IP address or host name' })
+  host!: string;
+  @IsInt({ message: 'PORT must be an integer' })
+  @Min(0)
+  @Max(65535)
+  port!: number;
+}</code></pre>
+</div></section>
+
+<h2 id="client-data">Client data, state and forms</h2>
+
+<section class="tech" aria-labelledby="g-query">
+<header><h3 id="g-query">TanStack Query</h3><span class="badge accent">React Native: required</span><span class="badge">Next.js: optional query</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A library for fetching, caching and refreshing server data in the client.</dd>
+<dt>Why we chose it</dt><dd>It handles loading and error states, retries, deduplication and refetching, which every app otherwise rewrites.</dd>
+<dt>Problem solved</dt><dd>Duplicate requests, stale screens and hand-rolled loading flags.</dd>
+<dt>Benefits</dt><dd>Mobile: cached reads stay available offline and resume on reconnect (NetInfo), refetch on foreground (AppState). Web: per-account cache.</dd>
+<dt>Use it when</dt><dd>Data comes from an API and must stay fresh in the client. On the web, prefer Server Components for data a page needs once.</dd>
+<dt>Configuration</dt><dd>Mobile: <code>src/core/query/</code>. Web: <code>src/core/query/query-provider.tsx</code> (30-second stale time).</dd>
+<dt>In Tamson</dt><dd>Retries only for transient failures; mutations never retry.</dd>
+<dt>Trade-offs</dt><dd>Another cache to reason about; keep query keys in one place per feature.</dd>
+</dl>
+<pre><code class="language-ts" data-file="src/features/status/client/service-status.tsx (Next.js)" data-kind="excerpt">const { data, isPending, isError, isFetching, dataUpdatedAt, refetch } = useQuery({
+  queryKey: healthQueryKey,
+  queryFn: ({ signal }) =&gt; fetchJson&lt;Health&gt;('/api/health', { signal, cache: 'no-store' }),
+  refetchInterval: intervalMs,
+});</code></pre>
+</div></section>
+
+<section class="tech" aria-labelledby="g-axios">
+<header><h3 id="g-axios">Axios</h3><span class="badge accent">React Native: required</span><span class="badge">Next.js: optional uploads</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>An HTTP client with interceptors, timeouts and upload progress.</dd>
+<dt>Why we chose it</dt><dd>Mobile: interceptors for request IDs and token refresh. Web: only for upload progress, which <code>fetch</code> cannot report (Next.js ADR-0006); everything else uses <code>fetch</code>.</dd>
+<dt>Problem solved</dt><dd>Inconsistent error handling across requests.</dd>
+<dt>Benefits</dt><dd>Every failure becomes <code>AppError</code> with a kind (<code>http</code>, <code>network</code>, <code>timeout</code>, <code>cancelled</code>, <code>config</code>, <code>unknown</code>).</dd>
+<dt>Use it when</dt><dd>Mobile: create clients with <code>createHttpClient</code> rather than <code>axios.create</code>.</dd>
+<dt>Configuration</dt><dd><code>src/core/http/createHttpClient.ts</code> (mobile).</dd>
+<dt>In Tamson</dt><dd>Request IDs are added automatically; Problem Details responses are normalized.</dd>
+<dt>Trade-offs</dt><dd>One more dependency where <code>fetch</code> would do, accepted for interceptors and progress.</dd>
+</dl>
+<pre><code class="language-ts" data-file="src/core/http/createHttpClient.ts (React Native)" data-kind="excerpt">export function createHttpClient({ baseURL, timeoutMs = DEFAULT_TIMEOUT_MS, hooks = {} }: HttpClientOptions): AxiosInstance {
+  const client = axios.create({ baseURL, timeout: timeoutMs, headers: { Accept: 'application/json' } });
+
+  client.interceptors.request.use(async (config) =&gt; {
+    if (!config.headers.has('x-request-id')) {
+      config.headers.set('x-request-id', createRequestId());
+    }
+    return hooks.onRequest ? hooks.onRequest(config) : config;
+  });
+  // …responses and failures are normalized into AppError…
+}</code></pre>
+</div></section>
+
+<section class="tech" aria-labelledby="g-zustand">
+<header><h3 id="g-zustand">Zustand</h3><span class="badge accent">React Native: required</span><span class="badge">Next.js: optional state</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A small state library: a store is a hook.</dd>
+<dt>Why we chose it</dt><dd>Minimal API, no providers, built-in persistence middleware.</dd>
+<dt>Problem solved</dt><dd>Sharing client state (not server data) across screens without prop drilling.</dd>
+<dt>Benefits</dt><dd>Persisted settings on mobile; hydration-safe persisted tips on the web.</dd>
+<dt>Use it when</dt><dd>For UI state several screens share. Server data belongs in TanStack Query.</dd>
+<dt>Configuration</dt><dd>Mobile persistence through <code>src/core/storage/</code>; web uses <code>localStorage</code> with manual hydration.</dd>
+<dt>In Tamson</dt><dd>Stored values are sanitized when they are read back.</dd>
+<dt>Trade-offs</dt><dd>Easy to overuse; keep each store inside its feature.</dd>
+</dl>
+<pre><code class="language-ts" data-file="src/features/settings/store.ts (React Native)" data-kind="excerpt">export const useSettingsStore = create&lt;SettingsState&gt;()(
+  persist(
+    (set) =&gt; ({
+      ...DEFAULT_PREFERENCES,
+      setLanguage: (language) =&gt; { set({ language }); },
+      setTheme: (theme) =&gt; { set({ theme }); },
+    }),
+    {
+      name: SETTINGS_STORAGE_KEY,
+      version: 1,
+      storage: createPersistStorage&lt;Preferences&gt;(),
+      partialize: ({ language, theme }) =&gt; ({ language, theme }),
+      merge: (persisted, current) =&gt; ({ ...current, ...sanitizePreferences(persisted) }),
+    },
+  ),
+);</code></pre>
+</div></section>
+
+<section class="tech" aria-labelledby="g-forms">
+<header><h3 id="g-forms">React Hook Form and Yup</h3><span class="badge accent">Required</span><span class="badge">React Native, Next.js</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>React Hook Form manages form state with few re-renders. Yup describes validation schemas. <code>@hookform/resolvers</code> connects them.</dd>
+<dt>Why we chose it</dt><dd>One schema can run in the browser and again in a Server Action.</dd>
+<dt>Problem solved</dt><dd>Client and server validation rules that disagree.</dd>
+<dt>Benefits</dt><dd>Typed form values (<code>InferType</code>); field errors as translation keys.</dd>
+<dt>Use it when</dt><dd>For every form, including in projects without auth.</dd>
+<dt>Configuration</dt><dd>Keep the schema in the feature (for example <code>src/features/feedback/schemas.ts</code>).</dd>
+<dt>In Tamson</dt><dd>The mobile Home note form and the web feedback form. See the <a href="nextjs.html#forms">web example</a>.</dd>
+<dt>Trade-offs</dt><dd>The server must always validate again; client validation is only for usability.</dd>
+</dl></div></section>
+
+<h2 id="security-tech">Security modules</h2>
+
+<section class="tech" aria-labelledby="g-jwt">
+<header><h3 id="g-jwt">JWT access tokens and refresh-token rotation</h3><span class="badge">Optional: auth</span><span class="badge">NestJS, clients</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>Short-lived signed access tokens (JWT) plus long-lived opaque refresh tokens that are replaced on every use.</dd>
+<dt>Why we chose it</dt><dd>Works for web and mobile clients alike; a stolen refresh token is detected when it is reused.</dd>
+<dt>Problem solved</dt><dd>Long-lived bearer tokens that stay valid after theft.</dd>
+<dt>Benefits</dt><dd>15-minute access tokens; families revoked on reuse; parallel refreshes resolved safely.</dd>
+<dt>Use it when</dt><dd>Your clients sign users in to your API.</dd>
+<dt>Configuration</dt><dd><code>JWT_ACCESS_SECRET</code> (required in production), issuer, audience and lifetimes (see <a href="security.html#tokens">Security</a>).</dd>
+<dt>In Tamson</dt><dd>A custom NestJS session module implementing the shared reference auth API 2.0 (NestJS ADR-0002).</dd>
+<dt>Trade-offs</dt><dd>Issued access tokens remain valid until they expire.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-argon">
+<header><h3 id="g-argon">Argon2id password hashing</h3><span class="badge">Optional: users</span><span class="badge">NestJS</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A memory-hard password hashing algorithm recommended by OWASP.</dd>
+<dt>Why we chose it</dt><dd>Resistant to GPU cracking; the OWASP minimum parameters are a documented baseline.</dd>
+<dt>Problem solved</dt><dd>Stolen password hashes being cracked quickly.</dd>
+<dt>Benefits</dt><dd>Constant-time behavior for unknown emails through a dummy hash.</dd>
+<dt>Use it when</dt><dd>Whenever you store passwords.</dd>
+<dt>Configuration</dt><dd>Parameters in <code>src/modules/users/password-hasher.ts</code>; tune upward for your hardware.</dd>
+<dt>In Tamson</dt><dd>12–128 characters, no composition rules, common-password check.</dd>
+<dt>Trade-offs</dt><dd>Hashing costs CPU and memory per sign-in, which is the point; sign-in is rate limited.</dd>
+</dl>
+<pre><code class="language-ts" data-file="src/modules/users/password-hasher.ts" data-kind="excerpt">/** OWASP Password Storage Cheat Sheet minimum for argon2id (security.md). Tune upward per host. */
+export const ARGON2_OPTIONS = {
+  type: argon2id,
+  memoryCost: 19_456,
+  timeCost: 2,
+  parallelism: 1,
+} as const;</code></pre>
+</div></section>
+
+<section class="tech" aria-labelledby="g-rbac">
+<header><h3 id="g-rbac">Role-based access control (RBAC)</h3><span class="badge">Optional: rbac</span><span class="badge">NestJS</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>Users have roles; roles map to permissions; handlers require permissions.</dd>
+<dt>Why we chose it</dt><dd>Checking permissions instead of role names lets roles change without touching controllers.</dd>
+<dt>Problem solved</dt><dd>Authorization checks scattered through code.</dd>
+<dt>Benefits</dt><dd>Deny by default; concurrent role changes serialized with an advisory lock.</dd>
+<dt>Use it when</dt><dd>Some actions are for administrators or support staff.</dd>
+<dt>Configuration</dt><dd>Role-to-permission map in <code>src/modules/rbac/permissions.ts</code>.</dd>
+<dt>In Tamson</dt><dd>Admin endpoints list users, replace roles and deactivate accounts.</dd>
+<dt>Trade-offs</dt><dd>A role change reaches a client at its next refresh (at most 15 minutes). Ownership checks ("only your own note") still belong in services.</dd>
+</dl>
+<pre><code class="language-ts" data-file="src/modules/rbac/admin.controller.ts" data-kind="excerpt">@Get()
+@RequirePermissions('users:read')
+@ApiOperation({ summary: 'List users (permission users:read)' })
+@ApiOkResponse({ type: UserPageDto })
+async listUsers(@Query() query: CursorPageQuery): Promise&lt;UserPageDto&gt; {
+  // …
+}</code></pre>
+</div></section>
+
+<h2 id="infrastructure">Infrastructure modules</h2>
+
+<section class="tech" aria-labelledby="g-redis">
+<header><h3 id="g-redis">Redis and rate limiting</h3><span class="badge">Optional: redis</span><span class="badge">NestJS</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>An in-memory data store (through <code>ioredis</code>), used here for a shared cache and shared rate limits. Rate limiting itself uses <code>@nestjs/throttler</code> and is always on.</dd>
+<dt>Why we chose it</dt><dd>In-memory stores only work for one process; Redis shares state between API instances.</dd>
+<dt>Problem solved</dt><dd>Rate limits that reset per instance, and repeated database reads.</dd>
+<dt>Benefits</dt><dd>Atomic counting in one Lua script; cache fills discarded when invalidated mid-flight.</dd>
+<dt>Use it when</dt><dd>You run more than one API instance, or reads are expensive.</dd>
+<dt>Configuration</dt><dd><code>REDIS_URL</code>; <code>COMPOSE_PROFILES=redis</code> starts Redis in Docker.</dd>
+<dt>In Tamson</dt><dd>Redis down: readiness fails, cache falls back to the database, rate-limited routes fail closed with <code>503</code>.</dd>
+<dt>Trade-offs</dt><dd>One more service to run and monitor.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-bullmq">
+<header><h3 id="g-bullmq">BullMQ background jobs</h3><span class="badge">Optional: queue</span><span class="badge">NestJS, requires redis</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A job queue on Redis with workers, retries and backoff.</dd>
+<dt>Why we chose it</dt><dd>Mature, integrates with NestJS through <code>@nestjs/bullmq</code>.</dd>
+<dt>Problem solved</dt><dd>Slow work blocking HTTP responses.</dd>
+<dt>Benefits</dt><dd><code>202 Accepted</code> with a job to poll; three attempts with exponential backoff.</dd>
+<dt>Use it when</dt><dd>Work takes longer than a request should: reports, emails, imports.</dd>
+<dt>Configuration</dt><dd>Same <code>REDIS_URL</code>; Redis must not evict keys (<code>noeviction</code>).</dd>
+<dt>In Tamson</dt><dd>The note-report example; reports are visible only to their requester when auth is on.</dd>
+<dt>Trade-offs</dt><dd>The worker runs in the API process; scale it separately with a second composition root.</dd>
+</dl>
+<pre><code class="language-ts" data-file="src/integrations/queue/report-queue.ts" data-kind="excerpt">async enqueue(id: string, requesterId: string | undefined): Promise&lt;void&gt; {
+  await this.run(() =&gt;
+    this.queue.add('statistics', requesterId === undefined ? {} : { requesterId }, { jobId: id }),
+  );
+}</code></pre>
+</div></section>
+
+<section class="tech" aria-labelledby="g-otel">
+<header><h3 id="g-otel">OpenTelemetry</h3><span class="badge">Optional: telemetry</span><span class="badge">NestJS, Next.js</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A vendor-neutral standard for traces, exported over OTLP to a collector you choose.</dd>
+<dt>Why we chose it</dt><dd>No vendor lock-in; works with open-source and commercial backends.</dd>
+<dt>Problem solved</dt><dd>Not knowing where a slow request spends its time.</dd>
+<dt>Benefits</dt><dd>HTTP, Express, database and Prisma spans; trace IDs on web log lines.</dd>
+<dt>Use it when</dt><dd>You run a collector; otherwise leave it off at no cost.</dd>
+<dt>Configuration</dt><dd><code>OTEL_EXPORTER_OTLP_ENDPOINT</code> and <code>OTEL_SERVICE_NAME</code>.</dd>
+<dt>In Tamson</dt><dd>Tests export spans to a local OTLP receiver and check them.</dd>
+<dt>Trade-offs</dt><dd>You need somewhere to send and view traces.</dd>
+</dl>
+<pre><code class="language-sh">OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318 npm start   # Next.js, with a local collector</code></pre>
+</div></section>
+
+<section class="tech" aria-labelledby="g-docker">
+<header><h3 id="g-docker">Docker and Docker Compose</h3><span class="badge accent">API: required for local services</span><span class="badge">Web: optional</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>Containers for the database, Redis and the production images of the web app and API.</dd>
+<dt>Why we chose it</dt><dd>One command gives everyone the same PostgreSQL and Redis; images deploy anywhere.</dd>
+<dt>Problem solved</dt><dd>Installing and versioning databases by hand.</dd>
+<dt>Benefits</dt><dd>Non-root images with health checks; the API's Compose runs migrations before the API.</dd>
+<dt>Use it when</dt><dd>Local API development, integration tests and deployment.</dd>
+<dt>Configuration</dt><dd><code>compose.yaml</code>, <code>Dockerfile</code>, <code>.dockerignore</code>; Compose reads <code>.env</code>.</dd>
+<dt>In Tamson</dt><dd>The NestJS runtime image was reduced by about a third during integration work.</dd>
+<dt>Trade-offs</dt><dd>Docker Desktop uses memory; stop services with <code>docker compose stop</code> when idle.</dd>
+</dl></div></section>
+
+<h2 id="quality">Quality tooling</h2>
+
+<section class="tech" aria-labelledby="g-lint">
+<header><h3 id="g-lint">ESLint, Prettier and Knip</h3><span class="badge accent">Required</span><span class="badge">All repositories</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>ESLint finds code problems, Prettier formats code, Knip finds unused files, exports and dependencies.</dd>
+<dt>Why we chose it</dt><dd>They turn architecture rules into checks an agent cannot ignore.</dd>
+<dt>Problem solved</dt><dd>Style debates, import boundary violations and dead code.</dd>
+<dt>Benefits</dt><dd>Zero-warning linting; enforced module boundaries; no unused dependencies.</dd>
+<dt>Use it when</dt><dd>Always; all run inside <code>npm run validate</code>.</dd>
+<dt>Configuration</dt><dd><code>eslint.config.mjs</code> (ESLint 10 flat config), <code>.prettierrc.json</code>, <code>knip.json</code>.</dd>
+<dt>In Tamson</dt><dd>The React Native and Next.js configs do not use the framework presets that lag behind ESLint 10 (standards ADR-0014, ADR-0015).</dd>
+<dt>Trade-offs</dt><dd>Strict rules can feel noisy; never weaken a rule to make a change pass.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-tests">
+<header><h3 id="g-tests">Vitest, Jest, Playwright, Supertest and Maestro</h3><span class="badge accent">Required</span><span class="badge">Per starter</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>Vitest (web, API, CLI) and Jest with <code>jest-expo</code> (mobile) run unit and component tests. Playwright with axe drives real browsers. Supertest calls the API over HTTP. Maestro drives mobile apps on simulators and emulators.</dd>
+<dt>Why we chose it</dt><dd>Each is the standard fit for its platform; Vitest with SWC handles NestJS's ESM (standards ADR-0009).</dd>
+<dt>Problem solved</dt><dd>Changes that break behavior without anyone noticing.</dd>
+<dt>Benefits</dt><dd>Real PostgreSQL in API integration tests; accessibility checks on every web page.</dd>
+<dt>Use it when</dt><dd>Every change: success and main failure paths; bug fixes start with a failing test.</dd>
+<dt>Configuration</dt><dd><code>vitest.config.ts</code>, <code>jest.config.js</code>, <code>playwright.config.ts</code>, <code>e2e/flows</code>.</dd>
+<dt>In Tamson</dt><dd>80% line and branch coverage thresholds. See <a href="testing.html">Testing and CI/CD</a>.</dd>
+<dt>Trade-offs</dt><dd>Service-backed tests need Docker; Maestro flows are written but not yet run.</dd>
+</dl></div></section>
+
+<section class="tech" aria-labelledby="g-renovate">
+<header><h3 id="g-renovate">Renovate</h3><span class="badge">Configured</span><span class="badge">All repositories</span></header>
+<div class="body"><dl>
+<dt>What it is</dt><dd>A bot that opens pull requests for dependency updates.</dd>
+<dt>Why we chose it</dt><dd>It updates npm packages and SHA-pinned GitHub Actions, with Conventional Commit messages and a schedule.</dd>
+<dt>Problem solved</dt><dd>Dependencies silently falling behind security releases.</dd>
+<dt>Benefits</dt><dd>Updates arrive as pull requests that run the gates. New releases wait three days before an update is proposed; vulnerability fixes are proposed at any time.</dd>
+<dt>Use it when</dt><dd>After your repository is on GitHub with the Renovate app installed.</dd>
+<dt>Configuration</dt><dd><code>renovate.json</code>, validated with <code>renovate-config-validator</code>.</dd>
+<dt>In Tamson</dt><dd>Expo-managed packages move only with an Expo SDK upgrade. Runtime dependency updates are labeled <code>fix(deps)</code>, tooling updates <code>chore(deps)</code>.</dd>
+<dt>Trade-offs</dt><dd>Patch and minor updates of dev dependencies automerge after CI passes; remove that rule if you want to review every update. Runtime updates always wait for review.</dd>
+</dl></div></section>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

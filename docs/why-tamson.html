@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Tamson? — Tamson Starter Kits</title>
+  <meta name="description" content="What Tamson Starter Kits are, who they are for, and the practical advantages of starting from a structured, tested foundation instead of asking an AI agent to generate an application architecture from scratch.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/why-tamson.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Why Tamson? — Tamson Starter Kits">
+  <meta property="og:description" content="What Tamson Starter Kits are, who they are for, and the practical advantages of starting from a structured, tested foundation instead of asking an AI agent to generate an application architecture from scratch.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/why-tamson.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Why Tamson?</h1>
+<p class="lead">Tamson Starter Kits are free, MIT-licensed templates for starting TypeScript products on a consistent, tested foundation: a mobile app, a web app, a REST API, or all three together.</p>
+
+<h2 id="what-it-is">What it is</h2>
+<p>The ecosystem has six repositories. Three are <strong>app starters</strong> (React Native, Next.js and NestJS), one is a <strong>full-stack starter</strong> that composes them, one is the <strong><code>create-tamson-app</code> CLI</strong>, and one holds the <strong>engineering standards</strong> they all follow.</p>
+<p>Each starter is an ordinary repository. When you create a project, the starter's own initializer asks a few questions, removes the optional features you did not choose, installs dependencies, runs the project's quality gates in a staging copy and only then writes the result. You end up with a normal Git repository that you own, with no upstream link and no runtime dependency on Tamson.</p>
+
+<h2 id="slogans">What the slogans mean</h2>
+<h3 id="built-for-developers">“Built for developers. Engineered for AI agents.”</h3>
+<p>Every decision is written down where both people and agents read it: <code>AGENTS.md</code> for the rules and commands, <code>docs/architecture.md</code> for the structure, <code>docs/dependencies.md</code> for why each package exists, and architecture decision records (ADRs) for the trade-offs. Rules that matter are enforced by lint rules, type checks and tests, so an agent can verify its own work with one command: <code>npm run validate</code>.</p>
+<h3 id="stop-rebuilding">“Stop rebuilding foundations. Start building products.”</h3>
+<p>Configuration validation, error formats, logging, sign-in, token refresh, localization, theming, Docker images and test setups are the same work in every project. The starters do that work once, test it, and let you spend your time on the parts that make your product different.</p>
+
+<h2 id="who-its-for">Who it is for</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>You are…</th><th>Tamson helps by…</th></tr></thead>
+<tbody>
+<tr><td>Building your first app</td><td>Guided setup in plain language, working examples to learn from, and pre-run checks that name the exact fix when something is missing.</td></tr>
+<tr><td>An experienced engineer starting a product</td><td>Skipping weeks of setup while keeping full ownership of the code, with decisions you can read and change.</td></tr>
+<tr><td>Working with a coding agent</td><td>Giving the agent explicit structure, boundaries and checks, so its changes follow your architecture instead of inventing a new one.</td></tr>
+<tr><td>A small team or a teacher</td><td>One consistent architecture across mobile, web and API that everyone can learn once.</td></tr>
+</tbody></table></div>
+
+<h2 id="vs-generating">Starting from a foundation vs. generating one</h2>
+<p>A capable coding agent can produce a working application from a prompt. The difference lies in what you can trust about the result, and how much of each session goes into re-establishing context.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Concern</th><th>Generated from a prompt</th><th>Started from a Tamson starter</th></tr></thead>
+<tbody>
+<tr><td>Structure</td><td>Different every time; depends on the prompt</td><td>One feature-based architecture, with import boundaries checked by ESLint</td></tr>
+<tr><td>Dependencies</td><td>Chosen from the model's memory, possibly outdated or incompatible</td><td>Pinned in lockfiles, with compatibility evidence and a written purpose for each package</td></tr>
+<tr><td>Security-sensitive code</td><td>Sign-in, token storage and headers written fresh and untested</td><td>Implemented once, with concurrency tests against real PostgreSQL and cross-app integration tests</td></tr>
+<tr><td>Verification</td><td>Whatever tests the agent decided to write</td><td>Existing suites, coverage thresholds and one <code>npm run validate</code> gate</td></tr>
+<tr><td>Context for the next session</td><td>Re-explained in every prompt</td><td>Stored in <code>AGENTS.md</code>, architecture notes and ADRs</td></tr>
+<tr><td>Removing what you don't need</td><td>Manual and error-prone</td><td>Optional modules are removed at setup, then the gates prove nothing depended on them</td></tr>
+</tbody></table></div>
+<p>The starters do not replace your judgment or code review, and they do not make an agent's output correct by themselves. They give every change a well-defined place to go and a way to check it.</p>
+
+<h2 id="principles">Design principles</h2>
+<ul>
+<li><strong>Free and MIT-licensed.</strong> No paid account, hosted service or proprietary package is required to build, test or run any starter.</li>
+<li><strong>Modular and configurable.</strong> Recommended, Full, Minimal and Custom profiles. Each optional module owns its code, packages, environment variables, docs and tests.</li>
+<li><strong>AI-ready by design, provider-neutral.</strong> Agent guidance is plain Markdown. It works with Claude Code, Codex and any other agent that reads repository files. No AI provider, IDE or project-management tool is integrated.</li>
+<li><strong>Developer-first.</strong> Setup explains its choices, picks free ports, generates local secrets and never overwrites your environment files.</li>
+<li><strong>Evidence over assertion.</strong> Versions, compatibility and test results are recorded with the command and date. What has not been verified is labeled as such.</li>
+<li><strong>Independent starters.</strong> Each starter builds, tests and runs on its own. The full stack composes pinned commits instead of copying code.</li>
+</ul>
+
+<h2 id="choose">Which starter should I choose?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>If you want to build…</th><th>Choose</th></tr></thead>
+<tbody>
+<tr><td>An iOS and Android app that talks to an existing API, or works offline</td><td><a href="react-native.html">React Native</a></td></tr>
+<tr><td>A website, dashboard or web app you host yourself</td><td><a href="nextjs.html">Next.js</a></td></tr>
+<tr><td>A backend for web or mobile clients, or a standalone REST API</td><td><a href="nestjs.html">NestJS</a></td></tr>
+<tr><td>A product with web and mobile apps that share accounts</td><td><a href="fullstack.html">Full stack</a></td></tr>
+<tr><td>Something to learn from</td><td>The full stack with the Recommended profile shows every layer working together</td></tr>
+</tbody></table></div>
+
+<h2 id="not">What Tamson is not</h2>
+<ul>
+<li><strong>Not a framework.</strong> There is no Tamson runtime package. Generated projects use React Native, Next.js and NestJS directly.</li>
+<li><strong>Not a hosted platform.</strong> Deployment targets are your choice; the web app and API ship standard Docker images.</li>
+<li><strong>Not certified.</strong> The security design follows published guidance such as OWASP's, but the starters have not been independently audited or penetration-tested. See <a href="security.html">Security</a>.</li>
+<li><strong>Not finished.</strong> Android verification, hosted CI and the public release are still open. See <a href="community.html#release-status">release status</a>.</li>
+</ul>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

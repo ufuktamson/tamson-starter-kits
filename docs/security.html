@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security — Tamson Starter Kits</title>
+  <meta name="description" content="The security mechanisms implemented in Tamson Starter Kits: Argon2id passwords, JWT access tokens, refresh-token rotation and reuse detection, encrypted web sessions, SecureStore, RBAC, validation, rate limiting, security headers, secrets handling, dependency security, production requirements and limitations.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/security.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Security — Tamson Starter Kits">
+  <meta property="og:description" content="The security mechanisms implemented in Tamson Starter Kits: Argon2id passwords, JWT access tokens, refresh-token rotation and reuse detection, encrypted web sessions, SecureStore, RBAC, validation, rate limiting, security headers, secrets handling, dependency security, production requirements and limitations.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/security.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Security</h1>
+<p class="lead">How the starters protect accounts, sessions and data, what you must configure, and where the limits are.</p>
+<div class="callout warn"><div><p><strong>Not certified.</strong> The design follows published guidance such as the OWASP cheat sheets, and security-sensitive behavior is covered by tests. The starters have <strong>not</strong> been independently audited or penetration-tested, and they claim no compliance with any external standard. Review the security of your own product before launch.</p></div></div>
+
+<h2 id="authentication">Authentication</h2>
+<p>Sign-in is an optional module. The NestJS API is the only issuer; the web and mobile apps are consumers of the shared reference auth API 2.0. No authentication framework is added to the clients: each has one small session module.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Operation</th><th>Endpoint</th></tr></thead>
+<tbody>
+<tr><td>Register</td><td><code>POST /v1/users</code></td></tr>
+<tr><td>Sign in</td><td><code>POST /v1/auth/sessions</code></td></tr>
+<tr><td>Refresh</td><td><code>POST /v1/auth/sessions/refresh</code></td></tr>
+<tr><td>Sign out</td><td><code>POST /v1/auth/sessions/revoke</code> (idempotent <code>204</code>)</td></tr>
+<tr><td>Change password</td><td><code>POST /v1/auth/password</code> (revokes every session)</td></tr>
+<tr><td>Current user</td><td><code>GET /v1/users/me</code></td></tr>
+</tbody></table></div>
+
+<h2 id="passwords">Password handling</h2>
+<ul>
+<li>Argon2id with the OWASP minimum parameters: 19 MiB memory, 2 iterations, parallelism 1. Tune upward for your hardware.</li>
+<li>12 to 128 characters, no composition rules, checked against a built-in list of common passwords. The rule is shared by all three apps (standards ADR-0016); existing accounts with shorter passwords can still sign in.</li>
+<li>Sign-in errors do not reveal whether an account exists; unknown emails take as long as wrong passwords.</li>
+<li>Emails are trimmed, lowercased and unique; concurrent duplicate registrations are tested against PostgreSQL.</li>
+</ul>
+
+<h2 id="tokens">Tokens</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Token</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Access token</td><td>HS256 JWT, at most 15 minutes, claims limited to <code>sub</code>, <code>roles</code>, <code>iat</code>, <code>exp</code>, <code>iss</code>, <code>aud</code>, <code>jti</code>. Verification pins the algorithm, issuer and audience</td></tr>
+<tr><td>Refresh token</td><td>32 random bytes, stored only as a SHA-256 hash, in a family per sign-in. 30-day absolute lifetime, 7-day idle lifetime</td></tr>
+<tr><td>Signing secret</td><td><code>JWT_ACCESS_SECRET</code>, at least 32 bytes base64url, required in production. Random per process in development</td></tr>
+</tbody></table></div>
+
+<h2 id="refresh-rotation">Refresh-token rotation and reuse detection</h2>
+<ol class="steps">
+<li><strong>Rotate.</strong> Each refresh atomically claims the presented token and stores its successor. A transaction locks the user, then the family, so refreshes and account changes cannot deadlock.</li>
+<li><strong>Grace window.</strong> If two requests race with the same token, the loser within 10 seconds gets <code>401 REFRESH_TOKEN_SUPERSEDED</code> and nothing is revoked. A test runs 25 parallel refreshes of one token and expects exactly one success.</li>
+<li><strong>Reuse.</strong> Presenting a rotated token after the grace window answers <code>401 REFRESH_TOKEN_REUSED</code> and revokes the whole family, because the token may have been stolen.</li>
+<li><strong>Invalidation.</strong> Sign-out revokes its family; password change and deactivation revoke every family of the user in the same transaction.</li>
+</ol>
+<p>Clients use <strong>single-flight refresh</strong>: one refresh serves all concurrent requests, and each request retries at most once. If a client loses the winning refresh response, the user signs in again; that is the accepted safe failure.</p>
+
+<h2 id="sessions">Session management and token storage</h2>
+<h3 id="web-sessions">Web</h3>
+<ul>
+<li>Tokens never reach browser JavaScript. They are kept in an AES-256-GCM encrypted cookie, keyed by HKDF from <code>SESSION_SECRET</code>, selected by an HMAC-signed generation cookie.</li>
+<li>Cookies are <code>__Host-</code> prefixed, <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, <code>Path=/</code>, without <code>Domain</code>.</li>
+<li>Cookies change only in Route Handlers and Server Actions. Only sign-in, registration and sign-out choose the active session, so a delayed refresh cannot restore a previous account.</li>
+</ul>
+<h3 id="mobile-sessions">Mobile</h3>
+<ul>
+<li>The access token is kept in memory only.</li>
+<li>The refresh token is stored in Expo SecureStore (Keychain, Keystore-backed), available only when unlocked, never migrated to other devices or backups.</li>
+<li>Sign-out clears local state before revoking on the server.</li>
+</ul>
+
+<h2 id="authorization">Authorization</h2>
+<ul>
+<li><strong>Deny by default.</strong> With <code>auth</code>, a global guard requires a valid access token on every route not explicitly marked <code>@Public()</code>, answering <code>401 ACCESS_TOKEN_INVALID</code> before any handler runs.</li>
+<li><strong>Permissions, not role names</strong> (<code>rbac</code>): <code>@RequirePermissions('users:manage')</code>; unknown roles grant nothing; missing permissions answer <code>403 FORBIDDEN</code>.</li>
+<li><strong>Ownership</strong> checks belong in services. Example: a queued report is visible only to its requester; polling another account's report returns <code>404</code>.</li>
+<li>A role change reaches a client at its next refresh, at most 15 minutes later.</li>
+</ul>
+
+<h2 id="validation">Input validation</h2>
+<ul>
+<li>API: a global validation pipe whitelists properties, rejects unknown ones and transforms types; failures are <code>422 VALIDATION_ERROR</code> with field errors.</li>
+<li>Web: every Server Action validates again with the same Yup schema as its form. State-changing Route Handlers compare the full Origin with the configured public origin; a Playwright test replays requests from another origin and expects rejection.</li>
+<li>Uploads: byte caps before parsing, type allowlist, content signature check.</li>
+<li>Prisma parameterizes queries; raw SQL only through tagged templates.</li>
+<li>Explicit request body limit in the API (<code>BODY_LIMIT</code>, default <code>100kb</code>).</li>
+</ul>
+
+<h2 id="rate-limiting">Rate limiting</h2>
+<ul>
+<li>A global limit plus stricter limits: sign-in 10 per minute, refresh 30, registration 5, password change 5, per client.</li>
+<li><code>429 RATE_LIMITED</code> with <code>Retry-After</code>.</li>
+<li>With <code>redis</code>, limits are shared by every API instance and fail closed with <code>503</code> when Redis is unreachable.</li>
+<li>Configure <code>TRUST_PROXY</code> explicitly so client addresses are correct behind a proxy; it is never <code>true</code>. Forwarding the browser's address from Next.js to the API is opt-in (<code>AUTH_FORWARD_CLIENT_ADDRESS</code>) and requires an edge that overwrites the header.</li>
+</ul>
+
+<h2 id="headers">Security headers</h2>
+<ul>
+<li>Web: a per-request nonce-based CSP (<code>script-src 'self' 'nonce-…' 'strict-dynamic'</code>, <code>object-src 'none'</code>, <code>frame-ancestors 'none'</code>, no <code>unsafe-eval</code> in production), HSTS, <code>nosniff</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>.</li>
+<li>API: Helmet, and CORS for exact allowlisted origins only, without credentials.</li>
+</ul>
+
+<h2 id="configuration">Sensitive configuration</h2>
+<ul>
+<li>No secret is committed. <code>.gitignore</code> excludes env files (except <code>.env.example</code>), keystores, signing keys and provisioning profiles.</li>
+<li><code>npm run setup</code> generates development secrets locally. Production secrets are injected by your deployment environment.</li>
+<li>Required in production: <code>JWT_ACCESS_SECRET</code> (API), <code>SESSION_SECRET</code> and <code>AUTH_API_URL</code> (web), an HTTPS <code>EXPO_PUBLIC_API_URL</code> (mobile). The apps refuse to start or show a configuration error otherwise.</li>
+<li><code>EXPO_PUBLIC_*</code> and <code>NEXT_PUBLIC_*</code> values are public.</li>
+<li>Swagger UI is disabled in production unless enabled explicitly.</li>
+<li>Logs redact authorization headers, cookies, passwords, tokens and secrets.</li>
+</ul>
+
+<h2 id="dependencies">Dependency security</h2>
+<ul>
+<li>Lockfiles are committed and installs use <code>npm ci</code>; packages with install scripts must be allowlisted.</li>
+<li>CI is configured to run <code>npm audit --omit=dev --audit-level=high</code>, <code>npm audit signatures</code> and Gitleaks secret scanning.</li>
+<li>GitHub Actions are pinned to commit SHAs with read-only default permissions.</li>
+<li>Known advisories without a reachable fix are recorded with their residual risk in each repository's dependency or compatibility records.</li>
+</ul>
+<div class="callout status"><div><p><strong>Open items.</strong> Dependency security alerts reported by GitHub are pending investigation, and the web starter waits for an announced Next.js security release (gate G-NX1). Hosted CI has not run the audit jobs yet.</p></div></div>
+
+<h2 id="production">Production considerations</h2>
+<ul>
+<li>Serve everything over HTTPS; set <code>SITE_URL</code> to the public origin.</li>
+<li>Run the web app with auth on a single Node.js process.</li>
+<li>Use a managed PostgreSQL with backups; restrict network access to the database and Redis.</li>
+<li>Rotating <code>JWT_ACCESS_SECRET</code> signs everyone out of access tokens; rotating <code>SESSION_SECRET</code> signs everyone out of the web app.</li>
+<li>Consider asymmetric JWT keys when other services must verify tokens.</li>
+<li>Release mobile builds without cleartext HTTP, with your own signing credentials.</li>
+</ul>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Access tokens stay valid until expiry after sign-out, password change or role change (at most 15 minutes).</li>
+<li>No multi-factor authentication, password reset email, social sign-in or account lockout beyond rate limits.</li>
+<li>No certificate pinning in the mobile app.</li>
+<li>Single-flight refresh across several web replicas is not supported.</li>
+</ul>
+
+<h2 id="reporting">Reporting a vulnerability</h2>
+<p>The starters and the CLI each have a <code>SECURITY.md</code>. Report suspected vulnerabilities privately to the repository owner, for example through GitHub's private vulnerability reporting once the repositories are public, and never in a public issue. Include the affected version or commit, the steps to reproduce and the expected impact.</p>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

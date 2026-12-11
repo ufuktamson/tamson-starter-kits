@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ — Tamson Starter Kits</title>
+  <meta name="description" content="Frequently asked questions about Tamson Starter Kits: cost, licensing, release status, npm availability, platforms, AI agents, modules, upgrades, Windows support and production use.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/faq.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="FAQ — Tamson Starter Kits">
+  <meta property="og:description" content="Frequently asked questions about Tamson Starter Kits: cost, licensing, release status, npm availability, platforms, AI agents, modules, upgrades, Windows support and production use.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/faq.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Frequently asked questions</h1>
+<p class="lead">Short answers, with links to the details.</p>
+
+<h2 id="general">General</h2>
+<h3 id="free">Is it free?</h3>
+<p>Yes. Everything is MIT-licensed and needs no paid account or hosted service. You can support the project through <a href="https://github.com/sponsors/ufuktamson">GitHub Sponsors</a>.</p>
+<h3 id="available">Can I use it today?</h3>
+<p>The repositories are private while release gates are closed. With access you can use the private preview described in <a href="getting-started.html#private-preview">Getting Started</a>. Public repositories and the npm package come with the public release.</p>
+<h3 id="npm">Is <code>create-tamson-app</code> on npm?</h3>
+<p>Not yet. The package is prepared and blocked from publication until the release is authorized. <code>npm create tamson-app</code> will work after that.</p>
+<h3 id="framework">Is Tamson a framework?</h3>
+<p>No. There is no Tamson runtime package. Your project uses React Native, Next.js and NestJS directly, and you own all of its code.</p>
+<h3 id="production">Is it production-ready?</h3>
+<p>The starters are built and tested for real products, but some release gates are open: Android verification, hosted CI, pending dependency alerts and a Next.js security release. They have not been independently audited. Review <a href="security.html">Security</a> and <a href="deployment.html">Deployment</a>, and validate your own release.</p>
+<h3 id="learning">Is it suitable for learning?</h3>
+<p>Yes. Working examples, plain-language setup and these guides explain each technology and why it is there. The full stack with the Recommended profile shows every layer.</p>
+
+<h2 id="technical">Technical</h2>
+<h3 id="windows">Does it work on Windows?</h3>
+<p>The CLI does not support Windows. WSL has not been tested. iOS builds need macOS.</p>
+<h3 id="update">How do I get starter updates into my project?</h3>
+<p>A generated project has no upstream link. Updates come from your own dependency updates (Renovate is configured), and you can compare your project with a newer starter release and port changes you want. <code>.starter-kit.json</code> records which starter commit you started from.</p>
+<h3 id="add-module">Can I add a module after creating the project?</h3>
+<p>There is no add command. Generate a project with the module and copy its folder, registrations, packages and docs, using the module's <code>docs/modules/</code> page as a checklist.</p>
+<h3 id="without-api">Can I use the web or mobile starter without the NestJS API?</h3>
+<p>Yes. Without the <code>auth</code> module they need no API at all. With it, any API that implements the reference auth contract works, and a local stub is included for development.</p>
+<h3 id="other-backend">Can I use a different database or backend?</h3>
+<p>The API starter is built on PostgreSQL and Prisma. The clients only depend on the HTTP contract, so a different backend that implements it works.</p>
+<h3 id="expo-go">Why not Expo Go?</h3>
+<p>Development builds let the app include native modules and its own native configuration, which real apps soon need. The starter commits <code>ios/</code> and <code>android/</code> so you own them.</p>
+<h3 id="monorepo">Why is the full stack not an npm workspace?</h3>
+<p>Each app keeps its own lockfile, engine check and native toolchain, exactly as its starter was verified. That avoids shared dependency conflicts and lets you split the apps later.</p>
+
+<h2 id="ai">AI agents</h2>
+<h3 id="which-agent">Which AI agent should I use?</h3>
+<p>Any agent that reads repository files. Claude Code reads <code>CLAUDE.md</code>, which imports <code>AGENTS.md</code>; Codex and many others read <code>AGENTS.md</code> directly. There is no integration with any provider. See <a href="ai-assisted-development.html">AI-Assisted Development</a>.</p>
+<h3 id="need-ai">Do I need an AI agent?</h3>
+<p>No. The same files that guide agents are a concise handbook for people.</p>
+<h3 id="ai-claims">Will an agent build my app correctly with Tamson?</h3>
+<p>Tamson gives the agent structure, rules and checks, which catch many mistakes. It does not guarantee correct output. Review every change.</p>
+
+<h2 id="project">Project</h2>
+<h3 id="license-owner">Who owns the code I generate?</h3>
+<p>You, or whoever you name as the code owner during setup. Your project's <code>LICENSE</code> names them. See <a href="cli.html#ownership">Ownership and licensing</a>.</p>
+<h3 id="contribute">How can I contribute?</h3>
+<p>See <a href="community.html">Community and Contribution</a>.</p>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

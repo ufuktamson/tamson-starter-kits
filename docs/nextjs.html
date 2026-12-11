@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next.js Starter — Tamson Starter Kits</title>
+  <meta name="description" content="The Tamson Next.js starter: a self-hosted Next.js 16 App Router app with server-first pages, next-intl locale routing, next-themes, Tailwind CSS and shadcn/ui, per-request CSP nonces, encrypted cookie sessions, optional modules, tests and Docker.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/nextjs.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Next.js Starter — Tamson Starter Kits">
+  <meta property="og:description" content="The Tamson Next.js starter: a self-hosted Next.js 16 App Router app with server-first pages, next-intl locale routing, next-themes, Tailwind CSS and shadcn/ui, per-request CSP nonces, encrypted cookie sessions, optional modules, tests and Docker.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/nextjs.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Next.js Starter</h1>
+<p class="lead">A self-hosted Next.js 16 App Router app on React 19 and Node.js 26, with server-first pages, English and Turkish routing, light and dark themes, typed configuration, strict security headers and a Docker image.</p>
+<div class="meta"><span class="badge">nextjs-starter</span><span class="badge ok">Playwright and Docker verified locally</span><span class="badge warn">Pending the next Next.js security release</span></div>
+
+<h2 id="overview">What you get</h2>
+<ul>
+<li><strong>Pages:</strong> Home with working examples, Settings for language and theme, and a validated feedback form, with loading, error and not-found states, a skip link and visible keyboard focus.</li>
+<li><strong>Locales:</strong> English at <code>/</code>, other enabled locales under <code>/&lt;code&gt;</code>. Turkish at <code>/tr</code> is the included example.</li>
+<li><strong>Security:</strong> a per-request nonce-based Content Security Policy, security headers, Origin checks, startup configuration validation and redacted JSON logs.</li>
+<li><strong>UI:</strong> Tailwind CSS and shadcn/ui components (Radix primitives), Lucide icons.</li>
+<li><strong>Optional modules:</strong> <code>auth</code>, <code>query</code>, <code>state</code>, <code>uploads</code> and <code>telemetry</code>.</li>
+</ul>
+
+<h2 id="quick-start">Quick start</h2>
+<pre><code class="language-sh">nvm install &amp;&amp; nvm use
+npm ci
+npm run setup          # creates .env.local with a generated local secret
+npm run dev            # http://localhost:3000 (checks the port first)</code></pre>
+<p>When port 3000 is taken, <code>npm run dev</code> stops and prints the fix (<code>PORT=3001 SITE_URL=http://localhost:3001 npm run dev</code>) instead of silently moving to a port that no longer matches the configured origin. Production mode:</p>
+<pre><code class="language-sh">npm run build &amp;&amp; npm start      # standalone server on port 3000
+docker compose up --build        # Compose reads .env in the project directory</code></pre>
+
+<h2 id="architecture">Architecture</h2>
+<pre><code class="language-text">site.identity.json     display name, public origin, cookie prefix
+messages/              core strings, one &lt;locale&gt;.json per enabled locale
+src/
+  proxy.ts             request ID, CSP nonce, locale routing (Node.js runtime)
+  instrumentation.ts   startup configuration checks, request error logging
+  app/                 routes and composition root
+    [locale]/          root layout per locale; (main) pages share loading.tsx
+    api/               Route Handlers (health and module endpoints)
+    features.ts        registry of feature message catalogs
+  features/&lt;name&gt;/     components (server), client/, server/, messages/, index.ts
+  core/                config, errors, http, i18n, logging, security, ui</code></pre>
+<p>Imports flow <code>app</code> → <code>features</code> → <code>core</code>, enforced by an ESLint project rule. Server-only modules import <code>server-only</code>, so importing them from a Client Component fails the build.</p>
+
+<h3 id="rendering">Server and Client Components</h3>
+<p>Pages are <strong>Server Components</strong>: they render on the server, can read data directly and send no JavaScript for themselves. <strong>Client Components</strong> live in <code>client/</code> folders and exist only for interaction: forms, the theme picker and module widgets. The browser calls Route Handlers only for live or interactive data.</p>
+<p>Because the CSP uses a fresh nonce per request, every page renders dynamically and nothing is prerendered except static assets. This trades static caching for a stricter security policy, a choice documented in the standards.</p>
+
+<h3 id="routing">Locale routing</h3>
+<ul>
+<li>next-intl with <code>localePrefix: 'as-needed'</code>: English has no prefix (<code>/settings</code>), other locales do (<code>/tr/settings</code>).</li>
+<li><code>src/proxy.ts</code> picks the locale from the path, the <code>NEXT_LOCALE</code> cookie or <code>Accept-Language</code>, and redirects <code>/en/...</code> to the unprefixed path. Unknown locales are a 404.</li>
+<li>Use <code>Link</code> and <code>usePathname</code> from <code>@/core/i18n</code>; they keep the current locale.</li>
+</ul>
+
+<h3 id="pipeline">Request pipeline</h3>
+<ol>
+<li>Sets <code>x-request-id</code>, keeping a valid one sent by the caller.</li>
+<li>Creates a nonce and sets the CSP header; Next.js applies the nonce to its own scripts.</li>
+<li>Records the requested path for redirects back after sign-in (auth module).</li>
+<li>Applies next-intl routing to page requests.</li>
+</ol>
+<p>Static headers (HSTS, <code>nosniff</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, <code>X-Frame-Options</code>) come from <code>next.config.ts</code>.</p>
+
+<h2 id="forms">Forms and Server Actions</h2>
+<p>The feedback form validates in the browser with React Hook Form and Yup, then calls a Server Action that validates the <strong>same schema</strong> again, because input from the browser is untrusted.</p>
+<pre><code class="language-ts" data-file="src/features/feedback/schemas.ts" data-kind="excerpt">/**
+ * Shared by the form (client) and the Server Action (server). Messages are translation keys in
+ * the `Feedback.errors` namespace, so both sides report errors the same way.
+ */
+export const feedbackSchema = object({
+  name: string().trim().required('nameRequired').max(80, 'nameTooLong'),
+  email: string().trim().required('emailRequired').email('emailInvalid'),
+  topic: string().required('topicRequired').oneOf(FEEDBACK_TOPICS, 'topicRequired'),
+  message: string()
+    .trim()
+    .required('messageRequired')
+    .min(10, 'messageTooShort')
+    .max(1000, 'messageTooLong'),
+});</code></pre>
+<pre><code class="language-ts" data-file="src/features/feedback/server/actions.ts" data-kind="excerpt">'use server';
+
+export async function submitFeedback(input: unknown): Promise&lt;FeedbackResult&gt; {
+  const log = await getRequestLogger();
+  try {
+    const value = await feedbackSchema.validate(input, { abortEarly: false, stripUnknown: true });
+    const reference = crypto.randomUUID().slice(0, 8);
+    log.info('feedback received', { reference, topic: value.topic, messageLength: value.message.length });
+    return { status: 'success', reference };
+  } catch (error) {
+    if (!(error instanceof ValidationError)) throw error;
+    // …collect the first message per field…
+    return { status: 'invalid', fieldErrors };
+  }
+}</code></pre>
+<p>Notice what is logged: a reference, the topic and the message <em>length</em>, never the message itself.</p>
+
+<h2 id="configuration">Configuration</h2>
+<p>Server variables are validated when the server starts (<code>instrumentation.ts</code>), and a failure exits with a fatal log line naming every problem. Variables prefixed with <code>NEXT_PUBLIC_</code> are compiled into the browser bundle and are public.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>SITE_URL</code></td><td>Public origin; in production defaults to <code>siteUrl</code> in <code>site.identity.json</code> unless that is a placeholder</td></tr>
+<tr><td><code>LOG_LEVEL</code></td><td><code>fatal</code> … <code>trace</code>; default <code>info</code></td></tr>
+<tr><td><code>NEXT_PUBLIC_APP_ENV</code></td><td><code>development</code>, <code>preview</code>, <code>production</code> (build time)</td></tr>
+<tr><td><code>AUTH_API_URL</code></td><td>Auth API base URL; required in production (auth)</td></tr>
+<tr><td><code>SESSION_SECRET</code></td><td>Cookie encryption key, 32+ random bytes, base64url; required in production (auth)</td></tr>
+<tr><td><code>OTEL_EXPORTER_OTLP_ENDPOINT</code>, <code>OTEL_SERVICE_NAME</code></td><td>Tracing; unset turns telemetry off (telemetry)</td></tr>
+</tbody></table></div>
+<p>Only <code>src/core/config/</code> and <code>src/features/*/config.ts</code> may read <code>process.env</code>, and only as static members so Next.js can inline public values. ESLint enforces both rules.</p>
+
+<h2 id="modules">Optional modules</h2>
+<h3 id="mod-auth">auth: sign-in with encrypted cookie sessions</h3>
+<p>Sign-in, registration and sign-out run as Server Actions that call your API with native <code>fetch</code>. Tokens never reach browser JavaScript.</p>
+<ul>
+<li>A selector cookie <code>__Host-&lt;prefix&gt;-session</code> holds <code>&lt;generation&gt;.&lt;HMAC&gt;</code>; a selector this server did not issue selects nothing.</li>
+<li>A separate <code>__Host-</code> cookie for that generation holds the token pair, encrypted with AES-256-GCM using a key derived with HKDF from <code>SESSION_SECRET</code>.</li>
+<li>Both cookies are <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>, <code>Path=/</code>, without <code>Domain</code>.</li>
+<li>Server Components cannot set cookies, so they never refresh. <code>requireUser()</code> redirects a signed-out request with a real <code>307</code>; refresh happens in the <code>/api/auth/refresh</code> Route Handler.</li>
+<li>Only sign-in, registration and sign-out can change the active session, so a delayed refresh response can never restore a previous account.</li>
+</ul>
+<p>Locally, <code>npm run setup</code> points sign-in at the NestJS API on <code>http://127.0.0.1:4000</code>. Without an API, set <code>AUTH_API_URL=http://127.0.0.1:4010</code> and run <code>npm run auth:stub</code> (user <code>demo@example.com</code> / <code>demo-password</code>).</p>
+<div class="callout warn"><div><p><strong>One Node.js process.</strong> Auth deployments are supported on a single Node.js process. Single-flight refresh across several replicas is not supported.</p></div></div>
+
+<h3 id="mod-query">query: TanStack Query</h3>
+<p>For data the browser must keep fresh. One <code>QueryClient</code> per browser session (per account when auth is present), a 30-second stale time, refetch on focus, retries only for network errors and 5xx, never for mutations. Example: <code>src/features/status</code> polls <code>/api/health</code> every 30 seconds with an accessible live status.</p>
+<h3 id="mod-state">state: Zustand</h3>
+<p>For client state several routes share. Example: dismissed tips on Home, persisted in <code>localStorage</code> and applied after hydration (<code>skipHydration</code>), so there is no hydration mismatch.</p>
+<h3 id="mod-uploads">uploads: files with progress</h3>
+<p>Axios reports upload progress, which <code>fetch</code> cannot, and is used only here. <code>POST /api/uploads</code> checks the full Origin, caps streamed bytes before parsing, accepts PNG, JPEG, WebP, PDF and plain text up to 2 MB, verifies the content signature and answers name, size, type and SHA-256. Nothing is stored; add storage behind the handler and keep the checks.</p>
+<h3 id="mod-telemetry">telemetry: OpenTelemetry</h3>
+<p>Starts the Node.js SDK when <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> is set and exports spans for requests, rendering and <code>fetch</code> over OTLP/HTTP. Log lines inside a span carry <code>traceId</code> and <code>spanId</code>. Without an endpoint nothing starts.</p>
+
+<h2 id="theming">Theming and accessibility</h2>
+<ul>
+<li>next-themes provides light, dark and system themes. The theme bootstrap script carries the CSP nonce.</li>
+<li>Every Playwright journey runs axe accessibility checks and fails on any browser console error, including CSP violations.</li>
+<li>Pages include a skip link and visible keyboard focus.</li>
+</ul>
+
+<h2 id="workflows">Development workflows</h2>
+<ul>
+<li><strong>Replace the demo content</strong> in <code>src/features/home</code>; optional sections are wired in <code>src/app/features.ts</code>.</li>
+<li><strong>Add a page:</strong> create the route under <code>src/app/[locale]/(main)/</code> as a Server Component, put its UI in a feature folder, add messages to every enabled locale.</li>
+<li><strong>Add a language:</strong> register it in <code>src/core/i18n/locales.ts</code> and add catalogs in <code>messages/</code> and in each feature.</li>
+<li><strong>Add a state-changing endpoint:</strong> a Route Handler that calls <code>isSameOriginRequest</code> and answers errors as Problem Details.</li>
+</ul>
+
+<h2 id="testing">Testing</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>Tool</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Server code, Route Handlers</td><td>Vitest, <code>node</code> project</td><td><code>src/**/*.test.ts</code></td></tr>
+<tr><td>Client Components</td><td>Vitest, <code>dom</code> project (jsdom), Testing Library</td><td><code>src/**/*.test.tsx</code></td></tr>
+<tr><td>Routes, composition, accessibility, CSP</td><td>Playwright against the production build</td><td><code>e2e/*.spec.ts</code></td></tr>
+<tr><td>Scripts</td><td><code>node:test</code></td><td><code>scripts/**/*.test.mjs</code></td></tr>
+</tbody></table></div>
+<p>Coverage thresholds are 80% of lines and branches in <code>src/core</code> and <code>src/features</code>. Run <code>npm run build</code> before <code>npm run test:e2e</code>; use <code>PLAYWRIGHT_CHANNEL=chrome</code> to use your installed Chrome.</p>
+
+<h2 id="deployment">Deployment</h2>
+<p>Self-hosted on Node.js: <code>output: 'standalone'</code> produces a self-contained server. The multi-stage <code>Dockerfile</code> builds a non-root image with a health check. Set <code>SITE_URL</code> to your public HTTPS origin and keep <code>HOSTNAME</code> unset or <code>0.0.0.0</code>. Details in <a href="deployment.html#web">Deployment</a>.</p>
+
+<h2 id="limits">Limitations and trade-offs</h2>
+<ul>
+<li>Every page renders per request because of the CSP nonce.</li>
+<li>Auth is supported on one Node.js process.</li>
+<li>React logs a warning about the <code>next-themes</code> inline script on client render; the nonce-bearing theme bootstrap is kept deliberately.</li>
+<li>Release gate G-NX1 stays open until the announced December 15 Next.js security release is adopted and the full verification repeated.</li>
+</ul>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

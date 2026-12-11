@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture — Tamson Starter Kits</title>
+  <meta name="description" content="How Tamson Starter Kits are structured: independent repositories, one feature-based layer model across mobile, web and API, enforced import boundaries, optional modules with markers, the safe initialization lifecycle and the shared API contract.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/architecture.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Architecture — Tamson Starter Kits">
+  <meta property="og:description" content="How Tamson Starter Kits are structured: independent repositories, one feature-based layer model across mobile, web and API, enforced import boundaries, optional modules with markers, the safe initialization lifecycle and the shared API contract.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/architecture.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Architecture</h1>
+<p class="lead">One architecture, three platforms. Learn it once in any starter and you can work in all of them.</p>
+
+<h2 id="ecosystem">The ecosystem</h2>
+<figure class="diagram">
+<svg viewBox="0 0 720 280" role="img" aria-labelledby="eco-t eco-d">
+  <title id="eco-t">Repository relationships</title>
+  <desc id="eco-d">engineering-standards documents the rules. The three app starters follow them independently. fullstack-starter pins one commit of each app starter. create-tamson-app fetches any of the four starters and runs its initializer.</desc>
+  <defs><marker id="ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dg-arrow"/></marker></defs>
+  <rect x="250" y="10" width="220" height="50" rx="10" class="dg-box"/><text x="268" y="34" class="dg-text">engineering-standards</text><text x="268" y="51" class="dg-sub">rules, ADRs, evidence</text>
+  <rect x="20" y="120" width="190" height="50" rx="10" class="dg-box"/><text x="36" y="144" class="dg-text">react-native-starter</text><text x="36" y="161" class="dg-sub">mobile</text>
+  <rect x="265" y="120" width="190" height="50" rx="10" class="dg-box"/><text x="281" y="144" class="dg-text">nextjs-starter</text><text x="281" y="161" class="dg-sub">web</text>
+  <rect x="510" y="120" width="190" height="50" rx="10" class="dg-box"/><text x="526" y="144" class="dg-text">nestjs-starter</text><text x="526" y="161" class="dg-sub">API</text>
+  <rect x="140" y="220" width="200" height="50" rx="10" class="dg-box-acc"/><text x="156" y="244" class="dg-text">fullstack-starter</text><text x="156" y="261" class="dg-sub">pins one commit of each</text>
+  <rect x="400" y="220" width="200" height="50" rx="10" class="dg-box-acc"/><text x="416" y="244" class="dg-text">create-tamson-app</text><text x="416" y="261" class="dg-sub">fetches and initializes</text>
+  <path d="M360 60 V90 H115 V118 M360 90 V118 M360 90 H605 V118" class="dg-line" stroke-dasharray="4 4"/>
+  <text x="372" y="84" class="dg-label">documents (not a dependency)</text>
+  <path d="M115 170 V200 H240 V218 M360 170 V200 H240 M605 170 V200 H240" class="dg-line"/>
+</svg>
+<figcaption>Dashed: reference only. Solid: the full stack composes the app starters. The CLI can generate any of the four.</figcaption>
+</figure>
+<ul>
+<li><strong>Polyrepo, standards as reference</strong> (standards ADR-0001). Each starter builds, tests and runs without the others. The standards explain <em>why</em>; each starter contains only the concrete rules it needs.</li>
+<li><strong>Composition, not copies</strong> (standards ADR-0017). The full stack pins starter commits and runs their own initializers.</li>
+<li><strong>The CLI knows no starter internals</strong> (standards ADR-0011). Adding a starter means adding a registry entry.</li>
+</ul>
+
+<h2 id="layers">Feature-based layers</h2>
+<p>Every app follows the same three layers (standards ADR-0005):</p>
+<figure class="diagram">
+<svg viewBox="0 0 720 220" role="img" aria-labelledby="lay-t lay-d">
+  <title id="lay-t">Layer model</title>
+  <desc id="lay-d">The composition root imports features. Features import core. Core imports neither. Features import each other only through their public index file.</desc>
+  <defs><marker id="la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dg-arrow-acc"/></marker></defs>
+  <rect x="20" y="20" width="680" height="44" rx="10" class="dg-box"/><text x="40" y="47" class="dg-text">Composition root</text><text x="300" y="47" class="dg-sub">src/app · app.module.ts · features.ts</text>
+  <rect x="20" y="88" width="210" height="50" rx="10" class="dg-box-acc"/><text x="40" y="118" class="dg-text">features/home</text>
+  <rect x="255" y="88" width="210" height="50" rx="10" class="dg-box-acc"/><text x="275" y="118" class="dg-text">features/settings</text>
+  <rect x="490" y="88" width="210" height="50" rx="10" class="dg-box-acc"/><text x="510" y="118" class="dg-text">features/auth</text>
+  <rect x="20" y="162" width="680" height="44" rx="10" class="dg-box"/><text x="40" y="189" class="dg-text">Core</text><text x="300" y="189" class="dg-sub">config · errors · http · i18n · theme · ui · logging</text>
+  <path d="M360 64 V86" class="dg-line-acc" marker-end="url(#la)"/>
+  <path d="M360 138 V160" class="dg-line-acc" marker-end="url(#la)"/>
+  <path d="M232 113 H253" class="dg-line" stroke-dasharray="3 3"/><text x="214" y="82" class="dg-label">via index.ts only</text>
+</svg>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>React Native</th><th>Next.js</th><th>NestJS</th></tr></thead>
+<tbody>
+<tr><td>Composition root</td><td><code>src/app</code></td><td><code>src/app</code> (routes)</td><td><code>main.ts</code>, <code>app.module.ts</code></td></tr>
+<tr><td>Features</td><td><code>src/features/*</code></td><td><code>src/features/*</code></td><td><code>src/modules/*</code>, <code>src/integrations/*</code></td></tr>
+<tr><td>Core</td><td><code>src/core</code></td><td><code>src/core</code></td><td><code>src/core</code></td></tr>
+<tr><td>Enforced by</td><td>ESLint <code>no-restricted-imports</code></td><td>ESLint project rule</td><td>ESLint <code>project/module-boundaries</code></td></tr>
+</tbody></table></div>
+<h3 id="rules">The rules</h3>
+<ul>
+<li>Core imports neither features nor the composition root.</li>
+<li>Features never import the composition root, and import other features only through their <code>index.ts</code>.</li>
+<li>New code goes into the owning feature. Promote it to core only when a second feature needs it.</li>
+<li>Environment variables are read only in config files and validated at startup.</li>
+<li>Errors cross boundaries as one typed error (<code>AppError</code> in clients, <code>AppException</code> in the API) with a stable <code>code</code>.</li>
+</ul>
+<p>Why it matters: a feature can be removed, replaced or moved without hunting through the codebase, and an agent always knows where new code belongs.</p>
+
+<h2 id="extension-points">Extension points</h2>
+<p>Core defines interfaces that optional modules fill, so core never depends on an optional module. In the API:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Extension point</th><th>Core default</th><th>Filled by</th></tr></thead>
+<tbody>
+<tr><td>Request principal, <code>@Public()</code></td><td>No principal; every route open</td><td><code>auth</code>: deny-by-default access-token guard</td></tr>
+<tr><td><code>RolesResolver</code></td><td>No roles</td><td><code>rbac</code></td></tr>
+<tr><td><code>CacheStore</code></td><td>In-memory, per process</td><td><code>redis</code></td></tr>
+<tr><td>Rate-limit store</td><td>In-memory, per process</td><td><code>redis</code></td></tr>
+<tr><td><code>ReadinessRegistry</code></td><td>The database check</td><td><code>redis</code> adds a <code>PING</code></td></tr>
+<tr><td>OpenAPI document transforms</td><td>None</td><td><code>auth</code> adds <code>bearerAuth</code> and <code>401</code> responses</td></tr>
+</tbody></table></div>
+<p>In the clients, the equivalents are registries in the composition root: <code>src/app/features.ts</code> lists translations, providers and home sections.</p>
+
+<h2 id="modules">Optional modules and markers</h2>
+<p>Each starter describes its optional modules in <code>starter.modules.json</code>: paths, packages, environment variables, OpenAPI tags, dependencies and <em>residue</em> strings that must not remain after removal. Code that registers a module is tagged:</p>
+<pre><code class="language-ts" data-kind="excerpt">import { AccountSection, AuthProvider, authTranslations } from '@/features/auth'; // @module auth</code></pre>
+<pre><code class="language-md" data-kind="excerpt">&lt;!-- @module redis:start --&gt;
+The `redis` module needs Redis too: `docker compose up -d postgres redis` starts it.
+&lt;!-- @module redis:end --&gt;</code></pre>
+<p>Initialization deletes the module's paths, its tagged lines and blocks, its packages and variables. Then the gates run on what remains, which proves nothing else depended on it. <code>@setup</code> blocks are starter-only text, removed from every project.</p>
+
+<h2 id="initialization">The initialization lifecycle</h2>
+<p>Every starter's <code>npm run init</code> follows the same stage-verify-apply lifecycle (standards ADR-0011):</p>
+<ol class="steps">
+<li><strong>Validate inputs and prerequisites.</strong> Every problem is listed at once, with the fix.</li>
+<li><strong>Verify workspace safety.</strong> A clean, committed tree; for mobile, native files equal prebuild output.</li>
+<li><strong>Stage</strong> the verified commit in a temporary copy and remove unselected modules there.</li>
+<li><strong>Reconcile dependencies:</strong> <code>npm install</code>, then <code>npm ci</code> from the new lockfile.</li>
+<li><strong>Regenerate</strong> artifacts: the baseline migration and <code>openapi.json</code> (API), native projects (mobile), then format.</li>
+<li><strong>Validate the staged project</strong> with <code>npm run validate</code> and a residue check.</li>
+<li><strong>Apply</strong> to your working tree, after checking it did not change meanwhile.</li>
+<li><strong>Remove setup-only files</strong> and write <code>.starter-kit.json</code>.</li>
+</ol>
+<p>A failure before step 7 leaves your files untouched. The full stack runs this lifecycle for each app, then composes the root.</p>
+
+<h2 id="contracts">The shared API contract</h2>
+<p>The <strong>reference auth API</strong> is defined in the engineering standards and implemented by the NestJS <code>auth</code> module (standards ADR-0007).</p>
+<ul>
+<li>The API commits its generated <code>openapi.json</code> and checks it against the vendored contract in a test.</li>
+<li>The web and mobile starters vendor the same contract file and use hand-written types checked by a contract test (standards ADR-0013).</li>
+<li>Contract 2.0.0 is byte-identical in the three starters; the full stack's <code>npm run check:contract</code> enforces it in your project.</li>
+<li>Password minimums are synchronized across all three (standards ADR-0016).</li>
+</ul>
+
+<h2 id="decisions">Architecture decision records</h2>
+<p>Decisions are recorded as ADRs, append-only once accepted. The standards repository holds ecosystem decisions (ADR-0001 to ADR-0017); each starter has its own <code>docs/adr/</code>. When you change a decision in your project, write a new ADR that supersedes the old one, so the next person, or agent, knows why.</p>
+
+<h2 id="extend">Extending the architecture</h2>
+<ul>
+<li><strong>A new feature:</strong> a folder under <code>features/</code> (or <code>modules/</code> in the API) with an <code>index.ts</code>, registered in the composition root.</li>
+<li><strong>A new integration</strong> in the API: <code>src/integrations/&lt;name&gt;</code>, with its own <code>config.ts</code> and readiness check.</li>
+<li><strong>A shared building block:</strong> only when two features need it, into <code>core</code>, with tests.</li>
+<li><strong>A new app in the stack:</strong> a new folder in <code>apps/</code> with its own lockfile; the root scripts coordinate it.</li>
+</ul>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

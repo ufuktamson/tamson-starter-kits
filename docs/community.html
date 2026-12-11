@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community and Contribution — Tamson Starter Kits</title>
+  <meta name="description" content="Contribute to Tamson Starter Kits, report bugs, request features, support the project through GitHub Sponsors, find all ecosystem repositories, and see the current release status and roadmap.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/community.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Community and Contribution — Tamson Starter Kits">
+  <meta property="og:description" content="Contribute to Tamson Starter Kits, report bugs, request features, support the project through GitHub Sponsors, find all ecosystem repositories, and see the current release status and roadmap.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/community.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Community and Contribution</h1>
+<p class="lead">Tamson Starter Kits is an independent open-source project by Niyazi Ufuk Tamson. Contributions, bug reports and sponsorships help it grow.</p>
+
+<h2 id="repositories">Repositories</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Repository</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/ufuktamson/tamson-starter-kits">tamson-starter-kits</a></td><td>This website and documentation</td></tr>
+<tr><td><a href="https://github.com/ufuktamson/create-tamson-app">create-tamson-app</a></td><td>The interactive CLI</td></tr>
+<tr><td><a href="https://github.com/ufuktamson/react-native-starter">react-native-starter</a></td><td>Mobile app template</td></tr>
+<tr><td><a href="https://github.com/ufuktamson/nextjs-starter">nextjs-starter</a></td><td>Web app template</td></tr>
+<tr><td><a href="https://github.com/ufuktamson/nestjs-starter">nestjs-starter</a></td><td>REST API template</td></tr>
+<tr><td><a href="https://github.com/ufuktamson/fullstack-starter">fullstack-starter</a></td><td>Full-stack composition</td></tr>
+<tr><td><a href="https://github.com/ufuktamson/engineering-standards">engineering-standards</a></td><td>Standards, decisions, roadmap and progress</td></tr>
+</tbody></table></div>
+<p>The repositories are private until the public release; links will work for everyone after that.</p>
+
+<h2 id="contributing">Contributing</h2>
+<ol class="steps">
+<li><strong>Open an issue first</strong> for anything beyond a small fix, so the approach can be agreed.</li>
+<li><strong>Read <code>AGENTS.md</code></strong> in the repository. It is the contributor contract for people and agents alike: commands, architecture rules, tests and boundaries.</li>
+<li><strong>Make the change</strong> in the owning feature, with tests and docs in the same change. Bug fixes start with a failing test.</li>
+<li><strong>Run <code>npm run validate</code></strong>, plus the service-backed tests when the API or database is involved.</li>
+<li><strong>Commit</strong> with a Conventional Commit message (<code>fix(auth): …</code>) and open a pull request describing what you ran and its results.</li>
+</ol>
+<p>Changes to accepted decisions need a new ADR with evidence. Changes to authentication, sessions, cryptography or security headers get extra review.</p>
+
+<h2 id="bugs">Reporting bugs</h2>
+<p>Open an issue in the affected repository with:</p>
+<ul>
+<li>what you ran and what you expected;</li>
+<li>the full output, with secrets removed;</li>
+<li>your OS, Node.js and npm versions, and for mobile your Xcode or Android SDK versions;</li>
+<li>the starter commit from <code>.starter-kit.json</code> if you generated a project.</li>
+</ul>
+<p>Security vulnerabilities must be reported privately, never in a public issue. See <a href="security.html#reporting">Security</a>.</p>
+
+<h2 id="features">Requesting features</h2>
+<p>Describe the problem you want to solve before the solution. New modules are accepted when they solve a common need, can be removed cleanly at setup, need no paid service in core, and come with tests and docs.</p>
+
+<h2 id="sponsor">Sponsorship</h2>
+<p>If Tamson saves you time, consider supporting its development through <a href="https://github.com/sponsors/ufuktamson">GitHub Sponsors</a>. Sponsorship funds maintenance, verification on more platforms and new guides.</p>
+<p><a class="btn btn-primary" href="https://github.com/sponsors/ufuktamson"><span aria-hidden="true">♥</span> Sponsor on GitHub</a></p>
+
+<h2 id="license">License</h2>
+<p>All repositories are released under the <a href="../LICENSE">MIT License</a>, © 2026 Niyazi Ufuk Tamson. Projects you generate are yours and carry the code owner you choose.</p>
+
+<h2 id="release-status">Release status</h2>
+<p class="meta"><span class="badge">As of 2026-12-11</span></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Area</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Starters, CLI and full stack</td><td><span class="badge ok">Implemented</span> All three app starters, the CLI and the full-stack starter are implemented, and independent review findings are remediated</td></tr>
+<tr><td>Local verification</td><td><span class="badge ok">Passed</span> Quality gates, unit, integration and e2e suites, module matrices, Docker images, cross-app sign-in and generation of the four starters on macOS (the three app starters also on Linux)</td></tr>
+<tr><td>Manual acceptance</td><td><span class="badge ok">Passed</span> The maintainer generated a full-stack project from the private repositories and accepted shared sign-in, sign-out, language and theme switching on web and iOS</td></tr>
+<tr><td>Terminal experience</td><td><span class="badge ok">Done</span> Guided setup wording, installation progress and readiness summaries, with targeted regression tests</td></tr>
+<tr><td>Android</td><td><span class="badge warn">Open</span> Local Android builds, release signing verification, Maestro flows, deep links and device checks</td></tr>
+<tr><td>Hosted CI</td><td><span class="badge warn">Open</span> GitHub Actions is disabled; current commits have not run on hosted runners</td></tr>
+<tr><td>Dependencies</td><td><span class="badge warn">Open</span> Pending dependency security alerts; adoption of the announced Next.js security release (G-NX1)</td></tr>
+<tr><td>Public release</td><td><span class="badge">Pending</span> The six repositories are private and synchronized with GitHub; no release tags exist</td></tr>
+<tr><td>npm</td><td><span class="badge">Pending</span> <code>create-tamson-app</code> 0.1.0 is prepared and not published</td></tr>
+<tr><td>This website</td><td><span class="badge">Pending</span> Built and checked locally; not yet deployed to GitHub Pages</td></tr>
+</tbody></table></div>
+
+<h2 id="roadmap">Roadmap</h2>
+<ol>
+<li>Close the release gates above.</li>
+<li>Publish the repositories with stable release tags, contribution guides and issue templates.</li>
+<li>Publish <code>create-tamson-app</code> to npm with provenance.</li>
+<li>Publish this documentation site on GitHub Pages and announce the open-source launch.</li>
+</ol>
+<p>The authoritative plan and status live in <code>ROADMAP.md</code> and <code>PROGRESS.md</code> in <a href="https://github.com/ufuktamson/engineering-standards">engineering-standards</a>.</p>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

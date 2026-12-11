@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLI Guide — Tamson Starter Kits</title>
+  <meta name="description" content="Complete guide to create-tamson-app: interactive creation, starters, Recommended, Full, Minimal and Custom profiles, feature dependencies, advanced settings, sources and refs, plain and verbose modes, generated structure and failure recovery.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/cli.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="CLI Guide — Tamson Starter Kits">
+  <meta property="og:description" content="Complete guide to create-tamson-app: interactive creation, starters, Recommended, Full, Minimal and Custom profiles, feature dependencies, advanced settings, sources and refs, plain and verbose modes, generated structure and failure recovery.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/cli.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>CLI Guide</h1>
+<p class="lead"><code>create-tamson-app</code> creates a project from a starter and hands every project-specific decision to that starter's own initializer. The CLI itself has no runtime dependencies and makes no project changes of its own.</p>
+<div class="meta"><span class="badge">v0.1.0</span><span class="badge warn">Not published to npm</span><span class="badge">macOS · Linux</span></div>
+
+<h2 id="install">Installation and usage</h2>
+<h3 id="install-preview">Private preview (today)</h3>
+<pre><code class="language-sh">git clone https://github.com/ufuktamson/create-tamson-app.git
+cd create-tamson-app
+nvm install &amp;&amp; nvm use          # Node.js 26.15+ from .nvmrc
+npm ci &amp;&amp; npm run build
+node dist/cli.js --ref main       # interactive</code></pre>
+<h3 id="install-npm">After the public npm release</h3>
+<pre><code class="language-sh">npm create tamson-app
+npm create tamson-app -- my-app --starter nextjs</code></pre>
+<p>Requirements: macOS or Linux, Node.js 26.15 or later 26.x, npm 11, Git and <code>tar</code> on your <code>PATH</code>, and a Git author identity. The generated project's own prerequisites apply too, because initialization runs that project's <code>npm run validate</code>.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<ol class="steps">
+<li><strong>Preflight.</strong> Checks Node.js, <code>git</code>, <code>npm</code> and <code>tar</code>, your Git identity, and that the destination is new or empty.</li>
+<li><strong>[1/3] Get the starter.</strong> Fetches the committed files of the chosen version with <code>git archive</code>, confirms they are the chosen, uninitialized starter, and records them as the project's first commit.</li>
+<li><strong>[2/3] Set up your project.</strong> Runs the starter's <code>npm run init</code>, which asks its questions, validates them, stages the project in a temporary copy, removes unselected modules, installs dependencies, runs the project's gates and only then applies the result.</li>
+<li><strong>[3/3] Save your project.</strong> Commits the initialized project and prints the startup commands the starter reported.</li>
+</ol>
+<p>Because the starter owns its initializer, the same questions and checks apply whether you use the CLI or run <code>npm run init</code> in a clone of the starter.</p>
+
+<h2 id="interactive">Interactive project creation</h2>
+<p>In a terminal, the CLI asks only what you did not pass as options. Menus use the arrow keys and <kbd>Enter</kbd>; you can also press a number. Each choice shows a short explanation underneath.</p>
+<pre><code class="language-text">? What do you want to create?
+Up/down: move  Enter: choose
+  Mobile app (React Native)
+  Web app (Next.js)
+❯ API (NestJS)
+  Full stack (API, web app and mobile app)
+A REST API on PostgreSQL that the web and mobile apps can sign in to.</code></pre>
+<p>The starter then asks for the project name, a one-sentence description, the code owner, the feature profile and whether to review advanced settings. A review screen shows the plan before anything is created, and you confirm it.</p>
+
+<h2 id="starters">Available starters</h2>
+<div class="table-wrap"><table>
+<thead><tr><th><code>--starter</code></th><th>Menu label</th><th>Repository</th></tr></thead>
+<tbody>
+<tr><td><code>react-native</code></td><td>Mobile app (React Native)</td><td><code>react-native-starter</code></td></tr>
+<tr><td><code>nextjs</code></td><td>Web app (Next.js)</td><td><code>nextjs-starter</code></td></tr>
+<tr><td><code>nestjs</code></td><td>API (NestJS)</td><td><code>nestjs-starter</code></td></tr>
+<tr><td><code>fullstack</code></td><td>Full stack (API, web app and mobile app)</td><td><code>fullstack-starter</code></td></tr>
+</tbody></table></div>
+<p>The repository name also works as the <code>--starter</code> value.</p>
+
+<h2 id="profiles">Profiles: Recommended, Full, Minimal and Custom</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Profile</th><th>Keeps</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td><strong>Recommended</strong></td><td>The starter's suggested set (marked ★ below)</td><td>Most projects; the default in the interactive flow</td></tr>
+<tr><td><strong>Full</strong></td><td>Every optional module</td><td>Exploring and learning every feature</td></tr>
+<tr><td><strong>Minimal</strong></td><td>No optional modules</td><td>Small projects, or adding your own choices later</td></tr>
+<tr><td><strong>Custom</strong></td><td>Exactly what you tick in a checklist</td><td>When you know what you need</td></tr>
+</tbody></table></div>
+<p>What Minimal leaves you with, per starter:</p>
+<ul>
+<li><strong>React Native:</strong> settings, themes and languages.</li>
+<li><strong>Next.js:</strong> pages, themes, languages and security headers.</li>
+<li><strong>NestJS:</strong> health checks, errors, logs and OpenAPI, plus the example <code>notes</code> domain.</li>
+<li><strong>Full stack:</strong> the web and mobile apps and the API with its database, without sign-in.</li>
+</ul>
+
+<h2 id="modules">Optional features and their dependencies</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Starter</th><th>Module</th><th>Title in the menu</th><th>Requires</th></tr></thead>
+<tbody>
+<tr><td>React Native</td><td><code>auth</code> ★</td><td>Account sign-in</td><td>—</td></tr>
+<tr><td rowspan="5">Next.js</td><td><code>auth</code> ★</td><td>Account sign-in</td><td>—</td></tr>
+<tr><td><code>query</code> ★</td><td>API data fetching and caching (TanStack Query)</td><td>—</td></tr>
+<tr><td><code>state</code> ★</td><td>Shared browser state (Zustand)</td><td>—</td></tr>
+<tr><td><code>uploads</code></td><td>File uploads</td><td>—</td></tr>
+<tr><td><code>telemetry</code> ★</td><td>Request tracing (OpenTelemetry)</td><td>—</td></tr>
+<tr><td rowspan="6">NestJS</td><td><code>users</code> ★</td><td>User accounts</td><td>—</td></tr>
+<tr><td><code>auth</code> ★</td><td>Account sign-in</td><td><code>users</code></td></tr>
+<tr><td><code>rbac</code> ★</td><td>User and administrator permissions</td><td><code>auth</code></td></tr>
+<tr><td><code>redis</code></td><td>Shared cache and rate limits (Redis)</td><td>—</td></tr>
+<tr><td><code>queue</code></td><td>Background jobs (BullMQ)</td><td><code>redis</code></td></tr>
+<tr><td><code>telemetry</code> ★</td><td>Request tracing (OpenTelemetry)</td><td>—</td></tr>
+<tr><td rowspan="8">Full stack</td><td><code>auth</code> ★</td><td>Shared account sign-in (API <code>users</code> + <code>auth</code>, web and mobile <code>auth</code>)</td><td>—</td></tr>
+<tr><td><code>rbac</code> ★</td><td>User and administrator permissions</td><td><code>auth</code></td></tr>
+<tr><td><code>redis</code></td><td>Shared cache and rate limits (Redis)</td><td>—</td></tr>
+<tr><td><code>queue</code></td><td>Background jobs (BullMQ)</td><td><code>redis</code></td></tr>
+<tr><td><code>telemetry</code> ★</td><td>Request tracing (API and web)</td><td>—</td></tr>
+<tr><td><code>query</code> ★</td><td>API data fetching and caching (web)</td><td>—</td></tr>
+<tr><td><code>state</code> ★</td><td>Shared browser state (web)</td><td>—</td></tr>
+<tr><td><code>uploads</code></td><td>File uploads (web)</td><td>—</td></tr>
+</tbody></table></div>
+<p>In the interactive Custom checklist, ticking a module adds what it requires automatically. A non-interactive selection that misses a requirement, for example NestJS <code>auth</code> without <code>users</code>, is rejected at the starter's first step with a message naming the fix, and the CLI removes the project.</p>
+<div class="callout note"><div><p><strong>How well is each combination tested?</strong> Each starter's <code>npm run check:modules</code> stages every valid selection (24 for NestJS, 64 for Next.js with and without Turkish, 2 for React Native, 144 full-stack selections mapped to valid app selections) and runs the static gates, script tests and a residue check. Installing dependencies and regenerating migrations and native projects ran end to end for the Full and Minimal profiles and a recorded set of custom selections.</p></div></div>
+
+<h2 id="defaults">Development defaults and advanced settings</h2>
+<p>Normal setup derives every technical value from the project name, so you can start immediately. Choose <em>Edit advanced settings</em> to review them:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Starter</th><th>Advanced inputs</th><th>Development default</th></tr></thead>
+<tbody>
+<tr><td>React Native</td><td><code>name</code>, <code>slug</code>, <code>scheme</code>, <code>iosBundleIdentifier</code>, <code>androidApplicationId</code></td><td>Reserved <code>test.example.*</code> identifiers, which you must replace before publishing</td></tr>
+<tr><td>Next.js</td><td><code>siteUrl</code>, <code>locales</code>, <code>cookiePrefix</code></td><td>The starter's placeholder origin; English and Turkish</td></tr>
+<tr><td>NestJS</td><td><code>packageName</code>, <code>databaseName</code>, <code>problemTypeBaseUrl</code></td><td>Names derived from the project name; <code>about:blank</code> problem types</td></tr>
+<tr><td>Full stack</td><td><code>domain</code>, <code>siteUrl</code>, <code>locales</code>, <code>problemTypeBaseUrl</code>, and per-app <code>api</code>, <code>web</code>, <code>mobile</code> objects</td><td>Development identities for all three apps</td></tr>
+</tbody></table></div>
+<p>Every starter also takes <code>packageName</code>, <code>displayName</code>, <code>description</code>, <code>copyrightHolder</code> and <code>modules</code>. Each starter's <code>docs/initialization.md</code> is the complete reference.</p>
+
+<h2 id="ownership">Ownership and licensing</h2>
+<p>The starters are MIT-licensed. Your generated project gets its own MIT <code>LICENSE</code> naming the <strong>code owner</strong> you enter: a person or a company. The CLI never suggests a value, because it is a legal statement. If you write code for an employer or a client, check with them. You can change the license of your project afterwards; the MIT terms of the starter code you received still apply to that code.</p>
+
+<h2 id="progress">Generation progress</h2>
+<pre><code class="language-text">API (NestJS)
+
+[1/3] Get the starter
+
+[2/3] Set up your project
+  …the starter's questions and review…
+  [1/3] Prepare project files
+  [2/3] Install dependencies and verify the project
+  [3/3] Save the verified project
+
+[3/3] Save your project
+
+✔ Acme Inventory API is ready (recommended profile).</code></pre>
+<p>The longest step installs dependencies and runs the project's gates in staging. For the mobile and full-stack starters this includes regenerating native projects or initializing three apps, so expect several minutes.</p>
+
+<h2 id="plain-verbose">Plain and verbose modes</h2>
+<ul>
+<li><strong><code>--plain</code></strong>: numbered menus (<code>Choose 1-4 (1):</code>) and no colors or cursor movement. Useful for screen readers, logs and simple terminals. Colors are also off when the output is not a terminal or <code>NO_COLOR</code> is set.</li>
+<li><strong><code>--verbose</code></strong>: shows the CLI version and ref, the source, the directory, the inputs, the starter commit, the kept modules and each initializer step (<code>[init] Step 4/8: …</code>).</li>
+</ul>
+
+<h2 id="options">All options</h2>
+<pre><code class="language-text">create-tamson-app [directory] [options]
+
+  -s, --starter &lt;id&gt;       react-native, nextjs, nestjs or fullstack (a repository name also works)
+  -r, --ref &lt;ref&gt;          Release tag; default: the latest vMAJOR.MINOR.PATCH tag.
+                           A branch or commit is accepted when chosen explicitly
+      --source &lt;location&gt;  A local clone or a Git URL; default: github.com/ufuktamson/&lt;repository&gt;
+  -c, --config &lt;file&gt;      Initialization inputs (JSON, the starter's --config format)
+      --set &lt;key=value&gt;    One input; repeatable; values starting with [ or { are JSON
+      --profile &lt;name&gt;     recommended, full or minimal
+      --modules &lt;list&gt;     Optional modules to keep, comma-separated ("" keeps none)
+  -y, --yes                Never prompt
+      --dry-run            Validate the inputs against the starter in a temporary copy
+      --keep-on-failure    Keep the incomplete directory after a failure
+      --plain              Numbered menus and unstyled output
+      --verbose            Source and setup diagnostics</code></pre>
+<p>Without a terminal, or when <code>--config</code>, <code>--set</code>, <code>--profile</code> or <code>--modules</code> is given, initialization is non-interactive. Inputs are merged from lowest to highest priority: the config file, then <code>--set</code>, then <code>--profile</code> or <code>--modules</code>. Without a module choice, a non-interactive run keeps every optional module.</p>
+
+<h3 id="examples">Practical examples</h3>
+<pre><code class="language-sh"># Recommended modules, inputs on the command line, everything else derived
+create-tamson-app acme-web -s nextjs --ref main --profile recommended \
+  --set displayName="Acme Web" --set description="Acme's public site." \
+  --set copyrightHolder="Acme Ltd." --set siteUrl=https://acme.example --yes
+
+# Exactly the modules you list
+create-tamson-app acme-api -s nestjs --ref main --modules users,auth \
+  -c acme-api.json --yes
+
+# Check inputs without creating anything
+create-tamson-app acme-dry -s nestjs --ref main -c acme-api.json --dry-run</code></pre>
+<pre><code class="language-json" data-file="acme-api.json" data-kind="illustrative">{
+  "displayName": "Acme Inventory API",
+  "description": "Inventory service for Acme warehouses.",
+  "copyrightHolder": "Acme Ltd.",
+  "databaseName": "acme_inventory",
+  "problemTypeBaseUrl": "https://errors.acme.example/problems"
+}</code></pre>
+
+<h2 id="sources">Source references and release tags</h2>
+<ul>
+<li><strong>Default source:</strong> <code>https://github.com/ufuktamson/&lt;repository&gt;.git</code>, read with your own Git credentials.</li>
+<li><strong><code>--source</code></strong> accepts a local clone (only committed files are used) or any Git URL. Credentials in a URL are removed before it is printed or recorded in a commit, but prefer a credential helper or SSH over embedding them.</li>
+<li><strong>Default ref:</strong> the latest stable <code>vX.Y.Z</code> tag. <strong>No tags exist yet</strong>, so pass <code>--ref main</code> during the preview. Tag selection is covered by tests with fixture repositories.</li>
+<li>A branch or commit prints a warning, and the first commit of your project records the exact starter commit.</li>
+<li><strong><code>TAMSON_STARTERS_SOURCE</code></strong> (full stack only) names a folder of local clones from which the pinned app commits are read.</li>
+</ul>
+
+<h2 id="structure">Generated project structure</h2>
+<pre><code class="language-text">acme-api/
+├── .git/                  two commits: the starter source, then its initialization
+├── .starter-kit.json      starter, version and commit, standards version, profile, modules
+├── .env                   local development secrets (ignored by Git; API, mobile)
+├── AGENTS.md, CLAUDE.md   rules for coding agents and contributors
+├── README.md, LICENSE     rewritten with your project name and owner
+├── docs/                  architecture, dependencies, kept module docs, ADRs
+├── src/                   your application
+└── package.json           scripts listed by the README</code></pre>
+<p>Setup-only files, such as <code>starter.modules.json</code>, the initializer and the module matrix check, are removed. Starter-only README sections disappear.</p>
+
+<h2 id="failures">Common setup failures and recovery</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>When</th><th>What happens</th><th>Exit code</th></tr></thead>
+<tbody>
+<tr><td>Invalid options</td><td>Usage error; nothing created</td><td>2</td></tr>
+<tr><td>Non-empty folder, missing tool, no Git identity, unreadable source or missing tag</td><td>Error with the fix; nothing created</td><td>1</td></tr>
+<tr><td>Fetching or the starter's initializer fails</td><td>The folder is removed (or emptied, if it existed empty). <code>--keep-on-failure</code> keeps it for inspection</td><td>1</td></tr>
+<tr><td><kbd>Ctrl</kbd> <kbd>C</kbd></td><td>The running command stops; the folder is removed</td><td>130</td></tr>
+<tr><td>Only the final commit fails</td><td>The project is complete and kept; commit it yourself</td><td>0</td></tr>
+</tbody></table></div>
+<p>The initializer's output names the failing step and its cause, for example <code>[init] Failed at step 4: Dependency reconciliation failed</code>, followed by the last lines of the command's output. Fix the cause and run the CLI again into a new or empty folder. More in <a href="troubleshooting.html#cli">Troubleshooting</a>.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Windows is not supported.</li>
+<li>The default GitHub source and release-tag selection are unverified against real tags, because none exist yet.</li>
+<li>Generation with the default GitHub URLs for the full stack remains unverified; the preview uses <code>TAMSON_STARTERS_SOURCE</code>.</li>
+</ul>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

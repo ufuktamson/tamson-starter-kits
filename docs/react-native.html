@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React Native Starter — Tamson Starter Kits</title>
+  <meta name="description" content="The Tamson React Native starter: Expo SDK 58 development builds on React Native 0.88 with Hermes and the New Architecture, React Navigation, TanStack Query, Zustand, React Hook Form, i18next, SecureStore sign-in, theming, testing and release preparation.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/react-native.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="React Native Starter — Tamson Starter Kits">
+  <meta property="og:description" content="The Tamson React Native starter: Expo SDK 58 development builds on React Native 0.88 with Hermes and the New Architecture, React Navigation, TanStack Query, Zustand, React Hook Form, i18next, SecureStore sign-in, theming, testing and release preparation.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/react-native.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>React Native Starter</h1>
+<p class="lead">An iOS and Android app built with Expo SDK 58 and React Native 0.88: development builds, committed native projects, settings, light and dark themes, English and Turkish, and an optional sign-in module.</p>
+<div class="meta"><span class="badge">react-native-starter</span><span class="badge ok">iOS builds verified locally</span><span class="badge warn">Android builds and Maestro pending</span></div>
+
+<h2 id="overview">What you get</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Area</th><th>Included</th></tr></thead>
+<tbody>
+<tr><td>Runtime</td><td>Expo SDK 58 (<code>expo-dev-client</code> development builds), React Native 0.88.2, React 19.3, Hermes, the New Architecture</td></tr>
+<tr><td>Screens</td><td>Home with a local note form, Settings for language and theme, an error recovery screen and an offline banner</td></tr>
+<tr><td>Data</td><td>TanStack Query with NetInfo and AppState, an Axios client that turns every failure into <code>AppError</code></td></tr>
+<tr><td>State and storage</td><td>Zustand stores persisted with AsyncStorage; SecureStore for the refresh token (auth module)</td></tr>
+<tr><td>Forms</td><td>React Hook Form with Yup schemas; Keyboard Controller keeps the focused field visible</td></tr>
+<tr><td>Localization and theme</td><td>i18next with typed keys, English default, Turkish example; design tokens with light, dark and system modes</td></tr>
+<tr><td>Native</td><td><code>ios/</code> and <code>android/</code> committed, config plugins for display name and Android release signing</td></tr>
+<tr><td>Optional</td><td><code>auth</code>: sign-in, registration, sign-out and token refresh against the reference auth API</td></tr>
+</tbody></table></div>
+
+<h2 id="quick-start">Quick start</h2>
+<pre><code class="language-sh">nvm install &amp;&amp; nvm use     # Node.js from .nvmrc
+npm ci
+npm run setup              # creates .env; checks Xcode, CocoaPods, JDK 17 and the Android SDK
+npm run ios                # or: npm run android</code></pre>
+<p><code>npm run ios</code> and <code>npm run android</code> first check that platform's prerequisites and name the fix (for example <code>brew install cocoapods</code>). Then they build the development client, install it and start Metro. <code>npm run ios</code> runs <code>pod install</code> when needed. To start Metro for an app that is already installed, run <code>npm start</code>.</p>
+<p>The app runs without network access or an account. On the review machine (Apple silicon, warm caches) the recorded time from clone to a built iOS app was about two minutes, with a 95-second first debug build.</p>
+
+<h2 id="architecture">Architecture</h2>
+<pre><code class="language-text">index.ts                 registerRootComponent(App)
+app.config.ts            Expo config; identity from app.identity.json
+plugins/                 local config plugins (display name, Android release signing)
+src/
+  app/                   composition root: App, bootstrap, navigation, feature registry
+  features/&lt;name&gt;/       screens, components, state, i18n, index.ts
+  core/
+    config/              typed env config (Yup), app identity
+    errors/              AppError, logger with redaction, error reporter, ErrorBoundary
+    http/                axios client factory, request IDs, Problem Details normalization
+    query/               TanStack Query client, retry policy, app-state focus
+    storage/             AsyncStorage wrapper, zustand persistence, hydration
+    i18n/                i18next factory, language detection, common strings
+    theme/               tokens, light/dark palettes, ThemeProvider
+    ui/                  Text, Button, TextField, Screen, Card
+e2e/flows/               Maestro flows
+ios/, android/           native projects, committed</code></pre>
+<p>Imports flow one way: <code>src/app</code> → <code>src/features/*</code> → <code>src/core</code>. ESLint's <code>no-restricted-imports</code> enforces it: core never imports features, features never import the app, and features use each other only through their <code>index.ts</code>.</p>
+
+<h3 id="startup">Startup and data flow</h3>
+<ol>
+<li><code>App</code> keeps the native splash screen visible while persisted stores rehydrate and the bundled Atkinson Hyperlegible font loads (at most 3 seconds, then defaults are used).</li>
+<li>Providers mount: <code>ErrorBoundary</code> → <code>SafeAreaProvider</code> → <code>QueryClientProvider</code> → i18n → <code>ThemeProvider</code> → feature providers → <code>NavigationContainer</code>. The splash hides when the navigator is ready.</li>
+<li>Server data goes through TanStack Query with clients from <code>createHttpClient</code>. 4xx and cancelled requests are not retried, others at most twice, mutations never.</li>
+<li>Logs pass through <code>logger</code>, which redacts credentials, tokens and cookies. <code>setErrorReporter</code> is the hook for a crash reporter; none is included.</li>
+</ol>
+
+<h3 id="features-registry">Registering a feature</h3>
+<p>Features plug into the app in one file. This is the starter's registry with the auth module kept:</p>
+<pre><code class="language-ts" data-file="src/app/features.ts" data-kind="repo">import type { ComponentType, ReactNode } from 'react';
+
+import type { FeatureTranslations } from '@/core/i18n';
+import { AccountSection, AuthProvider, authTranslations } from '@/features/auth'; // @module auth
+import { homeTranslations } from '@/features/home';
+import { settingsTranslations } from '@/features/settings';
+
+export const featureTranslations: readonly FeatureTranslations[] = [
+  homeTranslations,
+  settingsTranslations,
+  authTranslations, // @module auth
+];
+
+/** Providers contributed by features, outermost first. */
+export const featureProviders: readonly ComponentType&lt;{ children: ReactNode }&gt;[] = [
+  AuthProvider, // @module auth
+];
+
+/** Sections rendered on the home screen. */
+export const homeSections: readonly ComponentType[] = [
+  AccountSection, // @module auth
+];</code></pre>
+<p>The <code>// @module auth</code> tags exist so initialization can remove the module line by line. In your own project they are harmless comments.</p>
+
+<h2 id="configuration">Configuration</h2>
+<p>Only <code>src/core/config/</code> and <code>src/features/*/config.ts</code> read <code>process.env</code>, and only in the literal <code>process.env.EXPO_PUBLIC_NAME</code> form that Expo inlines at build time. Values are validated with Yup at startup; an invalid value shows the error screen and the logged <code>ConfigError</code> names the field.</p>
+<pre><code class="language-ts" data-file="src/core/config/appConfig.ts" data-kind="excerpt">const appConfigSchema = object({
+  appEnv: string()
+    .transform((value: unknown) =&gt; emptyToUndefined(value))
+    .oneOf(APP_ENVS, 'EXPO_PUBLIC_APP_ENV must be one of: ${values}')
+    .default('development'),
+});
+
+/** Validated core configuration. Values are inlined at bundle time by Expo. */
+export const appConfig: AppConfig = createAppConfig({
+  appEnv: process.env.EXPO_PUBLIC_APP_ENV,
+});</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Variable</th><th>Values</th></tr></thead>
+<tbody>
+<tr><td><code>EXPO_PUBLIC_APP_ENV</code></td><td><code>development</code> (default), <code>preview</code>, <code>production</code></td></tr>
+<tr><td><code>EXPO_PUBLIC_API_URL</code></td><td>Auth API base URL (auth module). Required outside development; must be HTTPS in production</td></tr>
+</tbody></table></div>
+<div class="callout warn"><div><p><strong><code>EXPO_PUBLIC_</code> values are public.</strong> They are embedded in the app bundle that anyone can download and inspect. Never put a secret or private API key in them.</p></div></div>
+<p>App identity (name, display name, bundle and application IDs, URL scheme) lives in <code>app.identity.json</code> and is read by <code>app.config.ts</code>.</p>
+
+<h2 id="auth">Optional module: auth</h2>
+<p>Email and password sign-in, registration and sign-out against any API that implements the reference auth contract in <code>contracts/openapi.json</code>, such as the NestJS starter.</p>
+<ul>
+<li><strong>Token storage:</strong> the access token stays in memory. The refresh token is stored with <code>expo-secure-store</code> (iOS Keychain, Android Keystore-backed encryption), readable only while the device is unlocked and never migrated to other devices or backups. A token left by a previous install is discarded on first use.</li>
+<li><strong>Session states:</strong> <code>restoring</code> → <code>signedIn</code>, <code>signedOut</code> or <code>unavailable</code> (server unreachable; the stored token is kept and the app works signed out until retry).</li>
+<li><strong>Refresh:</strong> a <code>401</code> triggers one refresh shared by all concurrent requests (single flight), and each request is retried at most once.</li>
+<li><strong>Sign-out:</strong> clears local state first, then revokes on the server, so a failed revoke never keeps the user signed in.</li>
+<li><strong>Registration</strong> is offered only when the server supports it (a <code>404</code> from <code>POST /v1/users</code> hides it).</li>
+</ul>
+<h3 id="stub">Try it without a backend</h3>
+<pre><code class="language-sh">npm run auth:stub      # http://127.0.0.1:4010, user demo@example.com / demo-password</code></pre>
+<p>Choose <em>Built-in stub</em> during initialization, or run <code>npm run setup -- --api-url http://localhost:4010</code> before <code>.env</code> exists. With an existing <code>.env</code>, set <code>EXPO_PUBLIC_API_URL=http://localhost:4010</code> and restart Metro. Android emulators map development loopback URLs to the host automatically.</p>
+
+<h2 id="workflows">Development workflows</h2>
+<h3 id="add-feature">Add a screen or feature</h3>
+<ol>
+<li>Create <code>src/features/&lt;name&gt;/</code> with its screens, components, <code>i18n/en.json</code> and <code>i18n/tr.json</code>, and an <code>index.ts</code> that exports what others may use.</li>
+<li>Register its translations, provider or home section in <code>src/app/features.ts</code>, and its screens in <code>src/app/navigation/RootNavigator.tsx</code>.</li>
+<li>Add the type of its translations to <code>src/app/i18next.d.ts</code> so translation keys are type-checked.</li>
+<li>Run <code>npm run validate</code>; it includes a test that every key exists in both languages.</li>
+</ol>
+<h3 id="add-language">Add a language</h3>
+<p>Register it in the core i18n settings, then add matching catalogs to the core and every feature. The parity test lists any missing key.</p>
+<h3 id="native-changes">Change native configuration</h3>
+<p>Prefer <code>app.config.ts</code> and config plugins in <code>plugins/</code>. In your project, <code>ios/</code> and <code>android/</code> belong to you; never run <code>expo prebuild --clean</code> without reviewing the diff, because it regenerates them and discards manual edits. Install packages with <code>npx expo install &lt;package&gt;</code> so the SDK-compatible version is chosen.</p>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>A bundled Atkinson Hyperlegible font (OFL licensed), designed for legibility, with a fallback to the system typeface.</li>
+<li>An accessible banner announces when network reads are paused.</li>
+<li><code>AppImage</code> (Expo Image) requires explicit labels for meaningful images.</li>
+<li>Form screens keep the focused field visible above the keyboard.</li>
+<li>Theme follows the system by default, with explicit light and dark choices in Settings.</li>
+</ul>
+
+<h2 id="testing">Testing</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>Runs</th></tr></thead>
+<tbody>
+<tr><td><code>npm run validate</code></td><td>Format check, ESLint (zero warnings), type check, Knip, Jest with coverage, Node script tests</td></tr>
+<tr><td><code>npm test</code> / <code>npm run test:coverage</code></td><td>Jest unit and component tests with React Native Testing Library; 80% line and branch thresholds</td></tr>
+<tr><td><code>npm run test:scripts</code></td><td><code>node:test</code> tests for <code>scripts/</code> and <code>plugins/</code></td></tr>
+<tr><td><code>npm run test:e2e</code></td><td>Maestro smoke flows in <code>e2e/flows</code> against an installed Release build</td></tr>
+<tr><td><code>npm run test:live</code></td><td>The auth client against a real API (<code>AUTH_LIVE_API_URL</code>)</td></tr>
+</tbody></table></div>
+<p>Tests mock only at boundaries: the network through <code>src/test-utils/fakeServer.ts</code>, native modules in <code>jest.setup.ts</code>, and time. Render components with <code>renderWithProviders</code>.</p>
+
+<h2 id="release">Native release preparation</h2>
+<ul>
+<li><strong>Identifiers:</strong> replace the development <code>test.example.*</code> bundle identifier and application ID with reverse-DNS identifiers you control before distributing the app.</li>
+<li><strong>Version:</strong> <code>npm run app:version -- 1.2.0</code> sets the marketing version in <code>app.config.ts</code>, <code>Info.plist</code> and <code>build.gradle</code>.</li>
+<li><strong>Android signing:</strong> release credentials come from Gradle properties or environment variables outside the repository. Release builds fail without them, and a check rejects artifacts signed with the debug key. <code>npm run verify:release-signing</code> checks APK and AAB signing with a disposable key. See the starter's <code>docs/release-signing.md</code>.</li>
+<li><strong>EAS:</strong> optional, <em>unverified</em> Expo Application Services recipes are documented in <code>docs/modules/eas.md</code>. No Expo account is required otherwise.</li>
+</ul>
+<div class="callout warn"><div><p><strong>Verification status.</strong> iOS simulator debug builds of the full and minimal profiles passed locally. Local Android builds, release signing verification, Maestro flows, native deep links and on-device visual checks are open release gates.</p></div></div>
+
+<h2 id="limits">Limitations and trade-offs</h2>
+<ul>
+<li>Development builds replace Expo Go, so the first build needs Xcode or the Android SDK.</li>
+<li>No certificate pinning in core: it can cause outages when certificates rotate, so it is a per-project decision.</li>
+<li>No crash reporter is bundled; connect one through <code>setErrorReporter</code>.</li>
+<li>Mutations are not queued while offline.</li>
+</ul>
+<p>Reference docs in the repository: <code>docs/architecture.md</code>, <code>docs/dependencies.md</code>, <code>docs/modules/auth.md</code>, <code>docs/release-signing.md</code> and <code>AGENTS.md</code>.</p>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

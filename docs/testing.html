@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing and CI/CD — Tamson Starter Kits</title>
+  <meta name="description" content="Unit, integration, end-to-end and native tests in Tamson Starter Kits, the commands that run them, the provided GitHub Actions workflows and quality gates, module compatibility checks, and how to troubleshoot failed builds and CI runs. Distinguishes provided workflows from completed verification.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/testing.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Testing and CI/CD — Tamson Starter Kits">
+  <meta property="og:description" content="Unit, integration, end-to-end and native tests in Tamson Starter Kits, the commands that run them, the provided GitHub Actions workflows and quality gates, module compatibility checks, and how to troubleshoot failed builds and CI runs. Distinguishes provided workflows from completed verification.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/testing.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Testing and CI/CD</h1>
+<p class="lead">Every starter ships real test suites and a single local gate, <code>npm run validate</code>. GitHub Actions workflows are provided too; this page is explicit about which checks have actually run where.</p>
+
+<div class="callout status"><div><p><strong>Provided is not the same as verified.</strong> Local runs are recorded in each repository's <code>docs/verification.md</code>. GitHub Actions is currently disabled on the private repositories, and the current commits have not run on GitHub-hosted runners. Earlier hosted runs passed several jobs before later changes; native Android builds, Maestro flows and release signing remain open.</p></div></div>
+
+<h2 id="layers">Test layers</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>React Native</th><th>Next.js</th><th>NestJS</th></tr></thead>
+<tbody>
+<tr><td>Unit and component</td><td>Jest, <code>jest-expo</code>, React Native Testing Library</td><td>Vitest (<code>node</code> and <code>jsdom</code> projects), Testing Library</td><td>Vitest with SWC (<code>*.spec.ts</code>)</td></tr>
+<tr><td>Integration</td><td>Auth client against the local stub over HTTP</td><td>Auth codec and HTTP integration against the stub</td><td>Real application module with PostgreSQL and Redis (<code>*.int-spec.ts</code>)</td></tr>
+<tr><td>End-to-end</td><td>Maestro flows on a device</td><td>Playwright with axe against the production build</td><td>Supertest journeys and the built server process</td></tr>
+<tr><td>Contract</td><td>Vendored auth contract test</td><td>Vendored auth contract test</td><td>Generated OpenAPI checked against the contract; drift check</td></tr>
+<tr><td>Scripts</td><td colspan="3"><code>node:test</code> for setup, initialization and lint tooling</td></tr>
+</tbody></table></div>
+<p>The full stack adds <code>npm run test:integration</code>: web browser journeys and the mobile auth client against one API in Docker.</p>
+
+<h2 id="commands">Test commands</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>Where</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td><code>npm run validate</code></td><td>Every repository</td><td>Nothing else (API: no services needed)</td></tr>
+<tr><td><code>npm test</code></td><td>Every starter</td><td>Nothing else</td></tr>
+<tr><td><code>npm run test:coverage</code></td><td>Every starter</td><td>API: <code>docker compose up -d</code></td></tr>
+<tr><td><code>npm run test:e2e</code></td><td>Next.js (after <code>npm run build</code>), NestJS, React Native</td><td>Browser; running services; Maestro and a simulator</td></tr>
+<tr><td><code>npm run test:scripts</code></td><td>Starters</td><td>Nothing else</td></tr>
+<tr><td><code>npm run test:live</code></td><td>React Native (auth)</td><td><code>AUTH_LIVE_API_URL</code> pointing at a real API</td></tr>
+<tr><td><code>npm run test:e2e:live</code></td><td>Next.js (auth)</td><td>A running API</td></tr>
+<tr><td><code>npm run check:modules</code></td><td>Starter repositories only</td><td>Nothing else; takes minutes</td></tr>
+<tr><td><code>npm run check:native</code></td><td>React Native starter only</td><td>A clean <code>HEAD</code></td></tr>
+<tr><td><code>npm run verify:release-signing</code></td><td>React Native</td><td>JDK 17, Android SDK</td></tr>
+</tbody></table></div>
+
+<h2 id="recorded">Recorded local results</h2>
+<p>Selected figures from the verification records, all from local runs on 2026-12-10 and 2026-12-11:</p>
+<ul>
+<li><strong>Integration phase:</strong> React Native 150 Jest and 94 script tests; Next.js 204 Vitest and 60 script tests, Playwright 58/58; NestJS 48 unit and 26 script tests, 110 service-backed coverage tests and 5 e2e tests.</li>
+<li><strong>Cross-starter:</strong> Next.js live journeys and the React Native live client passed against the real NestJS API in Compose.</li>
+<li><strong>CLI:</strong> <code>npm run validate</code> with 98.54% line and 91% branch coverage at Phase 6.</li>
+</ul>
+<p>Later fixes ran targeted tests; see each repository's <code>docs/verification.md</code> for the current record.</p>
+
+<h2 id="gates">Quality gates</h2>
+<ol>
+<li>Prettier format check.</li>
+<li>ESLint with zero warnings, including import boundaries.</li>
+<li><code>tsc --noEmit</code>.</li>
+<li>Knip: no unused files, exports or dependencies.</li>
+<li>Tests with 80% line and branch coverage thresholds.</li>
+<li>Repository-specific checks: OpenAPI drift and Prisma schema (API), translation parity (clients), contract equality (full stack).</li>
+</ol>
+
+<h2 id="modules">Module compatibility checks</h2>
+<p><code>npm run check:modules</code> stages every module selection that satisfies the dependencies and runs the static gates, script tests and a residue check on each: 24 selections in NestJS, 64 in Next.js (with and without Turkish), 2 in React Native, and 144 full-stack selections mapped to valid app selections. It does not install dependencies or regenerate migrations and native projects for each; those ran end to end for the Full and Minimal profiles and selected custom profiles.</p>
+
+<h2 id="workflows">GitHub Actions workflows</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Workflow</th><th>Repository</th><th>Jobs</th></tr></thead>
+<tbody>
+<tr><td><code>ci.yml</code></td><td>Every repository</td><td><strong>checks:</strong> quality gates, <code>npm audit --omit=dev --audit-level=high</code>, <code>npm audit signatures</code>, Gitleaks. <strong>profiles:</strong> full and minimal, where minimal first initializes with a non-default identity. Per stack: Android debug build; Next.js build, Playwright and Docker image; NestJS e2e with a PostgreSQL service, OpenAPI drift and Docker image</td></tr>
+<tr><td><code>mobile.yml</code></td><td>React Native</td><td>iOS simulator builds for both profiles on macOS; Maestro flows on an Android emulator. Nightly, manual and on pushes to <code>main</code></td></tr>
+<tr><td><code>ci.yml</code>, <code>api-ci.yml</code>, <code>web-ci.yml</code>, <code>mobile-ci.yml</code>, <code>mobile.yml</code></td><td>Full-stack projects</td><td>Root checks, plus each app's workflows scoped to its folder with path filters</td></tr>
+</tbody></table></div>
+<p>All jobs pin actions to full commit SHAs, use <code>node-version-file: .nvmrc</code>, install with <code>npm ci</code> and default to read-only permissions. Workflows pass <code>actionlint</code> locally. The CLI's generation matrix needs a read-only <code>STARTERS_READ_TOKEN</code> secret while the starters are private.</p>
+
+<h2 id="docker">Docker-based development and testing</h2>
+<ul>
+<li>The API's integration and e2e tests need PostgreSQL (and Redis with the module): <code>docker compose up -d</code>.</li>
+<li>Tests use a separate <code>&lt;database&gt;_test</code> database, migrated automatically and never dropped.</li>
+<li>Each test acts as its own client address, so rate limits do not leak between tests.</li>
+</ul>
+
+<h2 id="troubleshooting">Troubleshooting failed builds and CI runs</h2>
+<ul>
+<li><strong>Read the first failing gate.</strong> <code>npm run validate</code> stops at the first failure; fix it and rerun rather than skipping it.</li>
+<li><strong>Formatting:</strong> <code>npm run format</code>, then rerun.</li>
+<li><strong>Knip:</strong> remove the unused export or dependency, or use it. Do not silence Knip.</li>
+<li><strong>OpenAPI drift:</strong> run <code>npm run openapi:generate</code> and commit <code>openapi.json</code>.</li>
+<li><strong>Coverage below 80%:</strong> add tests for the uncovered paths; do not lower the threshold.</li>
+<li><strong>Integration tests cannot connect:</strong> <code>docker compose ps</code>; start services with <code>docker compose up -d</code>.</li>
+<li><strong>Playwright cannot find a browser:</strong> <code>npx playwright install chromium</code>, or set <code>PLAYWRIGHT_CHANNEL=chrome</code>.</li>
+<li><strong>CI uses another Node.js patch:</strong> jobs check for the current Node 26 patch; a cached older runtime fails the engine check.</li>
+<li><strong>A gate fails twice for the same reason:</strong> stop and investigate the cause rather than retrying; the agent contracts require this too.</li>
+</ul>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

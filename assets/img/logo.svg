@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 32" role="img" aria-label="Tamson Starter Kits">
+  <rect width="32" height="32" rx="7" fill="#0E1014"/>
+  <rect x="6" y="7" width="20" height="5" rx="1.2" fill="#FFB547"/>
+  <rect x="13" y="14" width="6" height="5" rx="1.2" fill="#E8EAED"/>
+  <rect x="13" y="21" width="6" height="5" rx="1.2" fill="#E8EAED" opacity=".55"/>
+  <text x="44" y="21.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="650" letter-spacing="-.2" fill="#15171A">Tamson <tspan fill="#6B7280" font-weight="500">Starter Kits</tspan></text>
+</svg>

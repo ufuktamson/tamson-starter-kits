@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started — Tamson Starter Kits</title>
+  <meta name="description" content="Set up your computer from zero, create your first Tamson project with the CLI, run it, read the terminal output and stop it safely. Covers Node.js, Git, Docker, Xcode, CocoaPods, JDK and the Android SDK.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/getting-started.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Getting Started — Tamson Starter Kits">
+  <meta property="og:description" content="Set up your computer from zero, create your first Tamson project with the CLI, run it, read the terminal output and stop it safely. Covers Node.js, Git, Docker, Xcode, CocoaPods, JDK and the Android SDK.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/getting-started.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Getting Started</h1>
+<p class="lead">This guide takes you from a fresh computer to a running project. If you have built apps before, skip to <a href="#create">Create your first project</a>.</p>
+
+<div class="callout status"><div>
+<p><strong>Private preview.</strong> The repositories are private and the npm package is not published. Today you need read access to the repositories and you run the CLI from a local checkout. The npm commands on this page are marked <em>after the public release</em>.</p>
+</div></div>
+
+<h2 id="choose">1. Choose what to build</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Starter</th><th>You get</th><th>Tools you need</th></tr></thead>
+<tbody>
+<tr><td><a href="react-native.html">Mobile app</a></td><td>iOS and Android app (Expo, React Native)</td><td>Node.js; Xcode and CocoaPods for iOS; JDK 17 and Android SDK for Android</td></tr>
+<tr><td><a href="nextjs.html">Web app</a></td><td>Self-hosted Next.js site</td><td>Node.js; Docker optional</td></tr>
+<tr><td><a href="nestjs.html">API</a></td><td>REST API on PostgreSQL</td><td>Node.js and Docker</td></tr>
+<tr><td><a href="fullstack.html">Full stack</a></td><td>All three, sharing sign-in</td><td>Everything above</td></tr>
+</tbody></table></div>
+<p>Not sure? Start with the full stack and the Recommended profile. You can ignore the mobile app until you need it, because the web app and API run without it.</p>
+
+<h2 id="platforms">2. Check your platform</h2>
+<ul>
+<li><strong>macOS</strong> is supported for every starter, and it is the only platform that can build the iOS app.</li>
+<li><strong>Linux</strong> is supported for the CLI, the web app, the API and Android development.</li>
+<li><strong>Windows</strong> is not supported by the CLI. Windows Subsystem for Linux (WSL) has not been tested.</li>
+</ul>
+
+<h2 id="prerequisites">3. Install the prerequisites</h2>
+
+<h3 id="node">Node.js 26 with a version manager</h3>
+<p>Every repository requires <strong>Node.js 26.15 or a later 26.x release</strong> and <strong>npm 11</strong>. The exact version is in each repository's <code>.nvmrc</code> file. A version manager lets you switch to it per folder instead of changing your system Node.js.</p>
+<pre><code class="language-sh"># Install nvm (see https://github.com/nvm-sh/nvm for the current install command), then:
+nvm install 26
+nvm use 26
+node --version          # v26.15.0 or later 26.x
+npm --version           # 11.x</code></pre>
+<p>Inside any Tamson project, <code>nvm install &amp;&amp; nvm use</code> reads <code>.nvmrc</code> for you. <a href="https://github.com/Schniz/fnm">fnm</a> (<code>fnm use</code>) and <a href="https://volta.sh">Volta</a> work too. Every starter checks the Node.js version before it runs and tells you the command to fix it.</p>
+
+<h3 id="git">Git and GitHub</h3>
+<pre><code class="language-sh">git --version
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</code></pre>
+<p>The CLI commits your new project, so Git needs an author identity. For the private preview it also needs read access to the repositories through your own Git credentials, such as the GitHub CLI (<code>gh auth login</code>), a credential helper or SSH keys. The CLI never asks for, stores or prints a token.</p>
+
+<h3 id="docker">Docker (for the API)</h3>
+<p>The NestJS API runs PostgreSQL, and optionally Redis, in Docker. Install Docker Desktop or another Docker engine with <strong>Compose v2</strong>, and start it.</p>
+<pre><code class="language-sh">docker --version
+docker compose version    # Compose v2
+docker info               # fails if the engine is not running</code></pre>
+
+<h3 id="ios">Xcode and CocoaPods (for iOS)</h3>
+<p>Only on macOS. Install <strong>Xcode 27</strong> from the App Store, open it once to accept the license, and install an iOS simulator from Xcode's settings. Then install <strong>CocoaPods 1.16 or later</strong>:</p>
+<pre><code class="language-sh">xcode-select -p           # prints the Xcode developer directory
+brew install cocoapods    # or: sudo gem install cocoapods
+pod --version             # 1.16 or later</code></pre>
+
+<h3 id="android">JDK 17 and the Android SDK (for Android)</h3>
+<p>Install <strong>JDK 17</strong> and Android Studio. In the SDK Manager, install <strong>Android SDK Platform 37</strong>, <strong>Build-Tools 37.0.0</strong> and an emulator image, then create an emulator. Set <code>ANDROID_HOME</code> in your shell profile:</p>
+<pre><code class="language-sh">export ANDROID_HOME="$HOME/Library/Android/sdk"     # macOS default; Linux: $HOME/Android/Sdk
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+java -version             # 17
+adb version</code></pre>
+<div class="callout warn"><div><p><strong>Android is not yet verified end to end.</strong> The Android configuration is implemented and hosted CI reached debug builds, but local Android builds, release signing and Maestro flows remain open release gates. Expect to report problems you find.</p></div></div>
+
+<h2 id="create">4. Create your first project</h2>
+
+<h3 id="private-preview">Today: the private preview</h3>
+<p>You need read access to the private repositories. Clone the CLI, build it and run it:</p>
+<pre><code class="language-sh">git clone https://github.com/ufuktamson/create-tamson-app.git
+cd create-tamson-app
+nvm install &amp;&amp; nvm use
+npm ci &amp;&amp; npm run build
+node dist/cli.js --ref main     # interactive: choose a starter and a folder</code></pre>
+<p><code>--ref main</code> is required for now because the starters have no release tags yet. The CLI fetches the starter from GitHub with your Git credentials.</p>
+<p>The <strong>full stack</strong> needs one more step in the preview, because its pinned app commits are read from local clones. Put the checkouts side by side and point <code>TAMSON_STARTERS_SOURCE</code> at their folder:</p>
+<pre><code class="language-sh">mkdir tamson &amp;&amp; cd tamson
+for repo in create-tamson-app fullstack-starter nestjs-starter nextjs-starter react-native-starter; do
+  git clone "https://github.com/ufuktamson/$repo.git"
+done
+npm --prefix create-tamson-app ci
+npm --prefix create-tamson-app run build
+TAMSON_STARTERS_SOURCE="$PWD" node create-tamson-app/dist/cli.js my-stack \
+  --starter fullstack --source "$PWD/fullstack-starter" --ref main</code></pre>
+
+<h3 id="after-release">After the public release</h3>
+<pre><code class="language-sh">npm create tamson-app                                  # asks for the starter and folder
+npm create tamson-app -- my-app --starter nextjs       # skips the first two questions</code></pre>
+<p>Without <code>--ref</code>, the CLI will use the latest stable release tag of the starter.</p>
+
+<h3 id="questions">What the CLI asks</h3>
+<ol class="steps">
+<li><strong>What do you want to create?</strong> Mobile app, Web app, API, or Full stack.</li>
+<li><strong>Project folder name.</strong> A new or empty folder in the current directory.</li>
+<li><strong>Project name and description.</strong> Used in the README, package metadata and, for apps, the name users see.</li>
+<li><strong>Who owns this code?</strong> The person or company named in the MIT license. It is never suggested; check with your employer or client if you are unsure.</li>
+<li><strong>Which features do you want?</strong> Recommended, Full, Minimal or Custom. See <a href="cli.html#profiles">profiles</a>.</li>
+<li><strong>Advanced settings.</strong> Keep <em>Use development defaults</em> unless you already know your package name, app identifiers or production address. Everything can be changed later.</li>
+<li><strong>Review and confirm.</strong> The plan lists the name, owner, profile and features before anything is written.</li>
+</ol>
+<p>Generation takes a few minutes: the starter installs its dependencies and runs its own quality gates in a staging copy first. If anything fails, the CLI removes the folder it created.</p>
+
+<h2 id="run">5. Run your project</h2>
+<p>The CLI ends with the exact commands for your project. They look like this:</p>
+<div class="tabs">
+  <div role="tablist" aria-label="Run commands by starter">
+    <button role="tab" id="t-api" aria-controls="p-api" aria-selected="true" type="button">API</button>
+    <button role="tab" id="t-web" aria-controls="p-web" aria-selected="false" type="button">Web</button>
+    <button role="tab" id="t-mobile" aria-controls="p-mobile" aria-selected="false" type="button">Mobile</button>
+    <button role="tab" id="t-full" aria-controls="p-full" aria-selected="false" type="button">Full stack</button>
+  </div>
+  <div role="tabpanel" id="p-api" aria-labelledby="t-api">
+<pre><code class="language-sh">cd acme-api
+nvm use
+docker compose up -d postgres     # PostgreSQL in Docker
+npm run db:migrate                # create the tables
+npm run start:dev                 # http://127.0.0.1:4000, API docs at /docs</code></pre>
+  </div>
+  <div role="tabpanel" id="p-web" aria-labelledby="t-web" hidden>
+<pre><code class="language-sh">cd acme-web
+nvm use
+npm run dev                       # http://localhost:3000 (checks the port first)</code></pre>
+  </div>
+  <div role="tabpanel" id="p-mobile" aria-labelledby="t-mobile" hidden>
+<pre><code class="language-sh">cd acme-mobile
+nvm use
+npm run ios                       # or: npm run android</code></pre>
+  </div>
+  <div role="tabpanel" id="p-full" aria-labelledby="t-full" hidden>
+<pre><code class="language-sh">cd my-stack
+nvm use
+npm run dev                       # PostgreSQL, migrations, then the API and the web app
+npm run ios                       # in a second terminal (or: npm run android)</code></pre>
+  </div>
+</div>
+<p>A project created by the CLI already has its local environment file with generated development secrets. If you cloned a starter by hand, run <code>npm run setup</code> first.</p>
+
+<h2 id="output">6. Understand the terminal output</h2>
+<ul>
+<li><strong><code>[1/3] Get the starter</code>, <code>[2/3] Set up your project</code>, <code>[3/3] Save your project</code>.</strong> The CLI's three phases. Inside phase 2 the starter reports its own progress, such as <code>[2/3] Install dependencies and verify the project</code>.</li>
+<li><strong><code>✔</code></strong> means a check passed or a step finished. <strong><code>!</code></strong> is a warning that does not stop the run, for example that <code>main</code> is not a release tag. <strong><code>✖</code></strong> is an error, followed by the fix.</li>
+<li><strong>Pre-run checks.</strong> <code>npm run dev</code>, <code>start:dev</code>, <code>ios</code> and <code>android</code> first check Node.js, ports, required secrets and native tools, and print the command that fixes a problem.</li>
+<li><strong>Full-stack output</strong> is prefixed by app (<code>api</code>, <code>web</code>). When both servers answer, it prints a summary:</li>
+</ul>
+<pre><code class="language-text">Stack ready
+  Web         http://localhost:3000
+  API         http://127.0.0.1:4000
+  Swagger     http://127.0.0.1:4000/docs
+  Database    PostgreSQL ready, migrations checked
+  Mobile      npm run ios or npm run android (in another terminal)
+  Ctrl+C stops the app servers. npm run services:stop stops Docker.</code></pre>
+<p>Add <code>--verbose</code> to the CLI, to <code>npm run init</code> or to the full stack's <code>npm run dev -- --verbose</code> for full diagnostics. Add <code>--plain</code> for numbered menus without colors, which helps with screen readers and logs.</p>
+
+<h2 id="commands">7. Commands you will use every day</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td><code>npm run setup</code></td><td>Creates the local env file with generated secrets and free ports; never overwrites one</td><td>Every starter, full stack</td></tr>
+<tr><td><code>npm run validate</code></td><td>Format check, lint, type check, unused-code check and tests: the gate before every commit</td><td>Every repository</td></tr>
+<tr><td><code>npm run dev</code></td><td>Development server (web) or the whole stack (full stack)</td><td>Next.js, full stack</td></tr>
+<tr><td><code>npm run start:dev</code></td><td>API development server with reload</td><td>NestJS</td></tr>
+<tr><td><code>npm run ios</code> / <code>android</code></td><td>Build the development app, install it on a simulator or emulator and start Metro</td><td>React Native, full stack</td></tr>
+<tr><td><code>npm test</code></td><td>Unit and component tests</td><td>Every starter</td></tr>
+</tbody></table></div>
+
+<h2 id="stop">8. Stop development services safely</h2>
+<ul>
+<li><strong>App servers and Metro:</strong> press <kbd>Ctrl</kbd> <kbd>C</kbd> in their terminal. The full stack stops both the API and the web app.</li>
+<li><strong>Docker services:</strong> in the full stack run <code>npm run services:stop</code>; in an API project run <code>docker compose stop</code>. Your database data is kept.</li>
+<li><strong>Delete local data:</strong> <code>docker compose down --volumes</code> in the API folder removes the database volume. Only do this when you want to start over.</li>
+<li><strong>Simulators and emulators</strong> can stay open; close them from their own window when you are done.</li>
+</ul>
+
+<h2 id="next">Next steps</h2>
+<ul>
+<li>Learn every CLI option in the <a href="cli.html">CLI Guide</a>.</li>
+<li>Read the guide for your starter, then the <a href="architecture.html">Architecture</a> page.</li>
+<li>Before you ask an agent for your first feature, read <a href="ai-assisted-development.html">AI-Assisted Development</a>.</li>
+</ul>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>

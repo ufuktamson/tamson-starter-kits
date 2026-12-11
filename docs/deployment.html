@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deployment — Tamson Starter Kits</title>
+  <meta name="description" content="Deploying Tamson projects: Docker images for the NestJS API and Next.js web app, environment variables and secrets, database migrations in production, reverse proxies, and iOS and Android release preparation for the App Store and Google Play.">
+  <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/deployment.html">
+  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tamson Starter Kits">
+  <meta property="og:title" content="Deployment — Tamson Starter Kits">
+  <meta property="og:description" content="Deploying Tamson projects: Docker images for the NestJS API and Next.js web app, environment variables and secrets, database migrations in production, reverse proxies, and iOS and Android release preparation for the App Store and Google Play.">
+  <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/deployment.html">
+  <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(function(){var d=document.documentElement;d.className+=' js';try{var t=localStorage.getItem('tamson-theme');if(t==='dark'||t==='light')d.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body class="docs">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="site-header"></div>
+  <div class="docs-layout">
+    <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
+    <main id="content" class="doc">
+<h1>Deployment</h1>
+<p class="lead">The web app and API are self-hosted Docker images that run anywhere containers run. The mobile app is released through the app stores with your own accounts and signing. No hosted or paid service is required by the starters.</p>
+<div class="callout warn"><div><p><strong>Read before deploying.</strong> The starters have not been deployed to a public production environment as part of their verification. The images, health checks and checklists below were verified locally. You are responsible for your infrastructure, TLS, backups and monitoring.</p></div></div>
+
+<h2 id="api">API (NestJS)</h2>
+<p>One container image plus PostgreSQL, and Redis with the <code>redis</code> module. The <code>Dockerfile</code> has two targets:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Target</th><th>Contents</th><th>Runs</th></tr></thead>
+<tbody>
+<tr><td><code>runtime</code> (default)</td><td><code>dist/</code> and production dependencies on a digest-pinned <code>node:26.15.0-bookworm-slim</code>, user <code>node</code></td><td>The API, with telemetry preloaded</td></tr>
+<tr><td><code>migrate</code></td><td>Prisma CLI, schema and committed migrations</td><td><code>prisma migrate deploy</code>, then exits</td></tr>
+</tbody></table></div>
+<pre><code class="language-sh">cp .env.example .env            # set POSTGRES_PASSWORD and production values
+docker compose up -d --build --wait
+curl -s http://127.0.0.1:3000/health/ready</code></pre>
+<p>No secret is used at build time; configuration is validated when the container starts. Compose runs <code>api</code> and <code>migrate</code> with a read-only root filesystem, all capabilities dropped and <code>no-new-privileges</code>, and binds ports to <code>127.0.0.1</code>.</p>
+<h3 id="api-checklist">API production checklist</h3>
+<ul>
+<li>Terminate TLS in front of the API and set <code>TRUST_PROXY</code> to the hop count or proxy addresses, never <code>true</code>.</li>
+<li>Set <code>CORS_ORIGINS</code> to the exact browser origins, or leave it empty for server-to-server use.</li>
+<li>Generate <code>JWT_ACCESS_SECRET</code>: <code>node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"</code>.</li>
+<li>Keep <code>SWAGGER_ENABLED</code> unset unless the docs must be public.</li>
+<li>Probe <code>/health/live</code> for restarts and <code>/health/ready</code> for traffic; allow at least 15 seconds for shutdown.</li>
+<li>Ship stdout JSON logs to your log system. Back up PostgreSQL; the Compose volume is not a backup.</li>
+<li>With <code>queue</code>: run Redis with <code>noeviction</code> on a private network.</li>
+</ul>
+
+<h2 id="migrations">Database migrations in production</h2>
+<ul>
+<li>Run the <code>migrate</code> target (or <code>prisma migrate deploy</code>) <strong>before</strong> each new API version starts. Compose does this automatically.</li>
+<li>Migrations are forward-only. Write additive migrations first (add a column), deploy, then remove old columns in a later release.</li>
+<li>Never run <code>prisma migrate reset</code> or other destructive commands against a shared database.</li>
+<li>Seeds are for development and are refused when <code>NODE_ENV=production</code>.</li>
+</ul>
+
+<h2 id="web">Web app (Next.js)</h2>
+<pre><code class="language-sh">docker build --tag my-site .
+docker run --rm -p 127.0.0.1:3000:3000 --env-file .env.production my-site
+# or
+docker compose up --build</code></pre>
+<p>The image runs the standalone server as the <code>node</code> user with a <code>HEALTHCHECK</code> on <code>/api/health</code>. Without Docker, <code>npm run build</code> produces <code>.next/standalone</code>; copy it to a server and run <code>node server.js</code> with Node.js 26.</p>
+<h3 id="web-checklist">Web production checklist</h3>
+<ul>
+<li>Set <code>SITE_URL</code> to the public HTTPS origin, including a non-default port. Origin checks compare against it.</li>
+<li>Set <code>SESSION_SECRET</code> (32+ random bytes) and <code>AUTH_API_URL</code>, reachable from inside the container.</li>
+<li>Keep <code>HOSTNAME</code> unset or <code>0.0.0.0</code>; a loopback value causes redirect loops with locale rewrites.</li>
+<li>Run one web process when auth is enabled.</li>
+<li>Behind a proxy, preserve the public host for Server Actions and replace client-sent forwarded headers.</li>
+<li><code>NEXT_PUBLIC_APP_ENV</code> is compiled at build time.</li>
+</ul>
+
+<h2 id="secrets">Environment variables and secrets</h2>
+<ul>
+<li>Every variable is documented in each app's <code>.env.example</code>.</li>
+<li>Inject secrets at run time through your platform's secret store or environment, never at image build time.</li>
+<li>Local env files generated by <code>npm run setup</code> are for development only; do not copy them to production.</li>
+<li>Each app validates its configuration at startup and exits with a message naming every problem.</li>
+</ul>
+
+<h2 id="mobile">Mobile release preparation</h2>
+<h3 id="ios">iOS and the App Store</h3>
+<ul>
+<li>Replace the development bundle identifier with one you own, registered in your Apple Developer account.</li>
+<li>Set the version with <code>npm run app:version -- 1.0.0</code>; set the build number for each upload.</li>
+<li>Configure signing in Xcode with your team and certificates. Credentials stay out of the repository.</li>
+<li>Set <code>EXPO_PUBLIC_APP_ENV=production</code> and an HTTPS <code>EXPO_PUBLIC_API_URL</code>.</li>
+<li>Archive a Release build, then upload with Xcode or Transporter. Complete the privacy details, screenshots and review information in App Store Connect.</li>
+</ul>
+<h3 id="android">Android and Google Play</h3>
+<ul>
+<li>Replace the development application ID with one you own; it cannot change after publishing.</li>
+<li>Create an upload keystore outside the repository and provide its values through Gradle properties or environment variables. Release builds fail without them and reject the debug key.</li>
+<li>Build an Android App Bundle (<code>bundleRelease</code>) for Play. Release builds do not allow cleartext HTTP.</li>
+<li>Run <code>npm run verify:release-signing</code> to check signing with a disposable key.</li>
+<li>Complete the Data safety form, content rating and store listing in the Play Console.</li>
+</ul>
+<h3 id="eas">EAS (optional)</h3>
+<p>The starter documents optional Expo Application Services build and submit recipes in <code>docs/modules/eas.md</code>. They are <strong>unverified</strong>, and no Expo account is needed otherwise.</p>
+<div class="callout warn"><div><p><strong>Native release status.</strong> iOS simulator debug builds passed locally, and the maintainer accepted a full-stack app on iOS manually. Android release builds, signing verification, Maestro flows and store submissions have not been verified. Plan time to validate your own release builds.</p></div></div>
+
+<h2 id="full-stack">Deploying a full-stack project</h2>
+<p>Deploy each app independently from its folder: the API and web as images, the mobile app through the stores. Order: database and migrations, then the API, then the web app, then mobile builds pointing at the production API. Each app's own <code>docs/deployment.md</code> is the reference.</p>
+    </main>
+    <aside id="toc" aria-label="On this page"></aside>
+  </div>
+  <div id="site-footer"></div>
+</body>
+</html>
