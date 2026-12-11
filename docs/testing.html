@@ -89,7 +89,7 @@
 <tr><td><code>mobile.yml</code></td><td>React Native</td><td>iOS simulator builds for both profiles on macOS; Maestro flows on an Android emulator. Nightly, manual and on pushes to <code>main</code></td></tr>
 <tr><td><code>ci.yml</code>, <code>api-ci.yml</code>, <code>web-ci.yml</code>, <code>mobile-ci.yml</code>, <code>mobile.yml</code></td><td>Full-stack projects</td><td>Root checks, plus each app's workflows scoped to its folder with path filters</td></tr>
 </tbody></table></div>
-<p>All jobs pin actions to full commit SHAs, use <code>node-version-file: .nvmrc</code>, install with <code>npm ci</code> and default to read-only permissions. Workflows pass <code>actionlint</code> locally. The CLI's generation matrix needs a read-only <code>STARTERS_READ_TOKEN</code> secret while the starters are private.</p>
+<p>All jobs pin actions to full commit SHAs, use <code>node-version-file: .nvmrc</code>, install with <code>npm ci</code> and default to read-only permissions. Workflows pass <code>actionlint</code> locally. The starter repositories are public, so the CLI and full-stack workflows check them out with the workflow's read-only token; no secret is needed. Every CI workflow can also be started manually.</p>
 
 <h2 id="docker">Docker-based development and testing</h2>
 <ul>
