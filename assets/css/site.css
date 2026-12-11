@@ -263,6 +263,7 @@ kbd {
   margin: 0; font-size: clamp(2.5rem, 5.4vw, 4.1rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 720;
   text-wrap: balance;
 }
+.hero h1 { word-spacing: .1em; }
 .hero h1 .accent { color: var(--accent); }
 .hero .tagline {
   margin: 20px 0 0; font: 500 clamp(1.05rem, 1.6vw, 1.2rem)/1.5 var(--font-mono); color: var(--text-2); letter-spacing: -.01em;
@@ -361,8 +362,8 @@ a.card:hover .more::after { transform: translateX(3px); }
 .starter-card .id { font: 500 .78rem/1 var(--font-mono); color: var(--muted); }
 .starter-card h3 { font-size: 1.2rem; margin: 0; }
 .starter-card ul { margin: 0; padding: 0; list-style: none; font-size: .9rem; color: var(--text-2); display: grid; gap: 6px; }
-.starter-card li { display: flex; gap: 8px; }
-.starter-card li::before { content: ""; width: 5px; height: 5px; margin-top: .62em; flex: none; background: var(--accent-fill); border-radius: 1px; }
+.starter-card li { position: relative; padding-left: 13px; }
+.starter-card li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; background: var(--accent-fill); border-radius: 1px; }
 .starter-card .chips { margin-top: auto; padding-top: 6px; }
 .starter-card.featured { border-color: var(--accent-line); background: linear-gradient(180deg, var(--accent-soft), var(--bg-elev) 55%); }
 
@@ -417,8 +418,9 @@ a.card:hover .more::after { transform: translateX(3px); }
 .cta-band .hero-cta { justify-content: center; }
 
 /* ---------- Diagrams ---------- */
-.diagram { border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--bg-elev); padding: 22px; overflow-x: auto; }
-.diagram svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.diagram { border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--bg-elev); padding: 22px; overflow-x: hidden; }
+@media (max-width: 640px) { .diagram { overflow-x: auto; } .diagram svg { min-width: 560px; } }
+.diagram svg { display: block; width: 100%; height: auto; }
 .diagram figcaption { margin-top: 12px; color: var(--muted); font-size: .88rem; }
 .dg-box { fill: var(--bg-sunken); stroke: var(--line-strong); }
 .dg-box-acc { fill: var(--accent-soft); stroke: var(--accent-line); }
