@@ -10,8 +10,8 @@ you and your coding agent can read, extend and verify.
 This repository holds the official website and documentation:
 <https://ufuktamson.github.io/tamson-starter-kits/>
 
-> **Status: private preview.** All six repositories are private and the npm package is not
-> published. The site is built but not deployed. See [Release status](#release-status).
+> **Status: v0.1.0 release in preparation.** All seven repositories are public, the site is live
+> and hosted CI passes. The npm package is not published yet. See [Release status](#release-status).
 
 ## Why Tamson?
 
@@ -26,28 +26,30 @@ A coding agent can write an app. It should not have to invent the app's foundati
 
 ## Quick start
 
-### Private preview (today)
+### From source (today)
 
-You need read access to the private repositories, Node.js 26.15 or later 26.x, npm 11, Git and
-`tar`. Run these commands from a checkout of `create-tamson-app`:
+You need Node.js 26.15 or later 26.x, npm 11, Git and `tar`. The repositories are public, so no
+account or token is needed:
 
 ```sh
+git clone https://github.com/ufuktamson/create-tamson-app.git
+cd create-tamson-app
 npm ci && npm run build
-node dist/cli.js --ref main
+node dist/cli.js
 ```
 
-The starters have no release tags yet, so `--ref main` is required. For the full-stack starter,
-clone the starter repositories side by side and set `TAMSON_STARTERS_SOURCE` to that folder. The
+Without `--ref`, the CLI uses each starter's latest stable release tag; `--ref main` selects
+unreleased commits. The
 [Getting Started guide](https://ufuktamson.github.io/tamson-starter-kits/docs/getting-started.html)
-covers both paths.
+walks through every step.
 
-### After the public npm release (planned)
+### After the npm release
 
 ```sh
 npm create tamson-app
 ```
 
-This command does **not** work yet. The package has not been published to npm.
+This command works once `create-tamson-app` 0.1.0 is published to npm. It is not published yet.
 
 ## Choose a starter
 
@@ -127,15 +129,16 @@ has a provider-neutral workflow and reusable prompts for features, fixes, refact
 
 ## Release status
 
-| State             | What it covers                                                                                                                                                       |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verified locally  | Quality gates and test suites of every repository; generation of all four starters; auth clients against the real API; iOS simulator builds                          |
-| Accepted manually | A full-stack project generated from the private repositories, with shared sign-in, sign-out, language and theme switching on web and iOS. Terminal UX follow-up done |
-| Open              | Android verification, hosted CI, native release gates, dependency security alerts, the public release and npm publication                                            |
+| State                 | What it covers                                                                                                                                                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Verified in hosted CI | Quality gates, tests, secret scans and audits of every code repository in both profiles; Docker images; Android and iOS builds; Maestro flows on an Android emulator; CLI generation on Linux and macOS; the full stack in three profiles |
+| Accepted manually     | A full-stack project generated with the CLI, with shared sign-in, sign-out, language and theme switching on web and iOS. Terminal UX follow-up done                                                                                       |
+| Open                  | Store release signing with real keys, iOS end-to-end flows and physical devices; the Next.js security release (G-NX1); accepted dependency alerts; the v0.1.0 tags and npm publication                                                    |
 
-The six code and standards repositories are private and synchronized with GitHub. GitHub Actions
-is disabled, so hosted CI has not run. Nothing claimed here depends on it. The detailed tracker
-is [`engineering-standards/PROGRESS.md`](https://github.com/ufuktamson/engineering-standards/blob/main/PROGRESS.md).
+All seven repositories are public and GitHub Actions runs on every push. The push runs on
+2026-12-12 passed in all six code repositories. The mobile Maestro flows passed in the nightly run
+but are sometimes flaky on hosted runners. The detailed tracker is
+[`engineering-standards/PROGRESS.md`](https://github.com/ufuktamson/engineering-standards/blob/main/PROGRESS.md).
 
 ## Preview this site locally
 
@@ -162,8 +165,7 @@ top of `assets/js/site.js`. The sidebar, pager and search pick it up from there.
 
 ## Contributing
 
-The project is not yet open for outside contributions. Once it is public, issues and pull requests
-are welcome. Read the [Community guide](https://ufuktamson.github.io/tamson-starter-kits/docs/community.html)
+Issues and pull requests are welcome. Read the [Community guide](https://ufuktamson.github.io/tamson-starter-kits/docs/community.html)
 and each repository's `AGENTS.md` first. Report security issues privately, as described in the
 [Security guide](https://ufuktamson.github.io/tamson-starter-kits/docs/security.html#reporting).
 

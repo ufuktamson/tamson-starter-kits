@@ -104,7 +104,7 @@ docker compose up --build</code></pre>
 </ul>
 <h3 id="eas">EAS (optional)</h3>
 <p>The starter documents optional Expo Application Services build and submit recipes in <code>docs/modules/eas.md</code>. They are <strong>unverified</strong>, and no Expo account is needed otherwise.</p>
-<div class="callout warn"><div><p><strong>Native release status.</strong> iOS simulator debug builds passed locally, and the maintainer accepted a full-stack app on iOS manually. Android release builds, signing verification, Maestro flows and store submissions have not been verified. Plan time to validate your own release builds.</p></div></div>
+<div class="callout warn"><div><p><strong>Native release status.</strong> Hosted CI builds Android (debug) and iOS (simulator) for both profiles, and runs the Maestro flows on an Android emulator with a test build signed by a disposable key. The maintainer accepted a full-stack app on iOS manually. Store release builds signed with real keys (APK, AAB and iOS archive), store submissions and physical devices have not been verified. Plan time to validate your own release builds.</p></div></div>
 
 <h2 id="full-stack">Deploying a full-stack project</h2>
 <p>Deploy each app independently from its folder: the API and web as images, the mobile app through the stores. Order: database and migrations, then the API, then the web app, then mobile builds pointing at the production API. Each app's own <code>docs/deployment.md</code> is the reference.</p>

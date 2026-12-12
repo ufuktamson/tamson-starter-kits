@@ -28,7 +28,7 @@
     <main id="content" class="doc">
 <h1>React Native Starter</h1>
 <p class="lead">An iOS and Android app built with Expo SDK 58 and React Native 0.88: development builds, committed native projects, settings, light and dark themes, English and Turkish, and an optional sign-in module.</p>
-<div class="meta"><span class="badge">react-native-starter</span><span class="badge ok">iOS builds verified locally</span><span class="badge warn">Android builds and Maestro pending</span></div>
+<div class="meta"><span class="badge">react-native-starter</span><span class="badge ok">Android and iOS builds in hosted CI</span><span class="badge warn">Store signing and devices pending</span></div>
 
 <h2 id="overview">What you get</h2>
 <div class="table-wrap"><table>
@@ -182,7 +182,7 @@ export const appConfig: AppConfig = createAppConfig({
 <li><strong>Android signing:</strong> release credentials come from Gradle properties or environment variables outside the repository. Release builds fail without them, and a check rejects artifacts signed with the debug key. <code>npm run verify:release-signing</code> checks APK and AAB signing with a disposable key. See the starter's <code>docs/release-signing.md</code>.</li>
 <li><strong>EAS:</strong> optional, <em>unverified</em> Expo Application Services recipes are documented in <code>docs/modules/eas.md</code>. No Expo account is required otherwise.</li>
 </ul>
-<div class="callout warn"><div><p><strong>Verification status.</strong> iOS simulator debug builds of the full and minimal profiles passed locally. Local Android builds, release signing verification, Maestro flows, native deep links and on-device visual checks are open release gates.</p></div></div>
+<div class="callout warn"><div><p><strong>Verification status.</strong> Hosted CI builds Android (debug) and iOS (simulator) for the full and minimal profiles, and runs the Maestro flows, including the deep link and sign-in, on an Android emulator. The flows passed in the nightly run but are sometimes flaky on hosted runners. Store release signing with your own keys, iOS end-to-end flows and on-device visual checks are not verified.</p></div></div>
 
 <h2 id="limits">Limitations and trade-offs</h2>
 <ul>

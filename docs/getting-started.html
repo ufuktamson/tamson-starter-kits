@@ -30,7 +30,7 @@
 <p class="lead">This guide takes you from a fresh computer to a running project. If you have built apps before, skip to <a href="#create">Create your first project</a>.</p>
 
 <div class="callout status"><div>
-<p><strong>Private preview.</strong> The repositories are private and the npm package is not published. Today you need read access to the repositories and you run the CLI from a local checkout. The npm commands on this page are marked <em>after the public release</em>.</p>
+<p><strong>Before the npm release.</strong> The repositories are public, so today you run the CLI from a clone of its repository, with no account or token. <code>create-tamson-app</code> is not on npm yet; the npm commands on this page are marked <em>after the npm release</em>.</p>
 </div></div>
 
 <h2 id="choose">1. Choose what to build</h2>
@@ -66,7 +66,7 @@ npm --version           # 11.x</code></pre>
 <pre><code class="language-sh">git --version
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"</code></pre>
-<p>The CLI commits your new project, so Git needs an author identity. For the private preview it also needs read access to the repositories through your own Git credentials, such as the GitHub CLI (<code>gh auth login</code>), a credential helper or SSH keys. The CLI never asks for, stores or prints a token.</p>
+<p>The CLI commits your new project, so Git needs an author identity. The starter repositories are public, so no GitHub account or credentials are needed. If you generate from your own private fork, Git uses your own credentials, such as the GitHub CLI (<code>gh auth login</code>), a credential helper or SSH keys. The CLI never asks for, stores or prints a token.</p>
 
 <h3 id="docker">Docker (for the API)</h3>
 <p>The NestJS API runs PostgreSQL, and optionally Redis, in Docker. Install Docker Desktop or another Docker engine with <strong>Compose v2</strong>, and start it.</p>
@@ -86,32 +86,26 @@ pod --version             # 1.16 or later</code></pre>
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 java -version             # 17
 adb version</code></pre>
-<div class="callout warn"><div><p><strong>Android is not yet verified end to end.</strong> The Android configuration is implemented and hosted CI reached debug builds, but local Android builds, release signing and Maestro flows remain open release gates. Expect to report problems you find.</p></div></div>
+<div class="callout warn"><div><p><strong>What is verified on Android.</strong> Hosted CI builds the app for both feature profiles and runs the Maestro flows (launch, settings, deep link, sign-in and sign-out) on an emulator, using a test build signed with a disposable key. These flows have passed but are sometimes flaky on hosted runners. Store release signing with your own upload key and checks on physical devices are not verified yet. Please report problems you find.</p></div></div>
 
 <h2 id="create">4. Create your first project</h2>
 
-<h3 id="private-preview">Today: the private preview</h3>
-<p>You need read access to the private repositories. Clone the CLI, build it and run it:</p>
+<h3 id="from-source">Today: run from source</h3>
+<p>The repositories are public, so no account is needed. Clone the CLI, build it and run it:</p>
 <pre><code class="language-sh">git clone https://github.com/ufuktamson/create-tamson-app.git
 cd create-tamson-app
 nvm install &amp;&amp; nvm use
 npm ci &amp;&amp; npm run build
-node dist/cli.js --ref main     # interactive: choose a starter and a folder</code></pre>
-<p><code>--ref main</code> is required for now because the starters have no release tags yet. The CLI fetches the starter from GitHub with your Git credentials.</p>
-<p>The <strong>full stack</strong> needs one more step in the preview, because its pinned app commits are read from local clones. Put the checkouts side by side and point <code>TAMSON_STARTERS_SOURCE</code> at their folder:</p>
-<pre><code class="language-sh">mkdir tamson &amp;&amp; cd tamson
-for repo in create-tamson-app fullstack-starter nestjs-starter nextjs-starter react-native-starter; do
-  git clone "https://github.com/ufuktamson/$repo.git"
-done
-npm --prefix create-tamson-app ci
-npm --prefix create-tamson-app run build
-TAMSON_STARTERS_SOURCE="$PWD" node create-tamson-app/dist/cli.js my-stack \
-  --starter fullstack --source "$PWD/fullstack-starter" --ref main</code></pre>
+node dist/cli.js               # interactive: choose a starter and a folder</code></pre>
+<p>Without <code>--ref</code>, the CLI uses the latest stable release tag (<code>vMAJOR.MINOR.PATCH</code>) of the starter. Add <code>--ref main</code> to try the newest unreleased commits instead.</p>
+<p>The <strong>full stack</strong> works the same way. Its initializer fetches the pinned app commits from the public starter repositories:</p>
+<pre><code class="language-sh">node dist/cli.js my-stack --starter fullstack</code></pre>
+<p>To work from local clones or your own forks instead, put the checkouts side by side and point <code>TAMSON_STARTERS_SOURCE</code> at their folder. The clones must contain the commits pinned in <code>fullstack-starter/stack.json</code>.</p>
 
-<h3 id="after-release">After the public release</h3>
+<h3 id="after-release">After the npm release</h3>
 <pre><code class="language-sh">npm create tamson-app                                  # asks for the starter and folder
 npm create tamson-app -- my-app --starter nextjs       # skips the first two questions</code></pre>
-<p>Without <code>--ref</code>, the CLI will use the latest stable release tag of the starter.</p>
+<p>As from source, the CLI uses the latest stable release tag of the starter unless you pass <code>--ref</code>.</p>
 
 <h3 id="questions">What the CLI asks</h3>
 <ol class="steps">

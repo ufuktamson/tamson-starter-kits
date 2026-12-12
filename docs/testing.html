@@ -29,7 +29,7 @@
 <h1>Testing and CI/CD</h1>
 <p class="lead">Every starter ships real test suites and a single local gate, <code>npm run validate</code>. GitHub Actions workflows are provided too; this page is explicit about which checks have actually run where.</p>
 
-<div class="callout status"><div><p><strong>Provided is not the same as verified.</strong> Local runs are recorded in each repository's <code>docs/verification.md</code>. GitHub Actions is currently disabled on the private repositories, and the current commits have not run on GitHub-hosted runners. Earlier hosted runs passed several jobs before later changes; native Android builds, Maestro flows and release signing remain open.</p></div></div>
+<div class="callout status"><div><p><strong>Provided is not the same as verified.</strong> Local runs are recorded in each repository's <code>docs/verification.md</code>. On 2026-12-12 the push runs on GitHub-hosted runners passed in all six code repositories. The mobile Maestro flows passed in the nightly run but are sometimes flaky on hosted runners. Store release signing with real keys, iOS end-to-end flows and physical devices are not verified.</p></div></div>
 
 <h2 id="layers">Test layers</h2>
 <div class="table-wrap"><table>

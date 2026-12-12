@@ -35,7 +35,7 @@
         <div>
           <div class="eyebrow">
             <span class="badge accent"><span class="dot"></span>Free and MIT licensed</span>
-            <a class="badge warn" href="docs/community.html#release-status">Private preview · not yet public</a>
+            <a class="badge warn" href="docs/community.html#release-status">Open source · npm release pending</a>
           </div>
           <h1 id="hero-title">Stop rebuilding foundations. <span class="accent">Start building products.</span></h1>
           <p class="tagline">Built for developers. Engineered for AI agents.</p>
@@ -43,27 +43,39 @@
 
           <div class="command tabs">
             <div role="tablist" aria-label="Ways to create a project">
-              <button role="tab" id="tab-npm" aria-controls="panel-npm" aria-selected="true" type="button">npm (planned)</button>
-              <button role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="false" type="button">Private preview</button>
+              <button role="tab" id="tab-npm" aria-controls="panel-npm" aria-selected="true" type="button">npm</button>
+              <button role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="false" type="button">From source</button>
             </div>
             <div role="tabpanel" id="panel-npm" aria-labelledby="tab-npm">
               <div class="cmd-line"><span class="prompt" aria-hidden="true">$</span><code id="cmd-npm">npm create tamson-app</code><span data-copy-target="cmd-npm" aria-label="Copy the npm command"></span></div>
-              <p class="cmd-note"><span class="badge warn">Not on npm yet</span><span>This is the command after the public release. <a href="docs/getting-started.html#private-preview">Use the preview today</a>.</span></p>
+              <p class="cmd-note"><span class="badge warn">Publication pending</span><span>Works once <code>create-tamson-app</code> 0.1.0 is on npm. Until then, <a href="docs/getting-started.html#from-source">run it from source</a>.</span></p>
             </div>
             <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" hidden>
-              <div class="cmd-line"><span class="prompt" aria-hidden="true">$</span><code id="cmd-preview">npm ci &amp;&amp; npm run build &amp;&amp; node dist/cli.js --ref main</code><span data-copy-target="cmd-preview" aria-label="Copy the preview command"></span></div>
-              <p class="cmd-note"><span class="badge info">Needs repository access</span><span>Run inside a <code>create-tamson-app</code> checkout. <a href="docs/getting-started.html#private-preview">Full steps</a>.</span></p>
+              <div class="cmd-line"><span class="prompt" aria-hidden="true">$</span><code id="cmd-preview">npm ci &amp;&amp; npm run build &amp;&amp; node dist/cli.js</code><span data-copy-target="cmd-preview" aria-label="Copy the preview command"></span></div>
+              <p class="cmd-note"><span class="badge info">No account needed</span><span>Run inside a clone of the public <code>create-tamson-app</code> repository. <a href="docs/getting-started.html#from-source">Full steps</a>.</span></p>
             </div>
           </div>
 
           <div class="hero-cta">
-            <a class="btn btn-primary" href="docs/getting-started.html">Get started
+            <a class="btn btn-primary" href="docs/index.html">Documentation
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn btn-secondary" href="https://github.com/ufuktamson/tamson-starter-kits">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
               GitHub</a>
             <a class="btn btn-ghost" href="https://github.com/sponsors/ufuktamson"><span class="heart" aria-hidden="true">♥</span> Sponsor</a>
           </div>
+
+          <nav class="hero-guides" aria-labelledby="hero-guides-title">
+            <p id="hero-guides-title"><a href="docs/index.html"><strong>18 educational guides</strong></a> explain every technology, decision and workflow, from your first project to production.</p>
+            <div class="chips">
+              <a class="chip" href="docs/getting-started.html">Getting Started</a>
+              <a class="chip" href="docs/technology-guides.html">Technology Guides</a>
+              <a class="chip" href="docs/architecture.html">Architecture</a>
+              <a class="chip" href="docs/ai-assisted-development.html">AI-Assisted Development</a>
+              <a class="chip" href="docs/security.html">Security</a>
+              <a class="chip" href="docs/deployment.html">Deployment</a>
+            </div>
+          </nav>
         </div>
 
         <figure class="terminal" aria-labelledby="demo-caption" style="margin:0">
@@ -369,32 +381,32 @@ npm run test:coverage and npm run test:e2e pass too.</code></pre>
         <div class="section-head reveal">
           <span class="kicker">Release status</span>
           <h2 id="status-title">Honest about where things stand.</h2>
-          <p>All six repositories are private while the remaining release gates are worked through. This site describes the current state and will be updated as gates close.</p>
+          <p>All seven repositories are public, GitHub Actions runs on every push and this site is live on GitHub Pages. The first release, v0.1.0, is being prepared; the npm package is not published yet.</p>
         </div>
         <div class="status-board reveal">
           <div class="status-col">
-            <h3><span class="badge ok"><span class="dot"></span>Verified locally</span></h3>
+            <h3><span class="badge ok"><span class="dot"></span>Verified in hosted CI</span></h3>
             <ul>
-              <li>Quality gates and test suites of every repository</li>
-              <li>Generation of all four starters on macOS, and the three app starters on Linux in a container</li>
-              <li>Web and mobile auth clients against the real NestJS API</li>
-              <li>iOS simulator builds of the mobile starter</li>
+              <li>Quality gates, tests, secret scans and audits of every code repository, in both feature profiles</li>
+              <li>Next.js browser tests, NestJS tests against PostgreSQL and both Docker images</li>
+              <li>Android and iOS builds of the mobile starter, and its Maestro flows on an Android emulator</li>
+              <li>CLI generation on Linux and macOS, and the full stack composed in three profiles</li>
             </ul>
           </div>
           <div class="status-col">
             <h3><span class="badge info"><span class="dot"></span>Accepted manually</span></h3>
             <ul>
-              <li>A full-stack project generated from the private repositories, with shared sign-in, sign-out, language and theme switching on web and iOS</li>
+              <li>A full-stack project generated with the CLI, with shared sign-in, sign-out, language and theme switching on web and iOS</li>
               <li>Terminal setup improvements with targeted regression tests</li>
             </ul>
           </div>
           <div class="status-col">
-            <h3><span class="badge warn"><span class="dot"></span>Open before release</span></h3>
+            <h3><span class="badge warn"><span class="dot"></span>Still open</span></h3>
             <ul>
-              <li>Android builds, release signing and Maestro flows</li>
-              <li>Hosted GitHub Actions runs (Actions is currently off)</li>
-              <li>Pending dependency security alerts and the next Next.js security release</li>
-              <li>Public repositories, stable release tags and npm publication</li>
+              <li>Store release signing with your own keys, iOS end-to-end flows and checks on physical devices</li>
+              <li>The announced Next.js security release (gate G-NX1)</li>
+              <li>Accepted dependency alerts in tooling and unused code paths, until upstream fixes exist</li>
+              <li>The v0.1.0 release tags and npm publication</li>
             </ul>
           </div>
         </div>

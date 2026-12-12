@@ -530,7 +530,7 @@ async listUsers(@Query() query: CursorPageQuery): Promise&lt;UserPageDto&gt; {
 <dt>Use it when</dt><dd>Every change: success and main failure paths; bug fixes start with a failing test.</dd>
 <dt>Configuration</dt><dd><code>vitest.config.ts</code>, <code>jest.config.js</code>, <code>playwright.config.ts</code>, <code>e2e/flows</code>.</dd>
 <dt>In Tamson</dt><dd>80% line and branch coverage thresholds. See <a href="testing.html">Testing and CI/CD</a>.</dd>
-<dt>Trade-offs</dt><dd>Service-backed tests need Docker; Maestro flows are written but not yet run.</dd>
+<dt>Trade-offs</dt><dd>Service-backed tests need Docker; Maestro flows run on an Android emulator in hosted CI; iOS flows are not automated yet.</dd>
 </dl></div></section>
 
 <section class="tech" aria-labelledby="g-renovate">

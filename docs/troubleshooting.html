@@ -48,9 +48,9 @@ npm run validate                    # the first failing gate names the problem</
 <tbody>
 <tr><td>Git identity missing</td><td><code>git config --global user.name "…"</code> and <code>user.email</code></td></tr>
 <tr><td>The destination is not empty</td><td>Choose a new folder name or empty the folder</td></tr>
-<tr><td>Cannot read the source / authentication failed</td><td>Check <code>git ls-remote https://github.com/ufuktamson/&lt;repository&gt;.git</code> works with your credentials; the repositories are private during the preview</td></tr>
-<tr><td>No release tag found</td><td>Pass <code>--ref main</code>; no stable tags exist yet</td></tr>
-<tr><td>Full stack cannot find a pinned commit</td><td>Set <code>TAMSON_STARTERS_SOURCE</code> to a folder with up-to-date clones of the three app starters (<code>git -C &lt;clone&gt; pull</code>)</td></tr>
+<tr><td>Cannot read the source / authentication failed</td><td>Check that <code>git ls-remote https://github.com/ufuktamson/&lt;repository&gt;.git</code> works. The repositories are public, so no credentials are needed; check your network or proxy, or the URL you passed to <code>--source</code></td></tr>
+<tr><td>No release tag found</td><td>The source has no stable <code>vX.Y.Z</code> tag, for example a fork. Pass <code>--ref main</code> or another tag, branch or commit</td></tr>
+<tr><td>Full stack cannot find a pinned commit</td><td>Without <code>TAMSON_STARTERS_SOURCE</code>, check your network access to GitHub. With it, update the clones in that folder (<code>git -C &lt;clone&gt; pull</code>)</td></tr>
 <tr><td><code>[init] Failed at step N</code></td><td>Read the cause printed under it. The folder was removed; fix the cause and run again. Use <code>--keep-on-failure</code> to inspect</td></tr>
 <tr><td>Generation is slow</td><td>Expected: dependencies are installed and all gates run in staging; mobile and full stack take several minutes</td></tr>
 </tbody></table></div>

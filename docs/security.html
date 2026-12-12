@@ -131,7 +131,7 @@
 <li>GitHub Actions are pinned to commit SHAs with read-only default permissions.</li>
 <li>Known advisories without a reachable fix are recorded with their residual risk in each repository's dependency or compatibility records.</li>
 </ul>
-<div class="callout status"><div><p><strong>Open items.</strong> Dependency security alerts reported by GitHub are pending investigation, and the web starter waits for an announced Next.js security release (gate G-NX1). Hosted CI has not run the audit jobs yet.</p></div></div>
+<div class="callout status"><div><p><strong>Open items.</strong> The web starter waits for an announced Next.js security release (gate G-NX1). The remaining dependency alerts have no compatible upstream fix and are accepted with a documented risk in each repository's <code>docs/dependencies.md</code>: they are in development tooling or in code the starters never load. Hosted CI runs the production dependency audit and signature checks on every push.</p></div></div>
 
 <h2 id="production">Production considerations</h2>
 <ul>
@@ -152,7 +152,7 @@
 </ul>
 
 <h2 id="reporting">Reporting a vulnerability</h2>
-<p>The starters and the CLI each have a <code>SECURITY.md</code>. Report suspected vulnerabilities privately to the repository owner, for example through GitHub's private vulnerability reporting once the repositories are public, and never in a public issue. Include the affected version or commit, the steps to reproduce and the expected impact.</p>
+<p>The starters and the CLI each have a <code>SECURITY.md</code>. Report suspected vulnerabilities privately to the repository owner through GitHub's private vulnerability reporting (<em>Report a vulnerability</em> on the repository's Security tab), never in a public issue. Include the affected version or commit, the steps to reproduce and the expected impact.</p>
     </main>
     <aside id="toc" aria-label="On this page"></aside>
   </div>

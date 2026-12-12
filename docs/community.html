@@ -41,7 +41,7 @@
 <tr><td><a href="https://github.com/ufuktamson/fullstack-starter">fullstack-starter</a></td><td>Full-stack composition</td></tr>
 <tr><td><a href="https://github.com/ufuktamson/engineering-standards">engineering-standards</a></td><td>Standards, decisions, roadmap and progress</td></tr>
 </tbody></table></div>
-<p>The repositories are private until the public release; links will work for everyone after that.</p>
+<p>All seven repositories are public under the MIT License.</p>
 
 <h2 id="contributing">Contributing</h2>
 <ol class="steps">
@@ -74,28 +74,30 @@
 <p>All repositories are released under the <a href="../LICENSE">MIT License</a>, © 2026 Niyazi Ufuk Tamson. Projects you generate are yours and carry the code owner you choose.</p>
 
 <h2 id="release-status">Release status</h2>
-<p class="meta"><span class="badge">As of 2026-12-11</span></p>
+<p class="meta"><span class="badge">As of 2026-12-12</span></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Area</th><th>Status</th></tr></thead>
 <tbody>
 <tr><td>Starters, CLI and full stack</td><td><span class="badge ok">Implemented</span> All three app starters, the CLI and the full-stack starter are implemented, and independent review findings are remediated</td></tr>
 <tr><td>Local verification</td><td><span class="badge ok">Passed</span> Quality gates, unit, integration and e2e suites, module matrices, Docker images, cross-app sign-in and generation of the four starters on macOS (the three app starters also on Linux)</td></tr>
-<tr><td>Manual acceptance</td><td><span class="badge ok">Passed</span> The maintainer generated a full-stack project from the private repositories and accepted shared sign-in, sign-out, language and theme switching on web and iOS</td></tr>
+<tr><td>Manual acceptance</td><td><span class="badge ok">Passed</span> The maintainer generated a full-stack project with the CLI and accepted shared sign-in, sign-out, language and theme switching on web and iOS</td></tr>
 <tr><td>Terminal experience</td><td><span class="badge ok">Done</span> Guided setup wording, installation progress and readiness summaries, with targeted regression tests</td></tr>
-<tr><td>Android</td><td><span class="badge warn">Open</span> Local Android builds, release signing verification, Maestro flows, deep links and device checks</td></tr>
-<tr><td>Hosted CI</td><td><span class="badge warn">Open</span> GitHub Actions is disabled; current commits have not run on hosted runners</td></tr>
-<tr><td>Dependencies</td><td><span class="badge warn">Open</span> Pending dependency security alerts; adoption of the announced Next.js security release (G-NX1)</td></tr>
-<tr><td>Public release</td><td><span class="badge">Pending</span> The six repositories are private and synchronized with GitHub; no release tags exist</td></tr>
-<tr><td>npm</td><td><span class="badge">Pending</span> <code>create-tamson-app</code> 0.1.0 is prepared and not published</td></tr>
-<tr><td>This website</td><td><span class="badge">Pending</span> Built and checked locally; not yet deployed to GitHub Pages</td></tr>
+<tr><td>Hosted CI</td><td><span class="badge ok">Passed</span> GitHub Actions runs on every push. On 2026-12-12 the push runs passed in all six code repositories: quality gates, tests and Docker builds in both feature profiles, CLI generation on Linux and macOS, and the full stack composed in three profiles</td></tr>
+<tr><td>Mobile native</td><td><span class="badge warn">Partly verified</span> Hosted CI builds Android (debug) and iOS (simulator) for both profiles and runs the Maestro flows, including a deep link and sign-in, on an Android emulator. The flows passed in the nightly run but are sometimes flaky on hosted runners. Not verified: store release signing with real keys (APK, AAB, iOS archive), iOS end-to-end flows and checks on physical devices</td></tr>
+<tr><td>Next.js security release</td><td><span class="badge warn">Open</span> An upstream Next.js 16.5 security release is announced for 2026-12-15. The web starter uses 16.5.1, the latest release today, and will adopt the patch after full verification (gate G-NX1)</td></tr>
+<tr><td>Dependency alerts</td><td><span class="badge warn">Accepted</span> Moderate and low alerts with no compatible upstream fix are documented with their risk. Mobile: <code>css-what</code> in a CSS parser the starter never loads, and <code>minimatch</code> and <code>glob</code> in Node tooling. API: <code>minimatch</code> under <code>@swc/cli</code>, a development tool. Standards: <code>katex</code> in Markdown linting. The API's production audit is clean</td></tr>
+<tr><td>Repositories</td><td><span class="badge ok">Public</span> All seven repositories are public under the MIT License</td></tr>
+<tr><td>Release tags</td><td><span class="badge">Pending</span> The v0.1.0 tags are planned and not yet created</td></tr>
+<tr><td>npm</td><td><span class="badge">Pending</span> <code>create-tamson-app</code> 0.1.0 is packed and validated and not published yet</td></tr>
+<tr><td>This website</td><td><span class="badge ok">Live</span> Served by GitHub Pages from the <code>main</code> branch of <code>tamson-starter-kits</code></td></tr>
 </tbody></table></div>
 
 <h2 id="roadmap">Roadmap</h2>
 <ol>
-<li>Close the release gates above.</li>
-<li>Publish the repositories with stable release tags, contribution guides and issue templates.</li>
-<li>Publish <code>create-tamson-app</code> to npm with provenance.</li>
-<li>Publish this documentation site on GitHub Pages and announce the open-source launch.</li>
+<li>Create the v0.1.0 release tags and publish <code>create-tamson-app</code> 0.1.0 to npm.</li>
+<li>Adopt the Next.js security release in a patch release.</li>
+<li>Add contribution guides, issue templates and GitHub Releases, and publish later npm versions with provenance.</li>
+<li>Close the remaining native release checks: store signing, iOS end-to-end flows and physical devices.</li>
 </ol>
 <p>The authoritative plan and status live in <code>ROADMAP.md</code> and <code>PROGRESS.md</code> in <a href="https://github.com/ufuktamson/engineering-standards">engineering-standards</a>.</p>
     </main>

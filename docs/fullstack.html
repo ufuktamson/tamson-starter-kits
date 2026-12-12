@@ -28,7 +28,7 @@
     <main id="content" class="doc">
 <h1>Full-Stack Starter</h1>
 <p class="lead">A NestJS API, a Next.js web app and a React Native mobile app in one repository. They share one sign-in contract, and their ports, secrets and API addresses are set up for you.</p>
-<div class="meta"><span class="badge">fullstack-starter</span><span class="badge ok">Web and iOS accepted manually</span><span class="badge warn">Android and hosted CI pending</span></div>
+<div class="meta"><span class="badge">fullstack-starter</span><span class="badge ok">Web and iOS accepted manually</span><span class="badge ok">Composed in hosted CI</span><span class="badge warn">Composed Android build pending</span></div>
 
 <h2 id="how">How the three apps work together</h2>
 <figure class="diagram">
@@ -151,8 +151,7 @@ npm run android      # or the Android emulator</code></pre>
 <h2 id="limits">Limitations</h2>
 <ul>
 <li>Not verified: Android emulator builds of the composed mobile app, and mobile sign-in through the app UI in an automated run. Web and iOS were accepted manually by the maintainer.</li>
-<li>Generation with the default GitHub URLs is unverified; the preview reads pins from local clones with <code>TAMSON_STARTERS_SOURCE</code>.</li>
-<li>Root workflows exist but have not run on GitHub-hosted runners.</li>
+<li>Pinned commits are fetched from the public GitHub repositories. A dry run with those default URLs and no credentials passed on 2026-12-12; hosted CI composes the stack from the same pins.</li>
 <li>Starting over locally: <code>npm run services:stop</code>, delete an app's env file and run <code>npm run setup</code>. New secrets mean the database keeps its old password, so also run <code>docker compose down --volumes</code> in <code>apps/api</code>, which deletes local data.</li>
 </ul>
     </main>

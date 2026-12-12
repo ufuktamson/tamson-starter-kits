@@ -87,7 +87,7 @@
     var slot = document.getElementById('site-header');
     if (!slot) return;
     var links = [
-      ['docs/index.html', 'Docs', 'index.html'],
+      ['docs/index.html', 'Documentation', 'index.html'],
       ['docs/getting-started.html', 'Get started', 'getting-started.html'],
       ['index.html#starters', 'Starters', null],
       ['docs/cli.html', 'CLI', 'cli.html'],
@@ -219,7 +219,7 @@
       var bc = document.createElement('nav');
       bc.className = 'breadcrumb';
       bc.setAttribute('aria-label', 'Breadcrumb');
-      bc.innerHTML = '<a href="' + docUrl('index.html') + '">Docs</a><span aria-hidden="true">/</span><span>' + esc(page.group) + '</span>';
+      bc.innerHTML = '<a href="' + docUrl('index.html') + '">Documentation</a><span aria-hidden="true">/</span><span>' + esc(page.group) + '</span>';
       main.insertBefore(bc, main.firstChild);
     }
     var prev = PAGES[i - 1], next = PAGES[i + 1];
