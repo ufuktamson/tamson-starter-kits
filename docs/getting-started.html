@@ -30,7 +30,7 @@
 <p class="lead">This guide takes you from a fresh computer to a running project. If you have built apps before, skip to <a href="#create">Create your first project</a>.</p>
 
 <div class="callout status"><div>
-<p><strong>Before the npm release.</strong> The repositories are public, so today you run the CLI from a clone of its repository, with no account or token. <code>create-tamson-app</code> is not on npm yet; the npm commands on this page are marked <em>after the npm release</em>.</p>
+<p><strong>Released.</strong> <a href="https://www.npmjs.com/package/create-tamson-app"><code>create-tamson-app</code></a> 0.1.0 is on npm, so you need no account or token. Running the CLI from a clone of its repository also works.</p>
 </div></div>
 
 <h2 id="choose">1. Choose what to build</h2>
@@ -90,22 +90,23 @@ adb version</code></pre>
 
 <h2 id="create">4. Create your first project</h2>
 
-<h3 id="from-source">Today: run from source</h3>
+<h3 id="after-release">With npm</h3>
+<pre><code class="language-sh">npm create tamson-app                                  # asks for the starter and folder
+npm create tamson-app -- my-app --starter nextjs       # skips the first two questions
+npm create tamson-app -- my-stack --starter fullstack  # the full stack</code></pre>
+<p>Without <code>--ref</code>, the CLI uses the latest stable release tag (<code>vMAJOR.MINOR.PATCH</code>) of the starter, <code>v0.1.0</code> today. Add <code>--ref main</code> to try the newest unreleased commits instead. The package page is <a href="https://www.npmjs.com/package/create-tamson-app">create-tamson-app on npm</a>.</p>
+
+<h3 id="from-source">From source</h3>
 <p>The repositories are public, so no account is needed. Clone the CLI, build it and run it:</p>
 <pre><code class="language-sh">git clone https://github.com/ufuktamson/create-tamson-app.git
 cd create-tamson-app
 nvm install &amp;&amp; nvm use
 npm ci &amp;&amp; npm run build
 node dist/cli.js               # interactive: choose a starter and a folder</code></pre>
-<p>Without <code>--ref</code>, the CLI uses the latest stable release tag (<code>vMAJOR.MINOR.PATCH</code>) of the starter. Add <code>--ref main</code> to try the newest unreleased commits instead.</p>
 <p>The <strong>full stack</strong> works the same way. Its initializer fetches the pinned app commits from the public starter repositories:</p>
 <pre><code class="language-sh">node dist/cli.js my-stack --starter fullstack</code></pre>
 <p>To work from local clones or your own forks instead, put the checkouts side by side and point <code>TAMSON_STARTERS_SOURCE</code> at their folder. The clones must contain the commits pinned in <code>fullstack-starter/stack.json</code>.</p>
 
-<h3 id="after-release">After the npm release</h3>
-<pre><code class="language-sh">npm create tamson-app                                  # asks for the starter and folder
-npm create tamson-app -- my-app --starter nextjs       # skips the first two questions</code></pre>
-<p>As from source, the CLI uses the latest stable release tag of the starter unless you pass <code>--ref</code>.</p>
 
 <h3 id="questions">What the CLI asks</h3>
 <ol class="steps">

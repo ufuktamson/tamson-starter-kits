@@ -35,7 +35,7 @@
         <div>
           <div class="eyebrow">
             <span class="badge accent"><span class="dot"></span>Free and MIT licensed</span>
-            <a class="badge warn" href="docs/community.html#release-status">Open source · npm release pending</a>
+            <a class="badge ok" href="https://www.npmjs.com/package/create-tamson-app">Open source · v0.1.0 on npm</a>
           </div>
           <h1 id="hero-title">Stop rebuilding foundations. <span class="accent">Start building products.</span></h1>
           <p class="tagline">Built for developers. Engineered for AI agents.</p>
@@ -48,11 +48,11 @@
             </div>
             <div role="tabpanel" id="panel-npm" aria-labelledby="tab-npm">
               <div class="cmd-line"><span class="prompt" aria-hidden="true">$</span><code id="cmd-npm">npm create tamson-app</code><span data-copy-target="cmd-npm" aria-label="Copy the npm command"></span></div>
-              <p class="cmd-note"><span class="badge warn">Publication pending</span><span>Works once <code>create-tamson-app</code> 0.1.0 is on npm. Until then, <a href="docs/getting-started.html#from-source">run it from source</a>.</span></p>
+              <p class="cmd-note"><span class="badge ok">Published</span><span><a href="https://www.npmjs.com/package/create-tamson-app"><code>create-tamson-app</code> 0.1.0</a> on npm, with provenance. Needs Node.js 26.15 or later 26.x. <a href="docs/getting-started.html#after-release">Full steps</a>.</span></p>
             </div>
             <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" hidden>
               <div class="cmd-line"><span class="prompt" aria-hidden="true">$</span><code id="cmd-preview">npm ci &amp;&amp; npm run build &amp;&amp; node dist/cli.js</code><span data-copy-target="cmd-preview" aria-label="Copy the preview command"></span></div>
-              <p class="cmd-note"><span class="badge info">No account needed</span><span>Run inside a clone of the public <code>create-tamson-app</code> repository. <a href="docs/getting-started.html#from-source">Full steps</a>.</span></p>
+              <p class="cmd-note"><span class="badge info">No account needed</span><span>Or run it inside a clone of the public <code>create-tamson-app</code> repository. <a href="docs/getting-started.html#from-source">Full steps</a>.</span></p>
             </div>
           </div>
 
@@ -381,7 +381,7 @@ npm run test:coverage and npm run test:e2e pass too.</code></pre>
         <div class="section-head reveal">
           <span class="kicker">Release status</span>
           <h2 id="status-title">Honest about where things stand.</h2>
-          <p>All seven repositories are public, GitHub Actions runs on every push and this site is live on GitHub Pages. The first release, v0.1.0, is being prepared; the npm package is not published yet.</p>
+          <p>v0.1.0 is released: every repository carries a <code>v0.1.0</code> tag, and <a href="https://www.npmjs.com/package/create-tamson-app"><code>create-tamson-app</code></a> is on npm with provenance. All seven repositories are public, GitHub Actions runs on every push and this site is live on GitHub Pages.</p>
         </div>
         <div class="status-board reveal">
           <div class="status-col">
@@ -391,6 +391,7 @@ npm run test:coverage and npm run test:e2e pass too.</code></pre>
               <li>Next.js browser tests, NestJS tests against PostgreSQL and both Docker images</li>
               <li>Android and iOS builds of the mobile starter, and its Maestro flows on an Android emulator</li>
               <li>CLI generation on Linux and macOS, and the full stack composed in three profiles</li>
+              <li>The v0.1.0 release commits, and the npm package's provenance from its release workflow</li>
             </ul>
           </div>
           <div class="status-col">
@@ -404,9 +405,8 @@ npm run test:coverage and npm run test:e2e pass too.</code></pre>
             <h3><span class="badge warn"><span class="dot"></span>Still open</span></h3>
             <ul>
               <li>Store release signing with your own keys, iOS end-to-end flows and checks on physical devices</li>
-              <li>The announced Next.js security release (gate G-NX1)</li>
+              <li>The announced Next.js security release (gate G-NX1), checked on 2026-12-15</li>
               <li>Accepted dependency alerts in tooling and unused code paths, until upstream fixes exist</li>
-              <li>The v0.1.0 release tags and npm publication</li>
             </ul>
           </div>
         </div>

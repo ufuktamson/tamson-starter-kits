@@ -28,18 +28,19 @@
     <main id="content" class="doc">
 <h1>CLI Guide</h1>
 <p class="lead"><code>create-tamson-app</code> creates a project from a starter and hands every project-specific decision to that starter's own initializer. The CLI itself has no runtime dependencies and makes no project changes of its own.</p>
-<div class="meta"><span class="badge">v0.1.0</span><span class="badge warn">npm publication pending</span><span class="badge">macOS · Linux</span></div>
+<div class="meta"><span class="badge">v0.1.0</span><span class="badge ok">On npm</span><span class="badge">macOS · Linux</span></div>
 
 <h2 id="install">Installation and usage</h2>
-<h3 id="install-preview">From source (today)</h3>
+<h3 id="install-npm">With npm</h3>
+<pre><code class="language-sh">npm create tamson-app
+npm create tamson-app -- my-app --starter nextjs</code></pre>
+<p>The package is <a href="https://www.npmjs.com/package/create-tamson-app">create-tamson-app on npm</a>. Each version is built and staged by the repository's release workflow with a provenance statement, and published after the maintainer's two-factor approval; <code>npm audit signatures</code> verifies it.</p>
+<h3 id="install-preview">From source</h3>
 <pre><code class="language-sh">git clone https://github.com/ufuktamson/create-tamson-app.git
 cd create-tamson-app
 nvm install &amp;&amp; nvm use          # Node.js 26.15+ from .nvmrc
 npm ci &amp;&amp; npm run build
 node dist/cli.js                 # interactive</code></pre>
-<h3 id="install-npm">After the npm release</h3>
-<pre><code class="language-sh">npm create tamson-app
-npm create tamson-app -- my-app --starter nextjs</code></pre>
 <p>Requirements: macOS or Linux, Node.js 26.15 or later 26.x, npm 11, Git and <code>tar</code> on your <code>PATH</code>, and a Git author identity. The generated project's own prerequisites apply too, because initialization runs that project's <code>npm run validate</code>.</p>
 
 <h2 id="how-it-works">How it works</h2>
@@ -197,7 +198,7 @@ create-tamson-app acme-dry -s nestjs --ref main -c acme-api.json --dry-run</code
 <ul>
 <li><strong>Default source:</strong> <code>https://github.com/ufuktamson/&lt;repository&gt;.git</code>. The repositories are public, so no credentials are needed.</li>
 <li><strong><code>--source</code></strong> accepts a local clone (only committed files are used) or any Git URL. Credentials in a URL are removed before it is printed or recorded in a commit, but prefer a credential helper or SSH over embedding them.</li>
-<li><strong>Default ref:</strong> the latest stable <code>vX.Y.Z</code> tag; <code>v0.1.0</code> is the first. If a starter has no stable tag, the CLI stops and suggests <code>--ref main</code>. Tag selection is covered by tests with fixture repositories.</li>
+<li><strong>Default ref:</strong> the latest stable <code>vX.Y.Z</code> tag; <code>v0.1.0</code> is the first. If a starter has no stable tag, for example a fork, the CLI stops and suggests <code>--ref main</code>. Tag selection is covered by tests with fixture repositories and was verified against the real <code>v0.1.0</code> tags.</li>
 <li>A branch or commit prints a warning, and the first commit of your project records the exact starter commit.</li>
 <li><strong><code>TAMSON_STARTERS_SOURCE</code></strong> (full stack only) names a folder of local clones from which the pinned app commits are read instead of GitHub.</li>
 </ul>
@@ -229,7 +230,7 @@ create-tamson-app acme-dry -s nestjs --ref main -c acme-api.json --dry-run</code
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li>Windows is not supported.</li>
-<li>Release-tag selection is verified with fixture repositories, not yet against real tags. Dry runs from the default GitHub sources, without credentials, passed for all four starters with <code>--ref main</code> on 2026-12-12.</li>
+<li>Dry runs of the released CLI from the default GitHub sources and release tags, without credentials, passed for all four starters on 2026-12-12.</li>
 </ul>
     </main>
     <aside id="toc" aria-label="On this page"></aside>

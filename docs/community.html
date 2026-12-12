@@ -82,21 +82,20 @@
 <tr><td>Local verification</td><td><span class="badge ok">Passed</span> Quality gates, unit, integration and e2e suites, module matrices, Docker images, cross-app sign-in and generation of the four starters on macOS (the three app starters also on Linux)</td></tr>
 <tr><td>Manual acceptance</td><td><span class="badge ok">Passed</span> The maintainer generated a full-stack project with the CLI and accepted shared sign-in, sign-out, language and theme switching on web and iOS</td></tr>
 <tr><td>Terminal experience</td><td><span class="badge ok">Done</span> Guided setup wording, installation progress and readiness summaries, with targeted regression tests</td></tr>
-<tr><td>Hosted CI</td><td><span class="badge ok">Passed</span> GitHub Actions runs on every push. On 2026-12-12 the push runs passed in all six code repositories: quality gates, tests and Docker builds in both feature profiles, CLI generation on Linux and macOS, and the full stack composed in three profiles</td></tr>
-<tr><td>Mobile native</td><td><span class="badge warn">Partly verified</span> Hosted CI builds Android (debug) and iOS (simulator) for both profiles and runs the Maestro flows, including a deep link and sign-in, on an Android emulator. The flows passed in the nightly run but are sometimes flaky on hosted runners. Not verified: store release signing with real keys (APK, AAB, iOS archive), iOS end-to-end flows and checks on physical devices</td></tr>
-<tr><td>Next.js security release</td><td><span class="badge warn">Open</span> An upstream Next.js 16.5 security release is announced for 2026-12-15. The web starter uses 16.5.1, the latest release today, and will adopt the patch after full verification (gate G-NX1)</td></tr>
+<tr><td>Hosted CI</td><td><span class="badge ok">Passed</span> GitHub Actions runs on every push. Every job passed on the v0.1.0 release commits on 2026-12-12: quality gates, tests and Docker builds in both feature profiles, Android and iOS builds, the Maestro flows, CLI generation on Linux and macOS, and the full stack composed in three profiles</td></tr>
+<tr><td>Mobile native</td><td><span class="badge warn">Partly verified</span> Hosted CI builds Android (debug) and iOS (simulator) for both profiles and runs the Maestro flows, including a deep link and sign-in, on an Android emulator. The flows passed on the v0.1.0 release commit. Not verified: store release signing with real keys (APK, AAB, iOS archive), iOS end-to-end flows and checks on physical devices</td></tr>
+<tr><td>Next.js security release</td><td><span class="badge warn">Open</span> An upstream Next.js 16.5 security release is announced for 2026-12-15. The web starter uses 16.5.1, the latest release today. The release is checked on 2026-12-15, and the patch is adopted after full verification (gate G-NX1)</td></tr>
 <tr><td>Dependency alerts</td><td><span class="badge warn">Accepted</span> Moderate and low alerts with no compatible upstream fix are documented with their risk. Mobile: <code>css-what</code> in a CSS parser the starter never loads, and <code>minimatch</code> and <code>glob</code> in Node tooling. API: <code>minimatch</code> under <code>@swc/cli</code>, a development tool. Standards: <code>katex</code> in Markdown linting. The API's production audit is clean</td></tr>
 <tr><td>Repositories</td><td><span class="badge ok">Public</span> All seven repositories are public under the MIT License</td></tr>
-<tr><td>Release tags</td><td><span class="badge">Pending</span> The v0.1.0 tags are planned and not yet created</td></tr>
-<tr><td>npm</td><td><span class="badge">Pending</span> <code>create-tamson-app</code> 0.1.0 is packed and validated and not published yet</td></tr>
+<tr><td>Release tags</td><td><span class="badge ok">Released</span> Every repository carries an annotated <code>v0.1.0</code> tag on its verified release commit (2026-12-12)</td></tr>
+<tr><td>npm</td><td><span class="badge ok">Published</span> <a href="https://www.npmjs.com/package/create-tamson-app"><code>create-tamson-app</code> 0.1.0</a>, staged by the release workflow with provenance and published after the maintainer's two-factor approval (2026-12-12)</td></tr>
 <tr><td>This website</td><td><span class="badge ok">Live</span> Served by GitHub Pages from the <code>main</code> branch of <code>tamson-starter-kits</code></td></tr>
 </tbody></table></div>
 
 <h2 id="roadmap">Roadmap</h2>
 <ol>
-<li>Create the v0.1.0 release tags and publish <code>create-tamson-app</code> 0.1.0 to npm.</li>
 <li>Adopt the Next.js security release in a patch release.</li>
-<li>Add contribution guides, issue templates and GitHub Releases, and publish later npm versions with provenance.</li>
+<li>Add contribution guides, issue templates and GitHub Releases, and publish later npm versions through trusted publishing (OIDC) with provenance.</li>
 <li>Close the remaining native release checks: store signing, iOS end-to-end flows and physical devices.</li>
 </ol>
 <p>The authoritative plan and status live in <code>ROADMAP.md</code> and <code>PROGRESS.md</code> in <a href="https://github.com/ufuktamson/engineering-standards">engineering-standards</a>.</p>

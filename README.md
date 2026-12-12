@@ -10,8 +10,9 @@ you and your coding agent can read, extend and verify.
 This repository holds the official website and documentation:
 <https://ufuktamson.github.io/tamson-starter-kits/>
 
-> **Status: v0.1.0 release in preparation.** All seven repositories are public, the site is live
-> and hosted CI passes. The npm package is not published yet. See [Release status](#release-status).
+> **Status: v0.1.0 released (2026-12-12).**
+> [`create-tamson-app`](https://www.npmjs.com/package/create-tamson-app) is on npm with provenance,
+> and every repository carries a `v0.1.0` tag. See [Release status](#release-status).
 
 ## Why Tamson?
 
@@ -26,10 +27,19 @@ A coding agent can write an app. It should not have to invent the app's foundati
 
 ## Quick start
 
-### From source (today)
+You need Node.js 26.15 or later 26.x, npm 11, Git and `tar`. No account or token is needed:
 
-You need Node.js 26.15 or later 26.x, npm 11, Git and `tar`. The repositories are public, so no
-account or token is needed:
+```sh
+npm create tamson-app
+```
+
+The package is [`create-tamson-app` on npm](https://www.npmjs.com/package/create-tamson-app). The
+[Getting Started guide](https://ufuktamson.github.io/tamson-starter-kits/docs/getting-started.html)
+walks through every step.
+
+### From source
+
+The repositories are public, so you can also run the CLI from a clone:
 
 ```sh
 git clone https://github.com/ufuktamson/create-tamson-app.git
@@ -38,18 +48,8 @@ npm ci && npm run build
 node dist/cli.js
 ```
 
-Without `--ref`, the CLI uses each starter's latest stable release tag; `--ref main` selects
-unreleased commits. The
-[Getting Started guide](https://ufuktamson.github.io/tamson-starter-kits/docs/getting-started.html)
-walks through every step.
-
-### After the npm release
-
-```sh
-npm create tamson-app
-```
-
-This command works once `create-tamson-app` 0.1.0 is published to npm. It is not published yet.
+Without `--ref`, the CLI uses each starter's latest stable release tag (`v0.1.0` today);
+`--ref main` selects unreleased commits.
 
 ## Choose a starter
 
@@ -132,12 +132,12 @@ has a provider-neutral workflow and reusable prompts for features, fixes, refact
 | State                 | What it covers                                                                                                                                                                                                                            |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Verified in hosted CI | Quality gates, tests, secret scans and audits of every code repository in both profiles; Docker images; Android and iOS builds; Maestro flows on an Android emulator; CLI generation on Linux and macOS; the full stack in three profiles |
+| Released              | `v0.1.0` tags in all seven repositories; `create-tamson-app` 0.1.0 on npm with provenance (2026-12-12)                                                                                                                                    |
 | Accepted manually     | A full-stack project generated with the CLI, with shared sign-in, sign-out, language and theme switching on web and iOS. Terminal UX follow-up done                                                                                       |
-| Open                  | Store release signing with real keys, iOS end-to-end flows and physical devices; the Next.js security release (G-NX1); accepted dependency alerts; the v0.1.0 tags and npm publication                                                    |
+| Open                  | Store release signing with real keys, iOS end-to-end flows and physical devices; the Next.js security release (G-NX1), checked on 2026-12-15; accepted dependency alerts                                                                  |
 
-All seven repositories are public and GitHub Actions runs on every push. The push runs on
-2026-12-12 passed in all six code repositories. The mobile Maestro flows passed in the nightly run
-but are sometimes flaky on hosted runners. The detailed tracker is
+All seven repositories are public and GitHub Actions runs on every push. Every job passed on the
+v0.1.0 release commits on 2026-12-12, including the mobile Maestro flows. The detailed tracker is
 [`engineering-standards/PROGRESS.md`](https://github.com/ufuktamson/engineering-standards/blob/main/PROGRESS.md).
 
 ## Preview this site locally
