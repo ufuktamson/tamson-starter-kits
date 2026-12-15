@@ -136,7 +136,7 @@ has a provider-neutral workflow and reusable prompts for features, fixes, refact
 | Verified in hosted CI | Quality gates, tests, secret scans and audits of every code repository in both profiles; Docker images; Android and iOS builds; Maestro flows on an Android emulator; CLI generation on Linux and macOS; the full stack in three profiles |
 | First release         | `v0.1.0` tags in all seven repositories; `create-tamson-app` 0.1.0 on npm with provenance (2026-12-12)                                                                                                                                    |
 | Accepted manually     | A full-stack project generated with the CLI, with shared sign-in, sign-out, language and theme switching on web and iOS. Terminal UX follow-up done                                                                                       |
-| Open                  | Store release signing with real keys, iOS end-to-end flows and physical devices; the Next.js security release (G-NX1), checked on 2026-12-15; accepted dependency alerts                                                                  |
+| Open                  | Store release signing with real keys, iOS end-to-end flows and physical devices; accepted dependency alerts                                                                  |
 
 All seven repositories are public and GitHub Actions runs on every push. Every job passed on the
 v0.1.0 release commits on 2026-12-12, including the mobile Maestro flows. The detailed tracker is
