@@ -60,8 +60,8 @@ npm run validate                    # the first failing gate names the problem</
 lsof -nP -iTCP:4000 -sTCP:LISTEN     # the API's default port</code></pre>
 <ul>
 <li><strong>Next.js standalone:</strong> <code>npm run dev</code> selects a free port if 3000 is busy. Use the URL it prints.</li>
-<li><strong>Full stack:</strong> setup and <code>npm run dev</code> pick the next free port and say which.</li>
-<li><strong>The API moved to another port:</strong> run <code>npm run setup</code> again in the full stack; it updates both clients. In standalone projects, update <code>AUTH_API_URL</code> (web) and <code>EXPO_PUBLIC_API_URL</code> (mobile), then restart Next.js and Metro.</li>
+<li><strong>Full stack:</strong> initial setup picks free API and database ports. The web app can switch ports on startup. Free an occupied configured API or database port before retrying.</li>
+<li><strong>The API moved to another port:</strong> run <code>npm run setup</code> again in the full stack. Only unmodified, tracked client URLs follow the new port. For standalone projects or manually managed URLs, update <code>AUTH_API_URL</code> (web) and <code>EXPO_PUBLIC_API_URL</code> (mobile), then restart Next.js and Metro.</li>
 </ul>
 
 <h2 id="docker">Docker</h2>
@@ -109,7 +109,7 @@ echo "$ANDROID_HOME"                 # must be set
 <li><strong>Registration rejects a password:</strong> 12–128 characters, not a common password.</li>
 <li><strong><code>429 RATE_LIMITED</code>:</strong> wait for <code>Retry-After</code>; sign-in allows 10 attempts per minute per client.</li>
 <li><strong>Signed out after changing <code>SESSION_SECRET</code> or <code>JWT_ACCESS_SECRET</code>:</strong> expected; sign in again.</li>
-<li><strong>The API refuses to start because <code>JWT_ACCESS_SECRET</code> is missing:</strong> run <code>npm run setup</code>, which generates it.</li>
+<li><strong>The API refuses to start because <code>JWT_ACCESS_SECRET</code> is missing:</strong> in the API folder, run <code>npm run setup</code> if <code>.env</code> is missing. For an existing file, restore the secret or generate a new one as described in <code>.env.example</code>.</li>
 </ul>
 
 <h2 id="modules">Module dependencies</h2>
@@ -128,10 +128,11 @@ echo "$ANDROID_HOME"                 # must be set
 </ul>
 
 <h2 id="reset">Start over locally</h2>
+<p>Back up existing settings first. The last command deletes database volumes. Skip it to keep your data and restore the original database credentials. Resetting web or mobile settings alone never requires deleting database volumes.</p>
 <pre><code class="language-sh">npm run services:stop            # full stack (or: docker compose stop in the API)
-rm apps/api/.env                 # or the env file of the app you are resetting
+rm apps/api/.env                 # only for an intentional API reset
 npm run setup                    # generates new secrets
-cd apps/api &amp;&amp; docker compose down --volumes   # deletes local data; needed after new secrets</code></pre>
+cd apps/api &amp;&amp; docker compose down --volumes   # optional, deletes local data</code></pre>
 
 <h2 id="report">Still stuck?</h2>
 <p>Search these docs with <kbd>/</kbd>, check the <a href="faq.html">FAQ</a>, or open an issue as described in <a href="community.html#bugs">Community</a>, with the command, the full output (without secrets) and your OS and Node.js version.</p>

@@ -152,7 +152,7 @@ npm run ios                       # in a second terminal (or: npm run android)</
   </div>
 </div>
 <p>With sign-in selected, standalone web and mobile default to <strong>Local demo</strong>. Use <code>demo@example.com</code> / <code>demo-password</code>. The app starts its own in-memory API on a free loopback port. Accounts reset on exit. To use another backend, choose it during setup or pass <code>--set localApiUrl=http://127.0.0.1:4000</code> with your configuration. Start that API first. In the full stack, register on the web and sign in on mobile with the same account.</p>
-<p>A project created by the CLI already has its local environment file with generated development secrets. If you cloned a starter by hand, run <code>npm run setup</code> first.</p>
+<p>The CLI creates local settings for each app. API and web secrets stay on the server. Mobile settings are public. For a manual clone, follow the setup steps in the starter README.</p>
 
 <h2 id="output">6. Understand the terminal output</h2>
 <ul>
@@ -174,8 +174,8 @@ npm run ios                       # in a second terminal (or: npm run android)</
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th><th>Where</th></tr></thead>
 <tbody>
-<tr><td><code>npm run setup</code></td><td>Creates the local env file with generated secrets and free ports; never overwrites one</td><td>Every starter, full stack</td></tr>
-<tr><td><code>npm run validate</code></td><td>Format check, lint, type check, unused-code check and tests: the gate before every commit</td><td>Every repository</td></tr>
+<tr><td><code>npm run setup</code></td><td>Creates missing local settings. Full-stack setup also updates tracked client URLs that still match their generated values.</td><td>Every starter, full stack</td></tr>
+<tr><td><code>npm run validate</code></td><td>Runs the checks defined by the project</td><td>Starters, CLI and engineering standards</td></tr>
 <tr><td><code>npm run dev</code></td><td>Start development and required local services</td><td>Next.js, NestJS, full stack</td></tr>
 <tr><td><code>npm run start:dev</code></td><td>API server only, for an already prepared database</td><td>NestJS</td></tr>
 <tr><td><code>npm run ios</code> / <code>android</code></td><td>Build the development app, install it on a simulator or emulator and start Metro</td><td>React Native, full stack</td></tr>

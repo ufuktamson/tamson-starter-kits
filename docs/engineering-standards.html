@@ -73,7 +73,7 @@
 <li>Each owner validates its variables at startup and reports every problem at once.</li>
 <li>Production refuses development conveniences such as generated secrets or pretty logs.</li>
 <li>Client-bundled values (<code>EXPO_PUBLIC_*</code>, <code>NEXT_PUBLIC_*</code>) are public by definition.</li>
-<li><code>npm run setup</code> creates local env files and never overwrites them.</li>
+<li><code>npm run setup</code> creates missing local env files and preserves user settings. Full-stack setup can update unmodified generated API URLs.</li>
 </ul>
 
 <h2 id="errors">Error handling and logging</h2>
