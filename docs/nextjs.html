@@ -45,7 +45,7 @@
 npm ci
 npm run setup          # creates .env.local with a generated local secret
 npm run dev            # http://localhost:3000 (checks the port first)</code></pre>
-<p>When 3000 is busy, the default development command selects a free port and matching local origin. Use the URL it prints. Production mode:</p>
+<p>When 3000 is busy, the default development command selects a free port and matching local origin. Use the URL it prints. An explicit <code>npm run dev -- --port 3100</code> takes precedence over <code>PORT</code>. A custom <code>SITE_URL</code> stays authoritative. Production mode:</p>
 <pre><code class="language-sh">npm run build &amp;&amp; npm start      # standalone server on port 3000
 docker compose up --build        # Compose reads .env in the project directory</code></pre>
 
@@ -186,7 +186,7 @@ export async function submitFeedback(input: unknown): Promise&lt;FeedbackResult&
 <li>Every page renders per request because of the CSP nonce.</li>
 <li>Auth is supported on one Node.js process.</li>
 <li>React logs a warning about the <code>next-themes</code> inline script on client render; the nonce-bearing theme bootstrap is kept deliberately.</li>
-<li>Release gate G-NX1 stays open until the announced December 15 Next.js security release is adopted and the full verification repeated.</li>
+<li>Next.js 16.5.2 passed local browser and Docker checks. G-NX1 awaits confirmation of the December patch ranges.</li>
 </ul>
     </main>
     <aside id="toc" aria-label="On this page"></aside>

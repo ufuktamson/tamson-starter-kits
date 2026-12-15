@@ -199,7 +199,7 @@ create-tamson-app acme-dry -s nestjs -c acme-api.json --dry-run</code></pre>
 <ul>
 <li><strong>Default source:</strong> <code>https://github.com/ufuktamson/&lt;repository&gt;.git</code>. The repositories are public, so no credentials are needed.</li>
 <li><strong><code>--source</code></strong> accepts a local clone (only committed files are used) or any Git URL. Credentials in a URL are removed before it is printed or recorded in a commit, but prefer a credential helper or SSH over embedding them.</li>
-<li><strong>Default ref:</strong> the latest stable <code>vX.Y.Z</code> tag; <code>v0.1.0</code> is the first. If a starter has no stable tag, for example a fork, the CLI stops and suggests <code>--ref main</code>. Tag selection is covered by tests with fixture repositories and was verified against the real <code>v0.2.0</code> tags.</li>
+<li><strong>Default ref:</strong> the latest stable <code>vX.Y.Z</code> tag; <code>v0.1.0</code> is the first. If a starter has no stable tag, for example a fork, the CLI stops and suggests <code>--ref main</code>. Fixture tests cover tag selection. The public v0.2.0 check is pending.</li>
 <li>A branch or commit prints a warning, and the first commit of your project records the exact starter commit.</li>
 <li><strong><code>TAMSON_STARTERS_SOURCE</code></strong> (full stack only) names a folder of local clones from which the pinned app commits are read instead of GitHub.</li>
 </ul>

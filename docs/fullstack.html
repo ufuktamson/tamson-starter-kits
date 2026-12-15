@@ -80,6 +80,7 @@
 <p>The apps are <strong>not</strong> npm workspaces. Each keeps its own lockfile, Node.js engine check, native toolchain (CocoaPods, Gradle) and the gates its starter verified. The root coordinates them with Node.js built-ins only. You can move an app into its own repository later without untangling shared packages.</p>
 
 <h2 id="quick-start">Quick start</h2>
+<p>With administrator permissions selected, run <code>(cd apps/api &amp;&amp; node scripts/demo-admin.mjs)</code> in another terminal while the API runs. It signs in as a temporary administrator, tests the protected user list and removes the account.</p>
 <pre><code class="language-sh">nvm install &amp;&amp; nvm use
 npm run dev          # PostgreSQL in Docker, migrations, then the API and the web app
 npm run ios          # in a second terminal: the iOS simulator
@@ -94,7 +95,7 @@ npm run android      # or the Android emulator</code></pre>
 <tr><td><code>apps/web/.env.local</code></td><td><code>SESSION_SECRET</code>, <code>AUTH_API_URL=http://127.0.0.1:&lt;api port&gt;</code></td></tr>
 <tr><td><code>apps/mobile/.env</code></td><td><code>EXPO_PUBLIC_API_URL=http://localhost:&lt;api port&gt;</code></td></tr>
 </tbody></table></div>
-<p>Setup never overwrites an env file. It only moves a generated local API address when the API's port changed. <code>npm run dev</code> starts the web app on 3000 or the next free port and tells you which.</p>
+<p>Setup never overwrites an env file. It updates a client address only while it matches the recorded generated value, including port 4010. Legacy files and edited addresses stay under your control. <code>npm run dev</code> starts the web app on 3000 or the next free port and tells you which.</p>
 
 <h3 id="networking">Simulator and emulator networking</h3>
 <div class="table-wrap"><table>
