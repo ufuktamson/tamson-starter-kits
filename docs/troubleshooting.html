@@ -59,7 +59,7 @@ npm run validate                    # the first failing gate names the problem</
 <pre><code class="language-sh">lsof -nP -iTCP:3000 -sTCP:LISTEN     # who is using port 3000?
 lsof -nP -iTCP:4000 -sTCP:LISTEN     # the API's default port</code></pre>
 <ul>
-<li><strong>Next.js standalone:</strong> <code>npm run dev</code> stops when 3000 is taken and prints <code>PORT=3001 SITE_URL=http://localhost:3001 npm run dev</code>. Use that, or stop the other process.</li>
+<li><strong>Next.js standalone:</strong> <code>npm run dev</code> selects a free port if 3000 is busy. Use the URL it prints.</li>
 <li><strong>Full stack:</strong> setup and <code>npm run dev</code> pick the next free port and say which.</li>
 <li><strong>The API moved to another port:</strong> run <code>npm run setup</code> again in the full stack; it updates both clients. In standalone projects, update <code>AUTH_API_URL</code> (web) and <code>EXPO_PUBLIC_API_URL</code> (mobile), then restart Next.js and Metro.</li>
 </ul>
@@ -104,7 +104,7 @@ echo "$ANDROID_HOME"                 # must be set
 
 <h2 id="auth">Authentication</h2>
 <ul>
-<li><strong>Sign-in fails with a network error:</strong> check the client's API address (<code>AUTH_API_URL</code> or <code>EXPO_PUBLIC_API_URL</code>) matches the port the API reported.</li>
+<li><strong>Sign-in fails with a network error:</strong> restart the development command for a local demo. For an external server, check the client's API address (<code>AUTH_API_URL</code> or <code>EXPO_PUBLIC_API_URL</code>) matches the port the API reported.</li>
 <li><strong><code>401 INVALID_CREDENTIALS</code>:</strong> wrong email or password. The demo user (<code>demo@example.com</code> / <code>demo-password</code>) exists only on the local stub; on the real API, register first or seed with <code>SEED_USER_PASSWORD</code>.</li>
 <li><strong>Registration rejects a password:</strong> 12–128 characters, not a common password.</li>
 <li><strong><code>429 RATE_LIMITED</code>:</strong> wait for <code>Retry-After</code>; sign-in allows 10 attempts per minute per client.</li>

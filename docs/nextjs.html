@@ -40,11 +40,12 @@
 </ul>
 
 <h2 id="quick-start">Quick start</h2>
+<p>After generation, run <code>npm run dev</code>. Installation and setup below are for a manual clone.</p>
 <pre><code class="language-sh">nvm install &amp;&amp; nvm use
 npm ci
 npm run setup          # creates .env.local with a generated local secret
 npm run dev            # http://localhost:3000 (checks the port first)</code></pre>
-<p>When port 3000 is taken, <code>npm run dev</code> stops and prints the fix (<code>PORT=3001 SITE_URL=http://localhost:3001 npm run dev</code>) instead of silently moving to a port that no longer matches the configured origin. Production mode:</p>
+<p>When 3000 is busy, the default development command selects a free port and matching local origin. Use the URL it prints. Production mode:</p>
 <pre><code class="language-sh">npm run build &amp;&amp; npm start      # standalone server on port 3000
 docker compose up --build        # Compose reads .env in the project directory</code></pre>
 
@@ -139,7 +140,7 @@ export async function submitFeedback(input: unknown): Promise&lt;FeedbackResult&
 <li>Server Components cannot set cookies, so they never refresh. <code>requireUser()</code> redirects a signed-out request with a real <code>307</code>; refresh happens in the <code>/api/auth/refresh</code> Route Handler.</li>
 <li>Only sign-in, registration and sign-out can change the active session, so a delayed refresh response can never restore a previous account.</li>
 </ul>
-<p>Locally, <code>npm run setup</code> points sign-in at the NestJS API on <code>http://127.0.0.1:4000</code>. Without an API, set <code>AUTH_API_URL=http://127.0.0.1:4010</code> and run <code>npm run auth:stub</code> (user <code>demo@example.com</code> / <code>demo-password</code>).</p>
+<p>With sign-in selected, standalone web and mobile default to <strong>Local demo</strong>. Use <code>demo@example.com</code> / <code>demo-password</code>. The app starts its own in-memory API on a free loopback port. Accounts reset on exit. To use another backend, choose it during setup or pass <code>--set localApiUrl=http://127.0.0.1:4000</code> with your configuration. Start that API first. In the full stack, register on the web and sign in on mobile with the same account.</p>
 <div class="callout warn"><div><p><strong>One Node.js process.</strong> Auth deployments are supported on a single Node.js process. Single-flight refresh across several replicas is not supported.</p></div></div>
 
 <h3 id="mod-query">query: TanStack Query</h3>
@@ -160,7 +161,7 @@ export async function submitFeedback(input: unknown): Promise&lt;FeedbackResult&
 
 <h2 id="workflows">Development workflows</h2>
 <ul>
-<li><strong>Replace the demo content</strong> in <code>src/features/home</code>; optional sections are wired in <code>src/app/features.ts</code>.</li>
+<li><strong>Replace the demo content</strong> in <code>src/features/home</code>; optional sections are wired in <code>src/app/[locale]/(main)/page.tsx</code>.</li>
 <li><strong>Add a page:</strong> create the route under <code>src/app/[locale]/(main)/</code> as a Server Component, put its UI in a feature folder, add messages to every enabled locale.</li>
 <li><strong>Add a language:</strong> register it in <code>src/core/i18n/locales.ts</code> and add catalogs in <code>messages/</code> and in each feature.</li>
 <li><strong>Add a state-changing endpoint:</strong> a Route Handler that calls <code>isSameOriginRequest</code> and answers errors as Problem Details.</li>

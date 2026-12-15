@@ -10,9 +10,11 @@ you and your coding agent can read, extend and verify.
 This repository holds the official website and documentation:
 <https://ufuktamson.github.io/tamson-starter-kits/>
 
-> **Status: v0.1.0 released (2026-12-12).**
+> **Status: v0.2.0 release guide.**
 > [`create-tamson-app`](https://www.npmjs.com/package/create-tamson-app) is on npm with provenance,
-> and every repository carries a `v0.1.0` tag. See [Release status](#release-status).
+> and the CLI selects the latest stable starter tags. See [Release status](#release-status).
+
+Run `npm run dev` in the generated web, API or full-stack project. Start Docker with Compose v2 first for API and full stack. For mobile, run `npm run ios` or `npm run android`. With sign-in selected, standalone clients offer an automatic local demo. The full stack uses real registration.
 
 ## Why Tamson?
 
@@ -48,7 +50,7 @@ npm ci && npm run build
 node dist/cli.js
 ```
 
-Without `--ref`, the CLI uses each starter's latest stable release tag (`v0.1.0` today);
+Without `--ref`, the CLI uses each starter's latest stable release tag;
 `--ref main` selects unreleased commits.
 
 ## Choose a starter
@@ -132,7 +134,7 @@ has a provider-neutral workflow and reusable prompts for features, fixes, refact
 | State                 | What it covers                                                                                                                                                                                                                            |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Verified in hosted CI | Quality gates, tests, secret scans and audits of every code repository in both profiles; Docker images; Android and iOS builds; Maestro flows on an Android emulator; CLI generation on Linux and macOS; the full stack in three profiles |
-| Released              | `v0.1.0` tags in all seven repositories; `create-tamson-app` 0.1.0 on npm with provenance (2026-12-12)                                                                                                                                    |
+| First release         | `v0.1.0` tags in all seven repositories; `create-tamson-app` 0.1.0 on npm with provenance (2026-12-12)                                                                                                                                    |
 | Accepted manually     | A full-stack project generated with the CLI, with shared sign-in, sign-out, language and theme switching on web and iOS. Terminal UX follow-up done                                                                                       |
 | Open                  | Store release signing with real keys, iOS end-to-end flows and physical devices; the Next.js security release (G-NX1), checked on 2026-12-15; accepted dependency alerts                                                                  |
 

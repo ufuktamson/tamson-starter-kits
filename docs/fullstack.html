@@ -81,7 +81,6 @@
 
 <h2 id="quick-start">Quick start</h2>
 <pre><code class="language-sh">nvm install &amp;&amp; nvm use
-npm run setup        # done already if the CLI created the project
 npm run dev          # PostgreSQL in Docker, migrations, then the API and the web app
 npm run ios          # in a second terminal: the iOS simulator
 npm run android      # or the Android emulator</code></pre>
@@ -95,7 +94,7 @@ npm run android      # or the Android emulator</code></pre>
 <tr><td><code>apps/web/.env.local</code></td><td><code>SESSION_SECRET</code>, <code>AUTH_API_URL=http://127.0.0.1:&lt;api port&gt;</code></td></tr>
 <tr><td><code>apps/mobile/.env</code></td><td><code>EXPO_PUBLIC_API_URL=http://localhost:&lt;api port&gt;</code></td></tr>
 </tbody></table></div>
-<p>Setup never overwrites an env file. It only moves a client's local API address when the API's port changed. <code>npm run dev</code> starts the web app on 3000 or the next free port and tells you which.</p>
+<p>Setup never overwrites an env file. It only moves a generated local API address when the API's port changed. <code>npm run dev</code> starts the web app on 3000 or the next free port and tells you which.</p>
 
 <h3 id="networking">Simulator and emulator networking</h3>
 <div class="table-wrap"><table>
@@ -108,7 +107,7 @@ npm run android      # or the Android emulator</code></pre>
 </tbody></table></div>
 
 <h2 id="services">PostgreSQL, Redis and migrations</h2>
-<p><code>npm run dev</code> starts the API's Docker Compose services (PostgreSQL, and Redis when the <code>redis</code> module is kept), applies migrations with <code>prisma migrate deploy</code>, then runs <code>apps/api</code> <code>npm run start:dev</code> and <code>apps/web</code> <code>npm run dev</code> together with prefixed output. <kbd>Ctrl</kbd> <kbd>C</kbd> stops the app servers; <code>npm run services:stop</code> stops Docker and keeps the data.</p>
+<p>For custom databases, manage migrations separately and start each server from its own folder. For generated local settings, start Docker with Compose v2. <code>npm run dev</code> starts the API's Docker Compose services (PostgreSQL, and Redis when the <code>redis</code> module is kept), applies migrations with <code>prisma migrate deploy</code>, then runs <code>apps/api</code> <code>npm run start:dev</code> and <code>apps/web</code> <code>npm run dev</code> together with prefixed output. <kbd>Ctrl</kbd> <kbd>C</kbd> stops the app servers; <code>npm run services:stop</code> stops Docker and keeps the data.</p>
 
 <h2 id="sign-in">Shared authentication: register once, sign in everywhere</h2>
 <p>With the <code>auth</code> stack module (Recommended), the API owns accounts. The web app keeps the session in an encrypted cookie; the mobile app keeps its refresh token in SecureStore. An account registered on the web works on mobile and the other way round, because both talk to the same API.</p>
