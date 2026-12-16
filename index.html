@@ -47,7 +47,7 @@
               <button role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="false" type="button">From source</button>
             </div>
             <div role="tabpanel" id="panel-npm" aria-labelledby="tab-npm">
-              <div class="cmd-line"><span class="prompt" aria-hidden="true">$</span><code id="cmd-npm">npm create tamson-app</code><span data-copy-target="cmd-npm" aria-label="Copy the npm command"></span></div>
+              <div class="cmd-line"><span class="prompt" aria-hidden="true">$</span><code id="cmd-npm">npm create tamson-app@latest</code><span data-copy-target="cmd-npm" aria-label="Copy the npm command"></span></div>
               <p class="cmd-note"><span class="badge ok">CLI</span><span><a href="https://www.npmjs.com/package/create-tamson-app"><code>create-tamson-app</code></a> on npm, with provenance. Needs Node.js 26.15 or later 26.x. <a href="docs/getting-started.html#after-release">Full steps</a>.</span></p>
             </div>
             <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" hidden>
@@ -172,7 +172,7 @@
             <h3>Full stack</h3>
             <ul>
               <li>API, web and mobile in one repository</li>
-              <li>Register once, sign in on web and mobile</li>
+              <li>Optional shared accounts for web and mobile</li>
               <li>Ports, secrets and API addresses set up for you</li>
             </ul>
             <div class="chips"><span class="chip">Pinned starters</span><span class="chip">Shared contract</span><span class="chip">npm run dev</span></div>
@@ -187,12 +187,12 @@
       <div class="container split">
         <div class="reveal">
           <span class="kicker">How the stack fits together</span>
-          <h2 class="section-title" id="arch-title">Three independent apps. One sign-in contract.</h2>
+          <h2 class="section-title" id="arch-title">Three independent apps with optional shared sign-in</h2>
           <p class="lede" style="color:var(--muted);margin-top:14px">The full-stack starter does not copy code. It pins one tested commit of each starter, runs each starter's own setup, and coordinates them from the root with plain Node.js scripts.</p>
           <ul class="checklist">
-            <li><span>The API owns accounts. The web app keeps the session in an encrypted, <code>HttpOnly</code> cookie, and the mobile app keeps its refresh token in secure device storage.</span></li>
-            <li><span>All three apps vendor the same reference auth contract. <code>npm run check:contract</code> fails if the copies differ.</span></li>
-            <li><span><code>npm run setup</code> picks free ports, generates local secrets and points both clients at the API.</span></li>
+            <li><span>With sign-in enabled, the API owns accounts. The web app keeps the session in an encrypted, <code>HttpOnly</code> cookie, and the mobile app keeps its refresh token in secure device storage.</span></li>
+            <li><span>With sign-in enabled, all three apps include the same reference auth contract. <code>npm run check:contract</code> fails if the copies differ.</span></li>
+            <li><span><code>npm run setup</code> picks free ports, generates local secrets and configures the clients’ API addresses when sign-in is enabled.</span></li>
             <li><span>Each app keeps its own lockfile, tests and native toolchain. There are no shared packages to untangle later.</span></li>
           </ul>
           <p style="margin-top:22px"><a class="btn btn-secondary" href="docs/architecture.html">Read the architecture guide</a></p>
@@ -200,7 +200,7 @@
         <figure class="diagram reveal" style="margin:0">
           <svg viewBox="0 0 640 420" role="img" aria-labelledby="dg1-title dg1-desc">
             <title id="dg1-title">Full-stack architecture</title>
-            <desc id="dg1-desc">The Next.js web app on port 3000 calls the NestJS API on port 4000 from the server, keeping the session in an encrypted cookie. The React Native app on iOS and Android calls the same API and keeps its refresh token in secure storage. The API uses PostgreSQL and, optionally, Redis in Docker. All three apps vendor the same auth contract.</desc>
+            <desc id="dg1-desc">With sign-in enabled, the Next.js web app on port 3000 calls the NestJS API on port 4000 from the server, keeping the session in an encrypted cookie. The React Native app on iOS and Android calls the same API and keeps its refresh token in secure storage. The API uses PostgreSQL and, optionally, Redis in Docker. All three apps vendor the same auth contract.</desc>
             <defs>
               <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dg-arrow-acc"/></marker>
             </defs>
@@ -239,7 +239,7 @@
             <text x="252" y="70" class="dg-label">reference auth API 2.0</text>
             <text x="252" y="90" class="dg-label">vendored in all three</text>
           </svg>
-          <figcaption>Addresses are chosen by <code>npm run setup</code>. The Android emulator reaches the API through <code>10.0.2.2</code>; the app translates <code>localhost</code> for you.</figcaption>
+          <figcaption>Full stack with sign-in enabled. Addresses are chosen by <code>npm run setup</code>. The Android emulator reaches the API through <code>10.0.2.2</code>; the app translates <code>localhost</code> for you.</figcaption>
         </figure>
       </div>
     </section>
