@@ -46,13 +46,12 @@
 </tbody></table></div>
 
 <h2 id="quick-start">Quick start</h2>
+<p>With administrator permissions selected, run <code>node scripts/demo-admin.mjs</code> in another terminal while the API runs. It signs in as a temporary administrator, tests the protected user list and removes the account.</p>
 <pre><code class="language-sh">nvm install &amp;&amp; nvm use
 npm ci
-npm run setup                  # creates .env: generated local secrets, free ports
-docker compose up -d postgres  # add "redis" with the redis module
-npm run db:migrate
-npm run start:dev              # http://127.0.0.1:4000/docs</code></pre>
-<p><code>npm run setup</code> never overwrites <code>.env</code>. It generates a random database password and <code>JWT_ACCESS_SECRET</code>, and moves the API to port 4000 so it runs beside a Next.js app on 3000. When a port is taken, it picks the next free one and says so. Seed development data with <code>npm run build &amp;&amp; npm run db:seed</code> (refused when <code>NODE_ENV=production</code>).</p>
+npm run dev                       # Start Docker first. Open http://127.0.0.1:4000/docs or the printed URL</code></pre>
+<p>After generation, run <code>npm run dev</code>. Docker Compose v2 starts PostgreSQL and, when selected, Redis. The command waits for readiness and applies local migrations. Try <code>GET /health/ready</code> and <code>POST /v1/notes</code> in Swagger. For a custom database, manage services and migrations separately and run <code>npm run start:dev</code>.</p>
+<p><code>npm run setup</code> never overwrites <code>.env</code>. It generates a random database password and, with sign-in, <code>JWT_ACCESS_SECRET</code>, and moves the API to port 4000 so it runs beside a Next.js app on 3000. When a port is taken, it picks the next free one and says so. Seed development data with <code>npm run build &amp;&amp; npm run db:seed</code> (refused when <code>NODE_ENV=production</code>).</p>
 
 <h2 id="architecture">Modular architecture</h2>
 <p>A <strong>modular monolith</strong>: one deployable application whose features are modules with explicit boundaries.</p>

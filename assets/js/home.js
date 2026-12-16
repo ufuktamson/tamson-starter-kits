@@ -20,7 +20,7 @@
     '  Web app (Next.js)',
     s('t-cyan', '❯ API (NestJS)'),
     '  Full stack (API, web app and mobile app)',
-    s('t-dim', 'A REST API on PostgreSQL that the web and mobile apps can sign in to.')
+    s('t-dim', 'A REST API with interactive docs. Docker runs PostgreSQL locally.')
   ];
   var profileMenu = [
     s('t-bold', '? Which features do you want?'),
@@ -90,9 +90,14 @@
     ['line', 'Next steps'],
     ['line', '  cd acme-api'],
     ['line', '  nvm use                ' + s('t-dim', '# Node.js version from .nvmrc')],
-    ['line', '  docker compose up -d postgres'],
-    ['line', '  npm run db:migrate     ' + s('t-dim', '# create the tables')],
-    ['line', '  npm run start:dev      ' + s('t-dim', '# http://127.0.0.1:4000 (API docs: /docs)')]
+    ['line', '  Start Docker with Compose v2 for PostgreSQL.'],
+    ['line', '  npm run dev            ' + s('t-dim', '# http://127.0.0.1:4000/docs')],
+    ['line', '  Try GET /health/ready and POST /v1/notes in the API docs.'],
+    ['line', '  Register with POST /v1/users.'],
+    ['line', '  POST /v1/auth/sessions returns an access token. Use Authorize to try GET /v1/users/me.'],
+    ['line', '  /v1/admin/users requires an administrator. A regular account should receive 403.'],
+    ['line', '  Trace export requires an OpenTelemetry collector and starts disabled.'],
+    ['line', '  To stop the services after development, run docker compose stop.']
   ];
 
   var lines = [], timer = null, running = false, token = 0;

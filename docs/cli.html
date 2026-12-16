@@ -28,7 +28,7 @@
     <main id="content" class="doc">
 <h1>CLI Guide</h1>
 <p class="lead"><code>create-tamson-app</code> creates a project from a starter and hands every project-specific decision to that starter's own initializer. The CLI itself has no runtime dependencies and makes no project changes of its own.</p>
-<div class="meta"><span class="badge">v0.1.0</span><span class="badge ok">On npm</span><span class="badge">macOS · Linux</span></div>
+<div class="meta"><span class="badge">v0.2.0 guide</span><span class="badge ok">npm CLI</span><span class="badge">macOS · Linux</span></div>
 
 <h2 id="install">Installation and usage</h2>
 <h3 id="install-npm">With npm</h3>
@@ -174,18 +174,19 @@ A REST API on PostgreSQL that the web and mobile apps can sign in to.</code></pr
       --verbose            Source and setup diagnostics</code></pre>
 <p>Without a terminal, or when <code>--config</code>, <code>--set</code>, <code>--profile</code> or <code>--modules</code> is given, initialization is non-interactive. Inputs are merged from lowest to highest priority: the config file, then <code>--set</code>, then <code>--profile</code> or <code>--modules</code>. Without a module choice, a non-interactive run keeps every optional module.</p>
 
+<p>With sign-in selected, standalone web and mobile default to <strong>Local demo</strong>. Use <code>demo@example.com</code> / <code>demo-password</code>. The app starts its own in-memory API on a free loopback port. Accounts reset on exit. To use another backend, choose it during setup or pass <code>--set localApiUrl=http://127.0.0.1:4000</code> with your configuration. Start that API first. In the full stack, register on the web and sign in on mobile with the same account.</p>
 <h3 id="examples">Practical examples</h3>
 <pre><code class="language-sh"># Recommended modules, inputs on the command line, everything else derived
-create-tamson-app acme-web -s nextjs --ref main --profile recommended \
+create-tamson-app acme-web -s nextjs --profile recommended \
   --set displayName="Acme Web" --set description="Acme's public site." \
   --set copyrightHolder="Acme Ltd." --set siteUrl=https://acme.example --yes
 
 # Exactly the modules you list
-create-tamson-app acme-api -s nestjs --ref main --modules users,auth \
+create-tamson-app acme-api -s nestjs --modules users,auth \
   -c acme-api.json --yes
 
 # Check inputs without creating anything
-create-tamson-app acme-dry -s nestjs --ref main -c acme-api.json --dry-run</code></pre>
+create-tamson-app acme-dry -s nestjs -c acme-api.json --dry-run</code></pre>
 <pre><code class="language-json" data-file="acme-api.json" data-kind="illustrative">{
   "displayName": "Acme Inventory API",
   "description": "Inventory service for Acme warehouses.",
@@ -198,7 +199,7 @@ create-tamson-app acme-dry -s nestjs --ref main -c acme-api.json --dry-run</code
 <ul>
 <li><strong>Default source:</strong> <code>https://github.com/ufuktamson/&lt;repository&gt;.git</code>. The repositories are public, so no credentials are needed.</li>
 <li><strong><code>--source</code></strong> accepts a local clone (only committed files are used) or any Git URL. Credentials in a URL are removed before it is printed or recorded in a commit, but prefer a credential helper or SSH over embedding them.</li>
-<li><strong>Default ref:</strong> the latest stable <code>vX.Y.Z</code> tag; <code>v0.1.0</code> is the first. If a starter has no stable tag, for example a fork, the CLI stops and suggests <code>--ref main</code>. Tag selection is covered by tests with fixture repositories and was verified against the real <code>v0.1.0</code> tags.</li>
+<li><strong>Default ref:</strong> the latest stable <code>vX.Y.Z</code> tag; <code>v0.1.0</code> is the first. If a starter has no stable tag, for example a fork, the CLI stops and suggests <code>--ref main</code>. Fixture tests cover tag selection. Default tag resolution was verified against all four public v0.2.0 starter tags.</li>
 <li>A branch or commit prints a warning, and the first commit of your project records the exact starter commit.</li>
 <li><strong><code>TAMSON_STARTERS_SOURCE</code></strong> (full stack only) names a folder of local clones from which the pinned app commits are read instead of GitHub.</li>
 </ul>
@@ -207,7 +208,7 @@ create-tamson-app acme-dry -s nestjs --ref main -c acme-api.json --dry-run</code
 <pre><code class="language-text">acme-api/
 ├── .git/                  two commits: the starter source, then its initialization
 ├── .starter-kit.json      starter, version and commit, standards version, profile, modules
-├── .env                   local development secrets (ignored by Git; API, mobile)
+├── .env                   API secrets or public mobile settings (ignored by Git)
 ├── AGENTS.md, CLAUDE.md   rules for coding agents and contributors
 ├── README.md, LICENSE     rewritten with your project name and owner
 ├── docs/                  architecture, dependencies, kept module docs, ADRs

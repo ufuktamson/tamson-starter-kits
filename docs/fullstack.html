@@ -80,14 +80,14 @@
 <p>The apps are <strong>not</strong> npm workspaces. Each keeps its own lockfile, Node.js engine check, native toolchain (CocoaPods, Gradle) and the gates its starter verified. The root coordinates them with Node.js built-ins only. You can move an app into its own repository later without untangling shared packages.</p>
 
 <h2 id="quick-start">Quick start</h2>
+<p>With administrator permissions selected, run <code>(cd apps/api &amp;&amp; node scripts/demo-admin.mjs)</code> in another terminal while the API runs. It signs in as a temporary administrator, tests the protected user list and removes the account.</p>
 <pre><code class="language-sh">nvm install &amp;&amp; nvm use
-npm run setup        # done already if the CLI created the project
 npm run dev          # PostgreSQL in Docker, migrations, then the API and the web app
 npm run ios          # in a second terminal: the iOS simulator
 npm run android      # or the Android emulator</code></pre>
 
 <h2 id="environment">Environment configuration and ports</h2>
-<p><code>npm run setup</code> installs missing app dependencies and creates each app's local env file, never committed, with generated secrets and free ports:</p>
+<p><code>npm run setup</code> installs missing app dependencies and creates each app's local env file, never committed, with generated secrets and free ports. The table shows a stack with sign-in selected.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>File</th><th>Written by setup</th></tr></thead>
 <tbody>
@@ -95,7 +95,7 @@ npm run android      # or the Android emulator</code></pre>
 <tr><td><code>apps/web/.env.local</code></td><td><code>SESSION_SECRET</code>, <code>AUTH_API_URL=http://127.0.0.1:&lt;api port&gt;</code></td></tr>
 <tr><td><code>apps/mobile/.env</code></td><td><code>EXPO_PUBLIC_API_URL=http://localhost:&lt;api port&gt;</code></td></tr>
 </tbody></table></div>
-<p>Setup never overwrites an env file. It only moves a client's local API address when the API's port changed. <code>npm run dev</code> starts the web app on 3000 or the next free port and tells you which.</p>
+<p>Setup preserves user settings. It updates a client address only while it matches the recorded generated value, including port 4010. Legacy files and edited addresses stay under your control. <code>npm run dev</code> starts the web app on 3000 or the next free port and tells you which.</p>
 
 <h3 id="networking">Simulator and emulator networking</h3>
 <div class="table-wrap"><table>
@@ -108,7 +108,7 @@ npm run android      # or the Android emulator</code></pre>
 </tbody></table></div>
 
 <h2 id="services">PostgreSQL, Redis and migrations</h2>
-<p><code>npm run dev</code> starts the API's Docker Compose services (PostgreSQL, and Redis when the <code>redis</code> module is kept), applies migrations with <code>prisma migrate deploy</code>, then runs <code>apps/api</code> <code>npm run start:dev</code> and <code>apps/web</code> <code>npm run dev</code> together with prefixed output. <kbd>Ctrl</kbd> <kbd>C</kbd> stops the app servers; <code>npm run services:stop</code> stops Docker and keeps the data.</p>
+<p>For custom databases, manage migrations separately and start each server from its own folder. For generated local settings, start Docker with Compose v2. <code>npm run dev</code> starts the API's Docker Compose services (PostgreSQL, and Redis when the <code>redis</code> module is kept), applies migrations with <code>prisma migrate deploy</code>, then runs <code>apps/api</code> <code>npm run start:dev</code> and <code>apps/web</code> <code>npm run dev</code> together with prefixed output. <kbd>Ctrl</kbd> <kbd>C</kbd> stops the app servers; <code>npm run services:stop</code> stops Docker and keeps the data.</p>
 
 <h2 id="sign-in">Shared authentication: register once, sign in everywhere</h2>
 <p>With the <code>auth</code> stack module (Recommended), the API owns accounts. The web app keeps the session in an encrypted cookie; the mobile app keeps its refresh token in SecureStore. An account registered on the web works on mobile and the other way round, because both talk to the same API.</p>
@@ -151,8 +151,8 @@ npm run android      # or the Android emulator</code></pre>
 <h2 id="limits">Limitations</h2>
 <ul>
 <li>Not verified: Android emulator builds of the composed mobile app, and mobile sign-in through the app UI in an automated run. Web and iOS were accepted manually by the maintainer.</li>
-<li>Pinned commits are fetched from the public GitHub repositories. A dry run with those default URLs and no credentials passed on 2026-12-12; hosted CI composes the stack from the same pins.</li>
-<li>Starting over locally: <code>npm run services:stop</code>, delete an app's env file and run <code>npm run setup</code>. New secrets mean the database keeps its old password, so also run <code>docker compose down --volumes</code> in <code>apps/api</code>, which deletes local data.</li>
+<li>Pinned commits are fetched from the public GitHub repositories. The public v0.2.0 tag and app pins passed clean generation and startup. The pinned apps also passed the shared-account integration tests.</li>
+<li>Starting over locally: <code>npm run services:stop</code>, delete an app's env file and run <code>npm run setup</code>. Client resets do not affect the database. If you regenerate the API database password, restore the previous password to reconnect to existing data. Only run <code>docker compose down --volumes</code> in <code>apps/api</code> if you intend to delete local data.</li>
 </ul>
     </main>
     <aside id="toc" aria-label="On this page"></aside>
