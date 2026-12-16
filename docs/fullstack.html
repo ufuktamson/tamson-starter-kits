@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Full-Stack Starter — Tamson Starter Kits</title>
-  <meta name="description" content="How the Tamson full-stack starter composes a NestJS API, Next.js web app and React Native mobile app from exact starter pins, with shared sign-in, one auth contract, coordinated ports and API addresses, local PostgreSQL and Redis, integration tests and module compatibility.">
+  <meta name="description" content="How the Tamson full-stack starter composes a NestJS API, Next.js web app and React Native mobile app from exact starter pins, with optional shared sign-in and one auth contract, coordinated ports and API addresses, local PostgreSQL and Redis, integration tests and module compatibility.">
   <link rel="canonical" href="https://ufuktamson.github.io/tamson-starter-kits/docs/fullstack.html">
   <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Tamson Starter Kits">
   <meta property="og:title" content="Full-Stack Starter — Tamson Starter Kits">
-  <meta property="og:description" content="How the Tamson full-stack starter composes a NestJS API, Next.js web app and React Native mobile app from exact starter pins, with shared sign-in, one auth contract, coordinated ports and API addresses, local PostgreSQL and Redis, integration tests and module compatibility.">
+  <meta property="og:description" content="How the Tamson full-stack starter composes a NestJS API, Next.js web app and React Native mobile app from exact starter pins, with optional shared sign-in and one auth contract, coordinated ports and API addresses, local PostgreSQL and Redis, integration tests and module compatibility.">
   <meta property="og:url" content="https://ufuktamson.github.io/tamson-starter-kits/docs/fullstack.html">
   <meta property="og:image" content="https://ufuktamson.github.io/tamson-starter-kits/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
     <nav id="docs-nav" aria-label="Documentation"><noscript><p><a href="index.html">All documentation pages</a> · <a href="../index.html">Home</a></p></noscript></nav>
     <main id="content" class="doc">
 <h1>Full-Stack Starter</h1>
-<p class="lead">A NestJS API, a Next.js web app and a React Native mobile app in one repository. They share one sign-in contract, and their ports, secrets and API addresses are set up for you.</p>
+<p class="lead">A NestJS API, a Next.js web app and a React Native mobile app in one repository. Setup configures local ports and secrets. Select sign-in to share accounts and one API contract across the web and mobile apps.</p>
 <div class="meta"><span class="badge">fullstack-starter</span><span class="badge ok">Web and iOS accepted manually</span><span class="badge ok">Composed in hosted CI</span><span class="badge warn">Composed Android build pending</span></div>
 
 <h2 id="how">How the three apps work together</h2>
@@ -58,9 +58,9 @@
 <pre><code class="language-json" data-file="stack.json" data-kind="repo">{
   "$comment": "The starter commits this version composes. Change a pin only together with a verified generation (docs/verification.md).",
   "apps": {
-    "api": { "starter": "nestjs-starter", "repository": "https://github.com/ufuktamson/nestjs-starter.git", "commit": "2c28ff40c8007651ae9523169f5c1883de13785d" },
-    "web": { "starter": "nextjs-starter", "repository": "https://github.com/ufuktamson/nextjs-starter.git", "commit": "5cf49b0ae6909cc0f26f1e34738230b257ee855c" },
-    "mobile": { "starter": "react-native-starter", "repository": "https://github.com/ufuktamson/react-native-starter.git", "commit": "6a04ea39d108cb9d5e839234c206923845b67c00" }
+    "api": { "starter": "nestjs-starter", "repository": "https://github.com/ufuktamson/nestjs-starter.git", "commit": "9a09d49c01208f7cf096efee5b2860b0556fb4a9" },
+    "web": { "starter": "nextjs-starter", "repository": "https://github.com/ufuktamson/nextjs-starter.git", "commit": "30f84455885550f87095eca10fbc85b6885c7bfb" },
+    "mobile": { "starter": "react-native-starter", "repository": "https://github.com/ufuktamson/react-native-starter.git", "commit": "8f9671c7d7f009f5d598f8307eaca961b1467424" }
   }
 }</code></pre>
 <p>Pinning means a full-stack project always starts from a combination that was generated and checked together. A starter fix reaches the full stack only when its pin moves, with a recorded generation. <code>.starter-kit.json</code> in your project records the exact commits.</p>

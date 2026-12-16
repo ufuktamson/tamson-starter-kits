@@ -41,7 +41,7 @@
 
   /* Operations: ['line', html] | ['type', prefix, text] | ['menu', lines, answerHtml] | ['wait', ms] */
   var SCRIPT = [
-    ['type', s('t-acc', '$') + ' ', 'npm create tamson-app'],
+    ['type', s('t-acc', '$') + ' ', 'npm create tamson-app@latest'],
     ['wait', 400],
     ['line', s('t-bold', 'Tamson Starter Kits')],
     ['line', 'Start with working code. Learn what powers it.'],

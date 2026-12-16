@@ -32,7 +32,7 @@ A coding agent can write an app. It should not have to invent the app's foundati
 You need Node.js 26.15 or later 26.x, npm 11, Git and `tar`. No account or token is needed:
 
 ```sh
-npm create tamson-app
+npm create tamson-app@latest
 ```
 
 The package is [`create-tamson-app` on npm](https://www.npmjs.com/package/create-tamson-app). The
@@ -60,7 +60,7 @@ Without `--ref`, the CLI uses each starter's latest stable release tag;
 | [`react-native-starter`](https://github.com/ufuktamson/react-native-starter) | A mobile app for iOS and Android | Expo SDK 58 development builds, React Native 0.88, themes, English and Turkish, optional sign-in |
 | [`nextjs-starter`](https://github.com/ufuktamson/nextjs-starter)             | A web app or site                | Next.js 16 App Router, React 19, per-request CSP nonce, encrypted cookie sessions                |
 | [`nestjs-starter`](https://github.com/ufuktamson/nestjs-starter)             | A REST API                       | NestJS 12, PostgreSQL 18, Prisma 7, OpenAPI 3.1, Problem Details, Docker                         |
-| [`fullstack-starter`](https://github.com/ufuktamson/fullstack-starter)       | API, web and mobile together     | One question set, one sign-in contract, ports and secrets set up for you                         |
+| [`fullstack-starter`](https://github.com/ufuktamson/fullstack-starter)       | API, web and mobile together     | One question set, optional shared sign-in, ports and secrets set up for you                      |
 
 Not sure which one to choose? The
 [starter guides](https://ufuktamson.github.io/tamson-starter-kits/docs/index.html) compare them.

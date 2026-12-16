@@ -129,7 +129,7 @@ The `redis` module needs Redis too: `docker compose up -d postgres redis` starts
 <ul>
 <li>The API commits its generated <code>openapi.json</code> and checks it against the vendored contract in a test.</li>
 <li>The web and mobile starters vendor the same contract file and use hand-written types checked by a contract test (standards ADR-0013).</li>
-<li>Contract 2.0.0 is byte-identical in the three starters; the full stack's <code>npm run check:contract</code> enforces it in your project.</li>
+<li>Contract 2.0.0 is byte-identical in the three starters; <code>npm run check:contract</code> checks that the copies still match in a full-stack project with sign-in enabled.</li>
 <li>Password minimums are synchronized across all three (standards ADR-0016).</li>
 </ul>
 
